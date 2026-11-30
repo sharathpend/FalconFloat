@@ -63,7 +63,7 @@ Each line of a `.hex` file is the input followed by the expected outputs, as 16 
 From `sim/`, compile the testbench with the RTL files it needs, then run it:
 
 ```bash
-iverilog -g2012 -I ../rtl -o fpr_floor.vvp fpr_floor_tb.sv ../rtl/fpr_floor.sv
+iverilog -g2012 -I ../rtl -o fpr_floor.vvp fpr_floor_tb.sv ../rtl/fpr_floor.sv ../rtl/fpr_mul_pow2.sv
 ```
 
 ```bash
@@ -89,16 +89,16 @@ All RTL files are in `rtl/`.
 | `fpr_mul_top_int_tb.sv`              | none (reference in the testbench)           | `fpr_mul_top.sv fpr_mul.sv int64_mul.sv uint64_mul.sv` + (*)                                |
 | `mult_check_tb.sv`                   | none (reference in the testbench)           | `karatsuba_mul.sv comba_mul.sv`                                                             |
 | `int2fpr_tb.sv`                      | `int2fpr_gen_vectors.py`                    | `int2fpr.sv leading_one_calc.sv`                                                            |
-| `fpr_round_tb.sv`                    | `fpr_round_gen_vectors.py`                  | `fpr_round.sv`                                                                              |
-| `fpr_floor_tb.sv`                    | `fpr_floor_gen_vectors.py`                  | `fpr_floor.sv`                                                                              |
-| `fpr_floor_and_residue_tb.sv`        | `fpr_floor_and_residue_gen_vectors.py`      | `fpr_floor_and_residue.sv leading_one_calc.sv`                                              |
-| `fpr_floor_int_fpr_and_residue_tb.sv`| `fpr_floor_int_fpr_and_residue_gen_vectors.py` | `fpr_floor_int_fpr_and_residue.sv fpr_floor_and_residue.sv leading_one_calc.sv`          |
-| `fpr_ceil_tb.sv`                     | `fpr_ceil_gen_vectors.py`                   | `fpr_ceil.sv`                                                                               |
-| `fpr_ceil_and_residue_tb.sv`         | `fpr_ceil_and_residue_gen_vectors.py`       | `fpr_ceil_and_residue.sv leading_one_calc.sv`                                               |
-| `fpr_ceil_int_fpr_and_residue_tb.sv` | `fpr_ceil_int_fpr_and_residue_gen_vectors.py` | `fpr_ceil_int_fpr_and_residue.sv fpr_ceil_and_residue.sv leading_one_calc.sv`             |
-| `fpr_trunc_tb.sv`                    | `fpr_trunc_gen_vectors.py`                  | `fpr_trunc.sv`                                                                              |
-| `fpr_to_int_tb.sv`                   | `fpr_to_int_gen_vectors.py`                 | `fpr_to_int.sv leading_one_calc.sv`                                                         |
-| `fpr_top_tb.sv`                      | `fpr_top_gen_vectors.py` (imports the fma, to_int and div generators) | `fpr_top.sv fpr_add.sv fpr_add_norm.sv fpr_mul.sv fpr_fma.sv fpr_to_int.sv int2fpr.sv int64_mul.sv uint64_mul.sv fpr_div.sv fpr_sqrt.sv fpr_div_sqrt.sv leading_one_calc.sv` + (*) |
+| `fpr_round_tb.sv`                    | `fpr_round_gen_vectors.py`                  | `fpr_round.sv fpr_mul_pow2.sv`                                                              |
+| `fpr_floor_tb.sv`                    | `fpr_floor_gen_vectors.py`                  | `fpr_floor.sv fpr_mul_pow2.sv`                                                              |
+| `fpr_floor_and_residue_tb.sv`        | `fpr_floor_and_residue_gen_vectors.py`      | `fpr_floor_and_residue.sv fpr_mul_pow2.sv leading_one_calc.sv`                              |
+| `fpr_floor_int_fpr_and_residue_tb.sv`| `fpr_floor_int_fpr_and_residue_gen_vectors.py` | `fpr_floor_int_fpr_and_residue.sv fpr_floor_and_residue.sv fpr_mul_pow2.sv leading_one_calc.sv` |
+| `fpr_ceil_tb.sv`                     | `fpr_ceil_gen_vectors.py`                   | `fpr_ceil.sv fpr_mul_pow2.sv`                                                               |
+| `fpr_ceil_and_residue_tb.sv`         | `fpr_ceil_and_residue_gen_vectors.py`       | `fpr_ceil_and_residue.sv fpr_mul_pow2.sv leading_one_calc.sv`                               |
+| `fpr_ceil_int_fpr_and_residue_tb.sv` | `fpr_ceil_int_fpr_and_residue_gen_vectors.py` | `fpr_ceil_int_fpr_and_residue.sv fpr_ceil_and_residue.sv fpr_mul_pow2.sv leading_one_calc.sv` |
+| `fpr_trunc_tb.sv`                    | `fpr_trunc_gen_vectors.py`                  | `fpr_trunc.sv fpr_mul_pow2.sv`                                                              |
+| `fpr_to_int_tb.sv`                   | `fpr_to_int_gen_vectors.py`                 | `fpr_to_int.sv fpr_mul_pow2.sv leading_one_calc.sv`                                         |
+| `fpr_top_tb.sv`                      | `fpr_top_gen_vectors.py` (imports the fma, to_int and div generators) | `fpr_top.sv fpr_add.sv fpr_add_norm.sv fpr_mul.sv fpr_fma.sv fpr_to_int.sv fpr_mul_pow2.sv int2fpr.sv int64_mul.sv uint64_mul.sv fpr_div.sv fpr_sqrt.sv fpr_div_sqrt.sv leading_one_calc.sv` + (*) |
 | `fpr_fma_tb.sv`                      | `fpr_fma_gen_vectors.py`                    | `fpr_fma_top.sv fpr_fma.sv leading_one_calc.sv` + (*)                                       |
 | `fpr_mac_tb.sv`                      | `fpr_mac_gen_vectors.py` (imports `fpr_fma_gen_vectors.py`) | `fpr_mac.sv fpr_fma.sv leading_one_calc.sv` + (*)                           |
 | `fpr_butterfly_tb.sv`                | `fpr_butterfly_gen_vectors.py` (imports `fpr_fma_gen_vectors.py`) | `fpr_butterfly.sv fpr_fma.sv fpr_mul.sv fpr_add.sv fpr_add_norm.sv leading_one_calc.sv` + (*) |
@@ -107,6 +107,8 @@ All RTL files are in `rtl/`.
 | `fpr_sqrt_tb.sv`                     | `fpr_sqrt_gen_vectors.py`                   | `fpr_sqrt.sv`                                                                               |
 | `fpr_div_sqrt_tb.sv`                 | reuses the div, inv and sqrt vector files   | `fpr_div_sqrt.sv`                                                                           |
 | `leading_one_calc_check_tb.sv`       | none (checks itself)                        | `leading_one_calc.sv`                                                                       |
+
+The floor, ceil, round, trunc and `fpr_to_int` testbenches also read `fpr_scale_vectors.hex` (from `fpr_scale_gen_vectors.py`) for a second pass with the scale inputs on (see [Scale inputs](#scale-inputs-x--2n-first-floor-ceil-round-trunc-to_int)).
 
 (*) Multiplier files: `uint_mul_core.sv karatsuba_mul.sv comba_mul.sv`. Add `-DKARATSUBA_MUL` or `-DCOMBA_MUL` to the `iverilog` command to test with that multiplier instead of the default `a * b` (see [Choosing the multiplier](#choosing-the-multiplier)).
 
@@ -168,15 +170,15 @@ for s in ../scripts/*_gen_vectors.py; do python3 "$s"; done
 run() { iverilog -g2012 -I $R -o "$1.vvp" "$1_tb.sv" "${@:2}" && vvp -n "$1.vvp" | grep "vectors"; }
 run fpr_add                       $R/fpr_add.sv $R/fpr_add_norm.sv $R/leading_one_calc.sv
 run int2fpr                       $R/int2fpr.sv $R/leading_one_calc.sv
-run fpr_round                     $R/fpr_round.sv
-run fpr_floor                     $R/fpr_floor.sv
-run fpr_floor_and_residue         $R/fpr_floor_and_residue.sv $R/leading_one_calc.sv
-run fpr_floor_int_fpr_and_residue $R/fpr_floor_int_fpr_and_residue.sv $R/fpr_floor_and_residue.sv $R/leading_one_calc.sv
-run fpr_ceil                      $R/fpr_ceil.sv
-run fpr_ceil_and_residue          $R/fpr_ceil_and_residue.sv $R/leading_one_calc.sv
-run fpr_ceil_int_fpr_and_residue  $R/fpr_ceil_int_fpr_and_residue.sv $R/fpr_ceil_and_residue.sv $R/leading_one_calc.sv
-run fpr_trunc                     $R/fpr_trunc.sv
-run fpr_to_int                    $R/fpr_to_int.sv $R/leading_one_calc.sv
+run fpr_round                     $R/fpr_round.sv $R/fpr_mul_pow2.sv
+run fpr_floor                     $R/fpr_floor.sv $R/fpr_mul_pow2.sv
+run fpr_floor_and_residue         $R/fpr_floor_and_residue.sv $R/fpr_mul_pow2.sv $R/leading_one_calc.sv
+run fpr_floor_int_fpr_and_residue $R/fpr_floor_int_fpr_and_residue.sv $R/fpr_floor_and_residue.sv $R/fpr_mul_pow2.sv $R/leading_one_calc.sv
+run fpr_ceil                      $R/fpr_ceil.sv $R/fpr_mul_pow2.sv
+run fpr_ceil_and_residue          $R/fpr_ceil_and_residue.sv $R/fpr_mul_pow2.sv $R/leading_one_calc.sv
+run fpr_ceil_int_fpr_and_residue  $R/fpr_ceil_int_fpr_and_residue.sv $R/fpr_ceil_and_residue.sv $R/fpr_mul_pow2.sv $R/leading_one_calc.sv
+run fpr_trunc                     $R/fpr_trunc.sv $R/fpr_mul_pow2.sv
+run fpr_to_int                    $R/fpr_to_int.sv $R/fpr_mul_pow2.sv $R/leading_one_calc.sv
 run leading_one_calc_check        $R/leading_one_calc.sv
 run mult_check                    $R/karatsuba_mul.sv $R/comba_mul.sv
 for I in 0 1; do for P in 0 1; do for K in 1 2 4 27; do
@@ -198,8 +200,8 @@ for D in DEFAULT_MUL KARATSUBA_MUL COMBA_MUL; do
     iverilog -g2012 -I $R -D$D -P fpr_fma_tb.FUSED=$F -P fpr_fma_tb.REG_STAGES=$S -P fpr_fma_tb.INTERNAL_MULT=$I -o fpr_fma.vvp fpr_fma_tb.sv $R/fpr_fma_top.sv $R/fpr_fma.sv $R/leading_one_calc.sv $R/uint_mul_core.sv $R/karatsuba_mul.sv $R/comba_mul.sv && vvp -n fpr_fma.vvp | grep "vectors"
     iverilog -g2012 -I $R -D$D -P fpr_mac_tb.FUSED=$F -P fpr_mac_tb.REG_STAGES=$S -P fpr_mac_tb.INTERNAL_MULT=$I -o fpr_mac.vvp fpr_mac_tb.sv $R/fpr_mac.sv $R/fpr_fma.sv $R/leading_one_calc.sv $R/uint_mul_core.sv $R/karatsuba_mul.sv $R/comba_mul.sv && vvp -n fpr_mac.vvp | grep "steps"
   done; done; done
-  iverilog -g2012 -I $R -D$D -o fpr_top.vvp fpr_top_tb.sv $R/fpr_top.sv $R/fpr_add.sv $R/fpr_add_norm.sv $R/fpr_mul.sv $R/fpr_fma.sv $R/fpr_to_int.sv $R/int2fpr.sv $R/int64_mul.sv $R/uint64_mul.sv $R/fpr_div.sv $R/fpr_sqrt.sv $R/fpr_div_sqrt.sv $R/leading_one_calc.sv $R/uint_mul_core.sv $R/karatsuba_mul.sv $R/comba_mul.sv && vvp -n fpr_top.vvp | grep "results"
-  iverilog -g2012 -I $R -D$D -Pfpr_top_tb.FMA_ONLY_CORE=1 -Pfpr_top_tb.FUSED=0 -Pfpr_top_tb.FMA_REG_STAGES=2 -Pfpr_top_tb.DIVSQRT=1 -Pfpr_top_tb.DIVSQRT_PIPELINED=1 -o fpr_top.vvp fpr_top_tb.sv $R/fpr_top.sv $R/fpr_add.sv $R/fpr_add_norm.sv $R/fpr_mul.sv $R/fpr_fma.sv $R/fpr_to_int.sv $R/int2fpr.sv $R/int64_mul.sv $R/uint64_mul.sv $R/fpr_div.sv $R/fpr_sqrt.sv $R/fpr_div_sqrt.sv $R/leading_one_calc.sv $R/uint_mul_core.sv $R/karatsuba_mul.sv $R/comba_mul.sv && vvp -n fpr_top.vvp | grep "results"
+  iverilog -g2012 -I $R -D$D -o fpr_top.vvp fpr_top_tb.sv $R/fpr_top.sv $R/fpr_add.sv $R/fpr_add_norm.sv $R/fpr_mul.sv $R/fpr_fma.sv $R/fpr_to_int.sv $R/fpr_mul_pow2.sv $R/int2fpr.sv $R/int64_mul.sv $R/uint64_mul.sv $R/fpr_div.sv $R/fpr_sqrt.sv $R/fpr_div_sqrt.sv $R/leading_one_calc.sv $R/uint_mul_core.sv $R/karatsuba_mul.sv $R/comba_mul.sv && vvp -n fpr_top.vvp | grep "results"
+  iverilog -g2012 -I $R -D$D -Pfpr_top_tb.FMA_ONLY_CORE=1 -Pfpr_top_tb.FUSED=0 -Pfpr_top_tb.FMA_REG_STAGES=2 -Pfpr_top_tb.DIVSQRT=1 -Pfpr_top_tb.DIVSQRT_PIPELINED=1 -o fpr_top.vvp fpr_top_tb.sv $R/fpr_top.sv $R/fpr_add.sv $R/fpr_add_norm.sv $R/fpr_mul.sv $R/fpr_fma.sv $R/fpr_to_int.sv $R/fpr_mul_pow2.sv $R/int2fpr.sv $R/int64_mul.sv $R/uint64_mul.sv $R/fpr_div.sv $R/fpr_sqrt.sv $R/fpr_div_sqrt.sv $R/leading_one_calc.sv $R/uint_mul_core.sv $R/karatsuba_mul.sv $R/comba_mul.sv && vvp -n fpr_top.vvp | grep "results"
   for F in 0 1; do for S in 1 2; do
     iverilog -g2012 -I $R -D$D -P fpr_butterfly_tb.FUSED=$F -P fpr_butterfly_tb.REG_STAGES=$S -o fpr_butterfly.vvp fpr_butterfly_tb.sv $R/fpr_butterfly.sv $R/fpr_fma.sv $R/fpr_mul.sv $R/fpr_add.sv $R/fpr_add_norm.sv $R/leading_one_calc.sv $R/uint_mul_core.sv $R/karatsuba_mul.sv $R/comba_mul.sv && vvp -n fpr_butterfly.vvp | grep "vectors"
   done; done
@@ -261,6 +263,21 @@ The full run takes about 40 minutes, most of it in the FMA, MAC and butterfly ru
 `fpr_top_tb.sv` streams a random mix of all ops with random idle cycles, matches results by `out_tuser`, and checks that ops left out by the parameters return `out_error`.
 
 ## Module parameters
+
+### Scale inputs: x * 2^n first (floor, ceil, round, trunc, to_int)
+
+`fpr_floor`, `fpr_floor_and_residue`, `fpr_floor_int_fpr_and_residue`, `fpr_ceil`, `fpr_ceil_and_residue`, `fpr_ceil_int_fpr_and_residue`, `fpr_round`, `fpr_trunc` and `fpr_to_int` each have two extra inputs:
+
+| Input | Meaning |
+|-------|---------|
+| `<module>_in_scale_en` | 0: the plain operation on x. 1: the operation on `x * 2^n` |
+| `<module>_in_scale_n [11:0]` | n, signed (-2048..2047) |
+
+For example `floor(x * 2^63)` (FALCON's ApproxExp, `fpr_expm_p63`) is `fpr_floor` with `scale_en = 1, scale_n = 63`. The reference code calls `fpr_trunc` there, which is the same for x >= 0. Tie `scale_en` to 0 when it is not needed (`fpr_top` does this).
+
+The scaling is done by `fpr_mul_pow2` at the input of each module: only the exponent changes, so `x * 2^n` is exact whenever it is a normal number, and the latency stays 1 cycle. Zero, subnormals, Inf and NaN pass through unscaled. Every output (int64, double, residue) is for `y = x * 2^n`.
+
+Scope: the int64 output is right for any zero or normal x and any n. If `x * 2^n` leaves the normal range, `fpr_mul_pow2` clamps the exponent so that the int64 still saturates (overflow) or rounds to 0, -1 or 1 (underflow) correctly. The double and residue outputs are right when `x * 2^n` is zero or normal.
 
 ### `fpr_to_int`: floor, ceil, trunc and round in one unit
 

@@ -319,6 +319,8 @@ module fpr_top #(
         .fpr_to_int_in_tvalid   (accept & sel_toint),
         .fpr_to_int_in_tdata    (in1_iso_toint),
         .fpr_to_int_mode        (in_op[1:0]),               // FLOOR, CEIL, TRUNC, ROUND = 8..11
+        .fpr_to_int_in_scale_en (1'b0),
+        .fpr_to_int_in_scale_n  (12'd0),
         .fpr_to_int_out_tvalid  (),
         .fpr_to_int_out_int     (toint_int),
         .fpr_to_int_out_fpr     (toint_fpr),

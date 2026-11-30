@@ -30,6 +30,9 @@ Designer: Sharath Pendyala
 // out_int: any input. |x| >= 2^63, Inf and NaN saturate by sign. Subnormals are
 //   handled as the tiny values they are (floor(-tiny) = -1, ceil(+tiny) = 1).
 // out_fpr, out_residue: same, with r = +0 for |x| >= 2^63.
+// fpr_to_int_in_scale_en = 1 multiplies the input by 2^fpr_to_int_in_scale_n (signed) first, e.g.
+// floor(x * 2^63) for FALCON's ApproxExp. Tie scale_en to 0 for the plain operation.
+// Scaled out of the normal range: the int64 result is still right (fpr_mul_pow2 clamps).
 module fpr_to_int #(
   parameter DEBUG       = 0,
   parameter FPR_OUT     = 1,
@@ -40,6 +43,8 @@ module fpr_to_int #(
 
   input  wire         fpr_to_int_in_tvalid,
   input  wire [63:0]  fpr_to_int_in_tdata,
+  input  wire         fpr_to_int_in_scale_en,  // 1: the input is x * 2^n
+  input  wire [11:0]  fpr_to_int_in_scale_n,   // n, signed
   input  wire [1:0]   fpr_to_int_mode,         // 00 floor, 01 ceil, 10 trunc, 11 round
 
   output wire         fpr_to_int_out_tvalid,
@@ -47,6 +52,16 @@ module fpr_to_int #(
   output wire [63:0]  fpr_to_int_out_fpr,      // double
   output wire [63:0]  fpr_to_int_out_residue   // double, x - out_fpr
 );
+
+  // x * 2^n first: exponent add only, exact (see fpr_mul_pow2). All logic below uses fpr_to_int_in_tdata_scaled.
+  wire [63:0] fpr_to_int_in_tdata_scaled;
+
+  fpr_mul_pow2 fpr_mul_pow2_inst (
+    .fpr_mul_pow2_in_tdata  (fpr_to_int_in_tdata),
+    .fpr_mul_pow2_scale_en  (fpr_to_int_in_scale_en),
+    .fpr_mul_pow2_scale_n   (fpr_to_int_in_scale_n),
+    .fpr_mul_pow2_out_tdata (fpr_to_int_in_tdata_scaled)
+  );
 
   localparam MODE_FLOOR = 2'b00;
   localparam MODE_CEIL  = 2'b01;
@@ -78,9 +93,9 @@ module fpr_to_int #(
   wire [63:0]  out_fpr;
   wire [63:0]  out_residue;
 
-  assign in1_sign          = fpr_to_int_in_tdata[63];
-  assign in1_exp           = fpr_to_int_in_tdata[62:52];
-  assign in1_mant          = fpr_to_int_in_tdata[51:0];
+  assign in1_sign          = fpr_to_int_in_tdata_scaled[63];
+  assign in1_exp           = fpr_to_int_in_tdata_scaled[62:52];
+  assign in1_mant          = fpr_to_int_in_tdata_scaled[51:0];
   assign in1_mant_extended = {1'b1, in1_mant};
 
   assign in1_is_zero             = (in1_exp == 11'd0) && (in1_mant == 52'd0);
@@ -135,7 +150,7 @@ module fpr_to_int #(
       assign mag_plus_one_exp = in1_exp + {10'd0, mag_plus_one[53]};
 
       assign out_fpr = in1_lt_one ? (up ? {in1_sign, 11'd1023, 52'd0} : 64'd0) : // +/-1.0 or +0
-                       in1_is_int ? fpr_to_int_in_tdata :
+                       in1_is_int ? fpr_to_int_in_tdata_scaled :
                        up         ? {in1_sign, mag_plus_one_exp, mag_plus_one[51:0]} :
                                     {in1_sign, in1_exp, mant_int_bits};
     end else begin : gen_no_fpr_out
@@ -204,7 +219,7 @@ module fpr_to_int #(
       assign res_exp            = 11'd959 + {5'd0, res_lead_one_loc} + {10'd0, res_mant_rounded[52]};
 
       assign out_residue = in1_out_of_int64_bounds ? 64'd0 :                    // x is an integer
-                           (in1_lt_half & ~up)     ? fpr_to_int_in_tdata :      // rounded = 0: r = x (incl. +/-0)
+                           (in1_lt_half & ~up)     ? fpr_to_int_in_tdata_scaled :      // rounded = 0: r = x (incl. +/-0)
                            res_is_zero             ? 64'd0 :                    // x is an integer: r = +0
                                                      {in1_sign ^ up, res_exp, res_mant_rounded[51:0]};
     end else begin : gen_no_residue_out

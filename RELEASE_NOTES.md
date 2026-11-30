@@ -1,3 +1,15 @@
+# FalconFloat v1.1.0 (unreleased)
+
+## New
+
+- **Scale inputs:** the floor, ceil, round and trunc modules and `fpr_to_int` can multiply their input by 2^n before rounding (`*_in_scale_en`, `*_in_scale_n`), e.g. `floor(x * 2^63)` for FALCON's ApproxExp. Only the exponent changes, so the scaled value is exact, and the latency stays 1 cycle. The logic is in the new `fpr_mul_pow2`.
+- **Tests:** `fpr_scale_gen_vectors.py` generates 220,016 scaled vectors (`fpr_scale_vectors.hex`). Each affected testbench runs its original vectors with scaling off, then a second pass with scaling on.
+
+## Compatibility
+
+- `fpr_floor`, `fpr_floor_and_residue`, `fpr_floor_int_fpr_and_residue`, `fpr_ceil`, `fpr_ceil_and_residue`, `fpr_ceil_int_fpr_and_residue`, `fpr_round`, `fpr_trunc` and `fpr_to_int` have two new input ports (`*_in_scale_en`, `*_in_scale_n`). Existing instantiations must connect them (tie `scale_en` to 0 for the old behavior), and compiles need `fpr_mul_pow2.sv`.
+- `fpr_top` is unaffected: it ties the scale inputs to 0.
+
 # FalconFloat v1.0.0
 
 First tagged release of FalconFloat, the open-source floating-point units for FALCON (FN-DSA) signature generation on FPGA (ICFPT 2026).

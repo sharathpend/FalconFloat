@@ -15,6 +15,9 @@ Designer: Sharath Pendyala
 // (-2^63 itself is exact). An exponent of 0 is treated as zero.
 `include "defines.vh"
 
+// fpr_round_in_scale_en = 1 multiplies the input by 2^fpr_round_in_scale_n (signed) first, e.g.
+// floor(x * 2^63) for FALCON's ApproxExp. Tie scale_en to 0 for the plain operation.
+// Scaled out of the normal range: the int64 result is still right (fpr_mul_pow2 clamps).
 module fpr_round #(
   parameter DEBUG = 0
 ) (
@@ -23,10 +26,22 @@ module fpr_round #(
 
   input  wire         fpr_round_in_tvalid,
   input  wire [63:0]  fpr_round_in_tdata,
+  input  wire         fpr_round_in_scale_en,  // 1: the input is x * 2^n
+  input  wire [11:0]  fpr_round_in_scale_n,   // n, signed
 
   output wire         fpr_round_out_tvalid,
   output wire [63:0]  fpr_round_out_tdata
 );
+
+  // x * 2^n first: exponent add only, exact (see fpr_mul_pow2). All logic below uses fpr_round_in_tdata_scaled.
+  wire [63:0] fpr_round_in_tdata_scaled;
+
+  fpr_mul_pow2 fpr_mul_pow2_inst (
+    .fpr_mul_pow2_in_tdata  (fpr_round_in_tdata),
+    .fpr_mul_pow2_scale_en  (fpr_round_in_scale_en),
+    .fpr_mul_pow2_scale_n   (fpr_round_in_scale_n),
+    .fpr_mul_pow2_out_tdata (fpr_round_in_tdata_scaled)
+  );
 
   wire         in1_sign;
   wire [10:0]  in1_exp;
@@ -55,9 +70,9 @@ module fpr_round #(
     (* dont_touch = "true" *) reg  [63:0] fpr_round_out_tdata_reg;
   `endif
 
-  assign in1_sign          = fpr_round_in_tdata[63];
-  assign in1_exp           = fpr_round_in_tdata[62:52];
-  assign in1_mant          = fpr_round_in_tdata[51:0];
+  assign in1_sign          = fpr_round_in_tdata_scaled[63];
+  assign in1_exp           = fpr_round_in_tdata_scaled[62:52];
+  assign in1_mant          = fpr_round_in_tdata_scaled[51:0];
   assign in1_mant_extended = {1'b1, in1_mant};
 
   // Compare the biased exponent directly, so no signed arithmetic is needed.

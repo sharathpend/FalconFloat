@@ -32,6 +32,9 @@ Designer: Sharath Pendyala
 //
 // Scope: inputs are +/-0 or normal with |x| < 2^63 (or x = -2^63). For |x| >= 2^63
 // the floor saturates and r = +0. An exponent of 0 is treated as zero.
+// fpr_floor_and_residue_in_scale_en = 1 multiplies the input by 2^fpr_floor_and_residue_in_scale_n (signed) first, e.g.
+// floor(x * 2^63) for FALCON's ApproxExp. Tie scale_en to 0 for the plain operation.
+// Scaled out of the normal range: the int64 result is still right (fpr_mul_pow2 clamps).
 module fpr_floor_and_residue #(
   parameter DEBUG = 0
 ) (
@@ -40,11 +43,23 @@ module fpr_floor_and_residue #(
 
   input  wire         fpr_floor_and_residue_in_tvalid,
   input  wire [63:0]  fpr_floor_and_residue_in_tdata,
+  input  wire         fpr_floor_and_residue_in_scale_en,  // 1: the input is x * 2^n
+  input  wire [11:0]  fpr_floor_and_residue_in_scale_n,   // n, signed
 
   output wire         fpr_floor_and_residue_out_tvalid,
   output wire [63:0]  fpr_floor_and_residue_out_floor,    // signed int64
   output wire [63:0]  fpr_floor_and_residue_out_residue   // double in [0, 1]
 );
+
+  // x * 2^n first: exponent add only, exact (see fpr_mul_pow2). All logic below uses fpr_floor_and_residue_in_tdata_scaled.
+  wire [63:0] fpr_floor_and_residue_in_tdata_scaled;
+
+  fpr_mul_pow2 fpr_mul_pow2_inst (
+    .fpr_mul_pow2_in_tdata  (fpr_floor_and_residue_in_tdata),
+    .fpr_mul_pow2_scale_en  (fpr_floor_and_residue_in_scale_en),
+    .fpr_mul_pow2_scale_n   (fpr_floor_and_residue_in_scale_n),
+    .fpr_mul_pow2_out_tdata (fpr_floor_and_residue_in_tdata_scaled)
+  );
 
   wire         in1_sign;
   wire [10:0]  in1_exp;
@@ -101,9 +116,9 @@ module fpr_floor_and_residue #(
     (* dont_touch = "true" *) reg  [63:0] fpr_floor_and_residue_out_residue_reg;
   `endif
 
-  assign in1_sign          = fpr_floor_and_residue_in_tdata[63];
-  assign in1_exp           = fpr_floor_and_residue_in_tdata[62:52];
-  assign in1_mant          = fpr_floor_and_residue_in_tdata[51:0];
+  assign in1_sign          = fpr_floor_and_residue_in_tdata_scaled[63];
+  assign in1_exp           = fpr_floor_and_residue_in_tdata_scaled[62:52];
+  assign in1_mant          = fpr_floor_and_residue_in_tdata_scaled[51:0];
   assign in1_mant_extended = {1'b1, in1_mant};
 
   assign in1_is_zero             = (in1_exp == 11'd0);
@@ -179,8 +194,8 @@ module fpr_floor_and_residue #(
   assign res_exp = 11'd959 + {5'd0, res_lead_one_loc} + {10'd0, res_mant_rounded[52]};
 
   assign out_residue = in1_out_of_int64_bounds        ? 64'd0 :                           // x is an integer
-                       (in1_lt_half & ~in1_sign)      ? fpr_floor_and_residue_in_tdata :  // 0 <= x < 0.5: r = x
-                       in1_is_zero                    ? fpr_floor_and_residue_in_tdata :  // -0: r = -0
+                       (in1_lt_half & ~in1_sign)      ? fpr_floor_and_residue_in_tdata_scaled :  // 0 <= x < 0.5: r = x
+                       in1_is_zero                    ? fpr_floor_and_residue_in_tdata_scaled :  // -0: r = -0
                        res_is_zero                    ? 64'd0 :                           // x is an integer: r = +0
                                                         {1'b0, res_exp, res_mant_rounded[51:0]};
 

@@ -13,8 +13,9 @@ Designer: Sharath Pendyala
 
 // Self-checking testbench for fpr_to_int. Each vector has a check mask, so other
 // vector files (e.g. the old per-module ones, converted) can be replayed too.
-// Generate vectors first:  python3 fpr_to_int_gen_vectors.py
-// Then:  iverilog -g2012 fpr_to_int_tb.sv fpr_to_int.sv leading_one_calc.sv && vvp a.out
+// Also replays fpr_scale_vectors.hex with scale_en / scale_n (x * 2^n first).
+// Generate vectors first:  python3 fpr_to_int_gen_vectors.py and fpr_scale_gen_vectors.py
+// Then:  iverilog -g2012 fpr_to_int_tb.sv fpr_to_int.sv leading_one_calc.sv fpr_mul_pow2.sv && vvp a.out
 // Another file:  vvp a.out +VECTORS=<file>
 module fpr_to_int_tb;
   reg         clk = 0;
@@ -29,12 +30,21 @@ module fpr_to_int_tb;
   reg  [63:0] vec_in, vec_int, vec_fpr, vec_res;
   reg  [8*256-1:0] fname;
   integer     fd, r, n = 0, err_int = 0, err_fpr = 0, err_res = 0;
+  reg                scale_en = 0;
+  reg  signed [11:0] scale_n = 0;
+  reg  [3:0]         s_en, s_chk;
+  reg  [11:0]        s_n;
+  reg  [63:0]        s_x;
+  reg  [63:0]        se [0:11];
+  integer            n_scaled = 0, sm;
 
   fpr_to_int dut (
     .clk                    (clk),
     .rst_n                  (rst_n),
     .fpr_to_int_in_tvalid   (in_tvalid),
     .fpr_to_int_in_tdata    (in_tdata),
+    .fpr_to_int_in_scale_en (scale_en),
+    .fpr_to_int_in_scale_n  (scale_n),
     .fpr_to_int_mode        (mode),
     .fpr_to_int_out_tvalid  (out_tvalid),
     .fpr_to_int_out_int     (out_int),
@@ -78,8 +88,41 @@ module fpr_to_int_tb;
     end
     $fclose(fd);
 
-    $display("fpr_to_int: checked %0d vectors, int errors %0d, fpr errors %0d, residue errors %0d -> %s",
-             n, err_int, err_fpr, err_res, (err_int + err_fpr + err_res == 0) ? "PASS" : "FAIL");
+    // Scaled inputs: x * 2^n first (fpr_scale_vectors.hex, modes 0..3)
+    fd = $fopen("fpr_scale_vectors.hex", "r");
+    if (fd == 0) begin
+      $display("ERROR: fpr_scale_vectors.hex not found. Run fpr_scale_gen_vectors.py first.");
+      $finish;
+    end
+    while (!$feof(fd)) begin
+      r = $fscanf(fd, "%1h%3h%1h%16h%16h%16h%16h%16h%16h%16h%16h%16h%16h%16h%16h%16h\n",
+                  s_en, s_n, s_chk, s_x, se[0], se[1], se[2], se[3], se[4], se[5], se[6], se[7], se[8], se[9], se[10], se[11]);
+      if (r == 16) begin
+        for (sm = 0; sm <= 3; sm = sm + 1) begin
+          @(negedge clk);
+          in_tdata = s_x; scale_en = s_en[0]; scale_n = s_n; mode = sm; in_tvalid = 1;
+          @(posedge clk); #1;   // 1-cycle latency
+          n_scaled = n_scaled + 1;
+          if (s_chk[0] && (!out_tvalid || out_int !== se[3*sm])) begin
+            err_int = err_int + 1;
+            if (err_int <= 5) $display("SCALED INT MISMATCH mode=%0d x=%h en=%0d n=%0d got=%h exp=%h", sm, s_x, s_en, scale_n, out_int, se[3*sm]);
+          end
+          if (s_chk[1] && (!out_tvalid || out_fpr !== se[3*sm+1])) begin
+            err_fpr = err_fpr + 1;
+            if (err_fpr <= 5) $display("SCALED FPR MISMATCH mode=%0d x=%h en=%0d n=%0d got=%h exp=%h", sm, s_x, s_en, scale_n, out_fpr, se[3*sm+1]);
+          end
+          if (s_chk[2] && (!out_tvalid || out_residue !== se[3*sm+2])) begin
+            err_res = err_res + 1;
+            if (err_res <= 5) $display("SCALED RESIDUE MISMATCH mode=%0d x=%h en=%0d n=%0d got=%h exp=%h", sm, s_x, s_en, scale_n, out_residue, se[3*sm+2]);
+          end
+        end
+      end
+    end
+    $fclose(fd);
+    scale_en = 0;
+
+    $display("fpr_to_int: checked %0d vectors (+ %0d scaled), int errors %0d, fpr errors %0d, residue errors %0d -> %s",
+             n, n_scaled, err_int, err_fpr, err_res, (err_int + err_fpr + err_res == 0) ? "PASS" : "FAIL");
     $finish;
   end
 endmodule

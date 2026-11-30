@@ -14,6 +14,9 @@ Designer: Sharath Pendyala
 // (-2^63 itself is exact).
 `include "defines.vh"
 
+// fpr_trunc_in_scale_en = 1 multiplies the input by 2^fpr_trunc_in_scale_n (signed) first, e.g.
+// floor(x * 2^63) for FALCON's ApproxExp. Tie scale_en to 0 for the plain operation.
+// Scaled out of the normal range: the int64 result is still right (fpr_mul_pow2 clamps).
 module fpr_trunc #(
   parameter DEBUG = 0
 ) (
@@ -22,10 +25,22 @@ module fpr_trunc #(
 
   input  wire         fpr_trunc_in_tvalid,
   input  wire [63:0]  fpr_trunc_in_tdata,
+  input  wire         fpr_trunc_in_scale_en,  // 1: the input is x * 2^n
+  input  wire [11:0]  fpr_trunc_in_scale_n,   // n, signed
 
   output wire         fpr_trunc_out_tvalid,
   output wire [63:0]  fpr_trunc_out_tdata
 );
+
+  // x * 2^n first: exponent add only, exact (see fpr_mul_pow2). All logic below uses fpr_trunc_in_tdata_scaled.
+  wire [63:0] fpr_trunc_in_tdata_scaled;
+
+  fpr_mul_pow2 fpr_mul_pow2_inst (
+    .fpr_mul_pow2_in_tdata  (fpr_trunc_in_tdata),
+    .fpr_mul_pow2_scale_en  (fpr_trunc_in_scale_en),
+    .fpr_mul_pow2_scale_n   (fpr_trunc_in_scale_n),
+    .fpr_mul_pow2_out_tdata (fpr_trunc_in_tdata_scaled)
+  );
 
   wire         in1_sign;
   wire [10:0]  in1_exp;
@@ -50,9 +65,9 @@ module fpr_trunc #(
     (* dont_touch = "true" *) reg  [63:0] fpr_trunc_out_tdata_reg;
   `endif
 
-  assign in1_sign          = fpr_trunc_in_tdata[63];
-  assign in1_exp           = fpr_trunc_in_tdata[62:52];
-  assign in1_mant          = fpr_trunc_in_tdata[51:0];
+  assign in1_sign          = fpr_trunc_in_tdata_scaled[63];
+  assign in1_exp           = fpr_trunc_in_tdata_scaled[62:52];
+  assign in1_mant          = fpr_trunc_in_tdata_scaled[51:0];
   assign in1_mant_extended = {1'b1, in1_mant};
 
   assign in1_lt_one              = (in1_exp < 11'd1023);

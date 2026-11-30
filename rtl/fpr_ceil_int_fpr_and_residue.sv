@@ -17,6 +17,9 @@ Designer: Sharath Pendyala
 // is built directly from x by clearing the fraction bits, plus one integer ulp
 // for a positive x with a fraction (exact, may carry into the exponent).
 // For |x| >= 2^63 the double ceil is x itself (the int64 ceil saturates).
+// fpr_ceil_int_fpr_and_residue_in_scale_en = 1 multiplies the input by 2^fpr_ceil_int_fpr_and_residue_in_scale_n (signed) first.
+// Tie scale_en to 0 for the plain operation.
+// Scaled out of the normal range: the int64 result is still right (fpr_mul_pow2 clamps).
 module fpr_ceil_int_fpr_and_residue #(
   parameter DEBUG = 0
 ) (
@@ -25,12 +28,24 @@ module fpr_ceil_int_fpr_and_residue #(
 
   input  wire         fpr_ceil_int_fpr_and_residue_in_tvalid,
   input  wire [63:0]  fpr_ceil_int_fpr_and_residue_in_tdata,
+  input  wire         fpr_ceil_int_fpr_and_residue_in_scale_en,  // 1: the input is x * 2^n
+  input  wire [11:0]  fpr_ceil_int_fpr_and_residue_in_scale_n,   // n, signed
 
   output wire         fpr_ceil_int_fpr_and_residue_out_tvalid,
   output wire [63:0]  fpr_ceil_int_fpr_and_residue_out_ceil_int, // signed int64
   output wire [63:0]  fpr_ceil_int_fpr_and_residue_out_ceil_fpr, // double
   output wire [63:0]  fpr_ceil_int_fpr_and_residue_out_residue   // double in [-1, 0]
 );
+
+  // x * 2^n first: exponent add only, exact (see fpr_mul_pow2). All logic below uses fpr_ceil_int_fpr_and_residue_in_tdata_scaled.
+  wire [63:0] fpr_ceil_int_fpr_and_residue_in_tdata_scaled;
+
+  fpr_mul_pow2 fpr_mul_pow2_inst (
+    .fpr_mul_pow2_in_tdata  (fpr_ceil_int_fpr_and_residue_in_tdata),
+    .fpr_mul_pow2_scale_en  (fpr_ceil_int_fpr_and_residue_in_scale_en),
+    .fpr_mul_pow2_scale_n   (fpr_ceil_int_fpr_and_residue_in_scale_n),
+    .fpr_mul_pow2_out_tdata (fpr_ceil_int_fpr_and_residue_in_tdata_scaled)
+  );
 
   wire         in1_sign;
   wire [10:0]  in1_exp;
@@ -63,16 +78,18 @@ module fpr_ceil_int_fpr_and_residue #(
     .rst_n                            (rst_n),
 
     .fpr_ceil_and_residue_in_tvalid   (fpr_ceil_int_fpr_and_residue_in_tvalid),
-    .fpr_ceil_and_residue_in_tdata    (fpr_ceil_int_fpr_and_residue_in_tdata),
+    .fpr_ceil_and_residue_in_tdata    (fpr_ceil_int_fpr_and_residue_in_tdata_scaled),
+    .fpr_ceil_and_residue_in_scale_en (1'b0),   // already scaled here
+    .fpr_ceil_and_residue_in_scale_n  (12'd0),
 
     .fpr_ceil_and_residue_out_tvalid  (fpr_ceil_int_fpr_and_residue_out_tvalid),
     .fpr_ceil_and_residue_out_ceil    (fpr_ceil_int_fpr_and_residue_out_ceil_int),
     .fpr_ceil_and_residue_out_residue (fpr_ceil_int_fpr_and_residue_out_residue)
   );
 
-  assign in1_sign = fpr_ceil_int_fpr_and_residue_in_tdata[63];
-  assign in1_exp  = fpr_ceil_int_fpr_and_residue_in_tdata[62:52];
-  assign in1_mant = fpr_ceil_int_fpr_and_residue_in_tdata[51:0];
+  assign in1_sign = fpr_ceil_int_fpr_and_residue_in_tdata_scaled[63];
+  assign in1_exp  = fpr_ceil_int_fpr_and_residue_in_tdata_scaled[62:52];
+  assign in1_mant = fpr_ceil_int_fpr_and_residue_in_tdata_scaled[51:0];
 
   assign in1_is_zero = (in1_exp == 11'd0);
   assign in1_lt_one  = (in1_exp < 11'd1023);
@@ -89,7 +106,7 @@ module fpr_ceil_int_fpr_and_residue #(
 
   assign out_ceil_fpr = in1_is_zero                     ? 64'd0 :
                         in1_lt_one                      ? (in1_sign ? 64'd0 : 64'h3FF0_0000_0000_0000) : // +0 or 1.0
-                        (in1_is_int | ~frac_is_nonzero) ? fpr_ceil_int_fpr_and_residue_in_tdata :
+                        (in1_is_int | ~frac_is_nonzero) ? fpr_ceil_int_fpr_and_residue_in_tdata_scaled :
                         in1_sign                        ? {1'b1, in1_exp, mant_int_bits} :
                                                           {1'b0, mag_plus_one_exp, mag_plus_one[51:0]};
 

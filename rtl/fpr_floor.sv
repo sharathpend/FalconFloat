@@ -11,6 +11,9 @@ Designer: Sharath Pendyala
 
 `include "defines.vh"
 
+// fpr_floor_in_scale_en = 1 multiplies the input by 2^fpr_floor_in_scale_n (signed) first, e.g.
+// floor(x * 2^63) for FALCON's ApproxExp. Tie scale_en to 0 for the plain operation.
+// Scaled out of the normal range: the int64 result is still right (fpr_mul_pow2 clamps).
 module fpr_floor #(
   parameter DEBUG = 0
 ) (
@@ -19,10 +22,22 @@ module fpr_floor #(
 
   input  wire         fpr_floor_in_tvalid,
   input  wire [63:0]  fpr_floor_in_tdata,
+  input  wire         fpr_floor_in_scale_en,  // 1: the input is x * 2^n
+  input  wire [11:0]  fpr_floor_in_scale_n,   // n, signed
 
   output wire         fpr_floor_out_tvalid,
   output wire [63:0]  fpr_floor_out_tdata
 );
+
+  // x * 2^n first: exponent add only, exact (see fpr_mul_pow2). All logic below uses fpr_floor_in_tdata_scaled.
+  wire [63:0] fpr_floor_in_tdata_scaled;
+
+  fpr_mul_pow2 fpr_mul_pow2_inst (
+    .fpr_mul_pow2_in_tdata  (fpr_floor_in_tdata),
+    .fpr_mul_pow2_scale_en  (fpr_floor_in_scale_en),
+    .fpr_mul_pow2_scale_n   (fpr_floor_in_scale_n),
+    .fpr_mul_pow2_out_tdata (fpr_floor_in_tdata_scaled)
+  );
 
   wire        in1_sign;
   wire [10:0] in1_exp;
@@ -59,9 +74,9 @@ module fpr_floor #(
   `endif
 
 
-  assign in1_sign = fpr_floor_in_tdata[63];
-  assign in1_exp  = fpr_floor_in_tdata[(63-1)-:11]; // 62:52
-  assign in1_mant = fpr_floor_in_tdata[(63-1-11):0]; // 51:0
+  assign in1_sign = fpr_floor_in_tdata_scaled[63];
+  assign in1_exp  = fpr_floor_in_tdata_scaled[(63-1)-:11]; // 62:52
+  assign in1_mant = fpr_floor_in_tdata_scaled[(63-1-11):0]; // 51:0
 
   assign in1_exp_adjusted  = in1_exp - 10'd1023;
   assign in1_exp_adjusted_lt_0 = (in1_exp < 11'd1023) ? 1'b1 : 1'b0; // in1_exp - 11'd1023 < 0
