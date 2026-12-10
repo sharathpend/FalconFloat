@@ -10,7 +10,7 @@ Each unit in `rtl/` is a standalone module with its own testbench, and they are 
 
 ## Citation
 
-**DOI**: To be added soon.
+**DOI**: DOI 10.1109/ICFPT69543.2026.00040
 
 **BibTeX**:
 
