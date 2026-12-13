@@ -28,10 +28,10 @@ spendya@ncsu.edu
 
 sharathpawan@gmail.com
 
-## Acknowledgements
+## Acknowledgement
 
 This paper is supported in part by the National Science Foundation (NSF) Award No. 2350142 and Deutsche Forschungsgemeinschaft (DFG) Award No. 543352068.
 
 ## Planned updates
 
-We plan to add a few configurations of exponential IPs targeting FALCON. Expected: December 2026 - January 2027.
+We plan to add a few exponential IP configurations targeting FALCON. Expected: February 2027.
