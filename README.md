@@ -10,7 +10,9 @@ Each unit in `rtl/` is a standalone module with its own testbench, and they are 
 
 ## Citation
 
-**DOI**: DOI 10.1109/ICFPT69543.2026.00040
+_The DOI is from the proceedings, but it is not yet showing up on doi.org_
+
+**DOI**: ```10.1109/ICFPT69543.2026.00040```
 
 **BibTeX**:
 
