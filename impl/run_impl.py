@@ -143,7 +143,13 @@ def ports(module):
     if not m:
         raise SystemExit(f"cannot find the port list of {module}")
     body = re.sub(r"//[^\n]*", "", m.group(1))
-    return re.findall(r"\b(input|output)\s+wire\s*(?:signed\s*)?(\[[^\]]+\])?\s*(\w+)", body)
+    # ports declared wire, reg or logic (or with no type); every port must be found, or the wrapper would leave it
+    # unconnected and synthesis could remove the logic behind it
+    found = re.findall(r"\b(input|output)\s+(?:wire\s+|reg\s+|logic\s+)?(?:signed\s*)?(\[[^\]]+\])?\s*(\w+)", body)
+    declared = len(re.findall(r"\b(?:input|output)\b", body))
+    if len(found) != declared:
+        raise SystemExit(f"{module}: found {len(found)} ports, but the port list declares {declared}")
+    return found
 
 
 def wrapper(name, module, params, defines, ties, opens):
