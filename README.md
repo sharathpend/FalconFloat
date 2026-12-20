@@ -4,6 +4,8 @@
 
 **Conference**: Proceedings of the 2026 International Conference on Field Programmable Technology (ICFPT), December 7-10, 2026, Honolulu, Hawaii, USA.
 
+**Read the paper**: https://sharathpend.github.io/papers/FalconFloat_FPT2026.pdf
+
 ## What is included
 
 FP64 (IEEE-754 double) units for FALCON in `rtl/`, bit-exact with FALCON's reference floating-point code in their default settings. The IEEE
