@@ -18,6 +18,7 @@ builds in Vivado in the non-project and the project flow with its multicycle con
 - [Example 3: MAC](#example-3-mac)
 - [Example 4: butterfly](#example-4-butterfly)
 - [Building in Vivado](#building-in-vivado)
+- [Rough clock rates](#rough-clock-rates)
 - [Checklist for your own design](#checklist-for-your-own-design)
 
 ## Two kinds of units, two ways to constrain them
@@ -328,6 +329,43 @@ One Vivado batch script does everything:
 
 Instance paths survive synthesis even when the hierarchy is flattened: Vivado keeps them as the prefix of each
 cell's name, so `u_core/u_fma0` still finds the unit's registers.
+
+## Rough clock rates
+
+What to expect on an xczu7ev-ffvc1156-2-e (Zynq UltraScale+, -2) with Vivado 2026.1, out of context, default
+multiplier, default directives. These are not tuned best results, only rough values: expect a few percent either way
+with another seed, strategy, Vivado version or surrounding design, and less on a slower part. "Clock" is the clock
+every path meets, with N-cycle paths counted as N periods; "one result every" is in clock cycles.
+
+| Unit and setting | Multicycle | Clock | One result every | Note |
+|---|---|---:|---:|---|
+| `fpr_add` | none | ~160 MHz | 1 | |
+| `fpr_mul` | none | ~170 MHz | 1 | |
+| `fpr_floor` | none | ~260 MHz | 1 | |
+| `fpr_mul`, `fpr_add`, `fpr_floor` (Example 1) | 3, 2, 2 cycles | ~250 MHz | 11 | the state machine runs them one after the other |
+| `fpr_fma`, `FUSED = 0`, `REG_STAGES = 1` | none | ~70 MHz | 1 | |
+| `fpr_fma`, `FUSED = 0`, `REG_STAGES = 1` (Example 2) | `FMA_CYCLES = 2` | ~140 MHz | 2 | about 2x the 1-cycle clock, so about the same throughput |
+| `fpr_fma`, `FUSED = 1`, `REG_STAGES = 1` | `FMA_CYCLES = 2` | ~155 MHz | 2 | |
+| `fpr_fma`, `FUSED = 1`, `REG_STAGES = 1` | `FMA_CYCLES = 3` | ~225 MHz | 3 | |
+| `fpr_fma`, `FUSED = 1`, `REG_STAGES = 2` | none | ~120 MHz | 1 | |
+| `fpr_fma`, `FUSED = 1`, `REG_STAGES = 2` | `MUL_CYCLES = 2`, `ADD_CYCLES = 2` | ~230 MHz | 2 | the most results per microsecond of these |
+| `fpr_mac`, `FUSED = 1`, `REG_STAGES = 1` | none | ~80 MHz | 1 | |
+| `fpr_mac`, `FUSED = 1`, `REG_STAGES = 2` | none | ~110 MHz | 2 | the next term needs the new sum |
+| `fpr_mac`, `REG_STAGES = 2` (Example 3, `FUSED = 0`) | `MUL_CYCLES = 2`, `ADD_CYCLES = 2` | ~225 MHz | 4 | |
+| `fpr_butterfly`, `FUSED = 0`, `REG_STAGES = 1` | none | ~70 MHz | 1 | |
+| `fpr_butterfly`, `FUSED = 0`, `REG_STAGES = 1` (Example 4) | `STAGE1..3_CYCLES = 2` | ~135 MHz | 2 | |
+| `fpr_butterfly`, `FUSED = 0`, `REG_STAGES = 1` | `STAGE1..3_CYCLES = 3` | ~200 MHz | 3 | |
+
+A multicycle setting raises the clock, not the throughput of that unit: N cycles per result at about N times the
+clock. It pays off when the rest of the design needs the faster clock, or when it is combined with a register stage
+(`REG_STAGES = 2` with 2 cycles per stage gives both).
+
+The full tables, with area, latency, the IEEE versions and the other multipliers:
+[results/impl/SUMMARY.md](../../results/impl/SUMMARY.md) (every unit, no multicycle),
+[results/impl_mcp/SUMMARY.md](../../results/impl_mcp/SUMMARY.md) (multicycle options),
+[results/impl_mcp/COMPARISON.md](../../results/impl_mcp/COMPARISON.md) (multicycle options next to register stages)
+and [results/impl_fft/SUMMARY.md](../../results/impl_fft/SUMMARY.md) (FFT unit). The defaults in
+[`vivado/examples.tcl`](vivado/examples.tcl) are at or a little below the example rows above.
 
 ## Checklist for your own design
 

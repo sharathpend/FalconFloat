@@ -12,7 +12,7 @@ set ex_repo [file normalize [file join $ex_here .. .. ..]]     ;# the FalconFloa
 #               name        directory    top                    constraints                     period (ns)
 set ex_table {
   basic      basic_units  basic_mcp_example      {xdc basic_mcp_example.xdc}    5.0
-  fma        fma          fma_mcp_example        {tcl u_fma}                    6.5
+  fma        fma          fma_mcp_example        {tcl u_fma}                    7.5
   mac        mac          mac_mcp_example        {tcl u_mac}                    4.5
   butterfly  butterfly    butterfly_mcp_example  {tcl u_bfly}                   7.5
 }

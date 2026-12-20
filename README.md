@@ -43,6 +43,18 @@ For designs that need IEEE-754 special values, `rtl_ieee/` has a version of each
 
 [MODULE_INTERFACES.md](MODULE_INTERFACES.md) describes every module's inputs and outputs, latency and handshake, and how long the inputs must be held: one cycle normally, N cycles if you enable the optional N-cycle multicycle path constraints (N = 2 in the provided file). Note that the patterns in the constraint file match every copy of a unit, including those inside the wrappers: restrict them to your instance (see the warning in the multicycle section). It covers `rtl/` and `rtl_ieee/`, and the multicycle options of the FMA, MAC and butterfly, which give each stage several clock cycles instead of a register (with a Tcl helper, `constraints/falconfloat_mcp.tcl`, that writes the matching constraints). Worked examples with testbenches and Vivado scripts, for the basic units and for the FMA, MAC and butterfly, are in [examples/multicycle/](examples/multicycle/README.md).
 
+## Vivado results
+
+Area and clock rates of the units, built out of context with Vivado 2026.1 on an xczu7ev-ffvc1156-2-e (Zynq
+UltraScale+, -2), in each unit's own register wrapper (the area is the unit's alone):
+
+- [results/impl/SUMMARY.md](results/impl/SUMMARY.md): every unit, each multiplier choice, the original and the IEEE versions.
+- [results/impl_mcp/SUMMARY.md](results/impl_mcp/SUMMARY.md) and [COMPARISON.md](results/impl_mcp/COMPARISON.md): the multicycle options of the FMA, MAC and butterfly, and how they compare with register stages.
+- [results/impl_fft/SUMMARY.md](results/impl_fft/SUMMARY.md): the FFT unit with 1 and 2 butterflies.
+- [examples/multicycle/README.md](examples/multicycle/README.md#rough-clock-rates): a short table of rough clock rates to expect for common settings.
+
+`impl/run_impl.py` rebuilds them (see its header for the sets and options).
+
 ## Citation
 
 _The DOI is from the proceedings, but it is not yet showing up on doi.org_
