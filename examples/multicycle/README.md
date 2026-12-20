@@ -267,6 +267,68 @@ Another way is to call `ff_apply_mcp` from a `tcl.pre` script of `opt_design`
   so its slack shrinks N times as fast as the period. The design needs the largest `period - slack / N` over all
   paths; `summary.txt` gives it as `period_needed` (MODULE_INTERFACES.md, "Fmax with multicycle paths").
 
+### Why the constraints come after synthesis
+
+Constraints are often thought of as something that must be in place before synthesis starts. For these, it is the
+other way round, and nothing is rerun.
+
+**How Vivado applies constraints.** Vivado keeps one design in memory and runs each step on it: `synth_design`, then
+`opt_design`, `place_design`, `route_design`. A constraint is a Tcl command that attaches to the cells or pins of
+that design, and every step after it obeys it. When the multicycle constraints are applied right after
+`synth_design`:
+
+- **Synthesis is not rerun.** It ran with the clock only, so it treated these paths as 1-cycle and may have
+  optimized them harder than needed. The logic is correct either way.
+- **Implementation sees the multicycle paths from the start.** `opt_design`, placement, routing, `phys_opt_design`
+  and the timing reports all use them. That is where they matter: it is where the tools decide whether a path meets
+  timing.
+
+**Most constraints already work this way.** In a project, Vivado reads `constrs_1` again at the start of
+implementation and applies it to the synthesized netlist, not to the RTL. What really needs to be there before
+synthesis is the clock, so that synthesis knows its target. That is why the scripts read `clock.xdc` first and the
+multicycle constraints after `synth_design`.
+
+**Why these cannot go in earlier:**
+
+- **Register names:** the netlist names (`u_mul/fpr_mul_out_tdata_reg_reg[5]`) only exist once synthesis has
+  created them.
+- **The safety check:** `ff_apply_mcp` checks each register's clock-enable pin, which only exists once synthesis has
+  mapped the logic to flip-flops.
+
+**What is saved for later builds:**
+
+- **Non-project flow:** the constraints live only in memory, so every build applies them again after `synth_design`,
+  as `build_nonproject.tcl` does. They are part of the build script, like the clock. A checkpoint
+  (`write_checkpoint`, e.g. `post_route.dcp`) stores them, so opening it later keeps them.
+- **Project flow:** the `.xdc` or Tcl file is stored in the project's constraint set, marked for implementation
+  only, and every implementation run applies it again. Editing it makes only implementation out of date, not
+  synthesis.
+- **A fixed constraint file:** after `ff_apply_mcp`, `write_xdc -exceptions_only mcp.xdc` writes what it set. That
+  file names netlist registers, so it is only valid while the design, its parameters and the synthesis settings stay
+  the same. Running `ff_apply_mcp` again is safer: it reads the counts from the RTL every time.
+- **Another design:** keep the same lines in its flow. `ff_apply_mcp` finds the tagged registers in whatever design it
+  is given, so nothing is carried over by hand.
+
+### The non-project flow, step by step
+
+One Vivado batch script does everything:
+
+1. Read the sources and the clock constraint, then run `synth_design`. Synthesis has finished when the command
+   returns.
+2. `source constraints/falconfloat_mcp.tcl` (defines `ff_apply_mcp`).
+3. Apply the multicycle constraints, by instance:
+   - **FMA, MAC, butterfly:** `ff_apply_mcp <instance path>` for each unit, e.g. `ff_apply_mcp u_core/u_fma0`. The
+     instance path is the one you gave the unit in your RTL, but it only limits the search. Inside it, the helper
+     finds the registers by their `ff_mcp` tag and takes the cycle counts from the unit's parameters, so you do not
+     name paths or give numbers. With no argument it covers the whole design.
+   - **Basic units:** `read_xdc` of your hand-written lines. There you give both the instance path and the register
+     names, and the numbers must match your schedule.
+4. `report_exceptions` to check what each constraint reached.
+5. Implementation: `opt_design`, `place_design`, `phys_opt_design`, `route_design`.
+
+Instance paths survive synthesis even when the hierarchy is flattened: Vivado keeps them as the prefix of each
+cell's name, so `u_core/u_fma0` still finds the unit's registers.
+
 ## Checklist for your own design
 
 1. **Pick the kind.** Basic 1-cycle unit: hand-written constraints and your own schedule. FMA, MAC, butterfly: set
