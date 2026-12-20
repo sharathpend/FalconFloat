@@ -115,6 +115,9 @@ The same applies to the `_ieee` versions.
 
 ## Multicycle options in FMA, MAC and butterfly
 
+Worked examples of both kinds (the basic units with hand-written constraints, and FMA, MAC and butterfly with
+`ff_apply_mcp`), with testbenches and Vivado scripts: [examples/multicycle/](examples/multicycle/README.md).
+
 `fpr_fma`, `fpr_fma_top`, `fpr_mac` and `fpr_butterfly` (and their `_ieee` versions) can give each register stage a
 number of clock cycles instead of adding registers. Each count is the multicycle path length of one stage; 1 (the
 default) is a normal 1-cycle stage, and with every count at 1 the units are exactly as before (same logic, same

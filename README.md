@@ -41,7 +41,7 @@ For designs that need IEEE-754 special values, `rtl_ieee/` has a version of each
 
 ## Module interfaces
 
-[MODULE_INTERFACES.md](MODULE_INTERFACES.md) describes every module's inputs and outputs, latency and handshake, and how long the inputs must be held: one cycle normally, N cycles if you enable the optional N-cycle multicycle path constraints (N = 2 in the provided file). Note that the patterns in the constraint file match every copy of a unit, including those inside the wrappers: restrict them to your instance (see the warning in the multicycle section). It covers `rtl/` and `rtl_ieee/`, and the multicycle options of the FMA, MAC and butterfly, which give each stage several clock cycles instead of a register (with a Tcl helper, `constraints/falconfloat_mcp.tcl`, that writes the matching constraints).
+[MODULE_INTERFACES.md](MODULE_INTERFACES.md) describes every module's inputs and outputs, latency and handshake, and how long the inputs must be held: one cycle normally, N cycles if you enable the optional N-cycle multicycle path constraints (N = 2 in the provided file). Note that the patterns in the constraint file match every copy of a unit, including those inside the wrappers: restrict them to your instance (see the warning in the multicycle section). It covers `rtl/` and `rtl_ieee/`, and the multicycle options of the FMA, MAC and butterfly, which give each stage several clock cycles instead of a register (with a Tcl helper, `constraints/falconfloat_mcp.tcl`, that writes the matching constraints). Worked examples with testbenches and Vivado scripts, for the basic units and for the FMA, MAC and butterfly, are in [examples/multicycle/](examples/multicycle/README.md).
 
 ## Citation
 

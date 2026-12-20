@@ -15,11 +15,15 @@ sim/work/
 sim/work_mcp/
 sim/work_fft/
 sim_ieee/work/
+examples/multicycle/work/
 
 # Vivado: build folders, projects and the files it drops in the folder it runs from.
 # Results worth keeping are copied into results/ by scripts/vivado/collect.py.
 /vivado_*/
 /build/
+# examples/multicycle/vivado/build_*.tcl output folders
+/nonproject_*/
+/project_*/
 .Xil/
 *.jou
 *.log
