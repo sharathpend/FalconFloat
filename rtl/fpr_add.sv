@@ -16,7 +16,9 @@ Designer: Sharath Pendyala
 // zero or normal. Inf, NaN, subnormals and exponent overflow/underflow are not
 // handled; an exponent of 0 on an input is treated as zero.
 module fpr_add #(
-  parameter DEBUG = 0
+  parameter DEBUG       = 0,
+  parameter OUT_LOAD_EN = 0, // 1: the output data register only loads when in_tvalid = 1 (fpr_butterfly)
+  parameter FF_MCP      = 1  // ff_mcp attribute of the output data register (fpr_butterfly multicycle)
 ) (
   input  wire         clk,
   input  wire         rst_n,
@@ -55,12 +57,23 @@ module fpr_add #(
   wire        both_zero;
   wire [63:0] out_tdata;
 
+  // A multicycle register (count > 1) is pure data: no reset, its load on the clock enable (direct_enable on the
+  // load signal, extract_enable) and all data logic on D (extract_reset = "no"), so the multicycle constraint on
+  // D covers exactly the data paths and the load keeps 1-cycle timing. constraints/falconfloat_mcp.tcl checks
+  // this in the netlist and leaves any register that does not match at 1 cycle.
+  localparam XR_OUT = (FF_MCP > 1) ? "no" : "yes";
+  localparam XE_OUT = "yes";
+  localparam DE_OUT = (FF_MCP > 1) ? "yes" : "no";
+  (* direct_enable = DE_OUT *) wire out_load;
+  assign out_load = !OUT_LOAD_EN || fpr_add_in_tvalid;
+  localparam RST_OUT = (FF_MCP == 1);  // the data register is reset only without a multicycle window
+
   `ifdef FPGA_DESIGN
     (* dont_touch = "true" *) reg         fpr_add_out_tvalid_reg = 'd0;
-    (* dont_touch = "true" *) reg  [63:0] fpr_add_out_tdata_reg = 'd0;
+    (* dont_touch = "true", ff_mcp = FF_MCP, extract_reset = XR_OUT, extract_enable = XE_OUT *) reg  [63:0] fpr_add_out_tdata_reg = 'd0;
   `else
     (* dont_touch = "true" *) reg         fpr_add_out_tvalid_reg;
-    (* dont_touch = "true" *) reg  [63:0] fpr_add_out_tdata_reg;
+    (* dont_touch = "true", ff_mcp = FF_MCP, extract_reset = XR_OUT, extract_enable = XE_OUT *) reg  [63:0] fpr_add_out_tdata_reg;
   `endif
 
   // ---------------------------------------------------------------------------
@@ -129,10 +142,17 @@ module fpr_add #(
   always@ (posedge clk) begin
     if (~rst_n) begin
       fpr_add_out_tvalid_reg <= 0;
-      fpr_add_out_tdata_reg <= 0;
     end else begin
       fpr_add_out_tvalid_reg <= fpr_add_in_tvalid;
-      fpr_add_out_tdata_reg  <= out_tdata;
+    end
+  end
+
+  // Data: reset only without a multicycle window (a multicycle register is pure data: load on CE, data on D)
+  always@ (posedge clk) begin
+    if (RST_OUT && ~rst_n) begin
+      fpr_add_out_tdata_reg <= 0;
+    end else if (out_load) begin
+      fpr_add_out_tdata_reg <= out_tdata;
     end
   end
 

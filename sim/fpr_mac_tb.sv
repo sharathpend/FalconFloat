@@ -18,8 +18,13 @@ Designer: Sharath Pendyala
 module fpr_mac_tb #(
   parameter FUSED         = 1,
   parameter REG_STAGES    = 1,
-  parameter INTERNAL_MULT = 0
+  parameter INTERNAL_MULT = 0,
+  parameter FMA_CYCLES    = 1,  // multicycle options, see fpr_mac
+  parameter MUL_CYCLES    = 1,
+  parameter ADD_CYCLES    = 1
 );
+  localparam MCP = (REG_STAGES == 2) ? ((MUL_CYCLES > 1) || (ADD_CYCLES > 1)) : (FMA_CYCLES > 1);
+  localparam C_A = (REG_STAGES == 2) ? MUL_CYCLES : FMA_CYCLES; // window of the first register stage
   localparam MAX_VEC = 200000;
   localparam INVALID = 64'hFFFF_FFFF_FFFF_FFFF; // out of scope for this mode, not checked
 
@@ -44,12 +49,15 @@ module fpr_mac_tb #(
   reg  [63:0]  a, b, ef, eu;
   reg  [3:0]   o, cl;
   reg          fire;
-  integer      fd, r, i, nvec = 0, k = 0, n = 0, skipped = 0, err = 0, cycles = 0;
+  integer      fd, r, i, nvec = 0, k = 0, n = 0, skipped = 0, err = 0, cycles = 0, mcp_err = 0, mcp_loads = 0;
 
   fpr_mac #(
     .FUSED         (FUSED),
     .REG_STAGES    (REG_STAGES),
-    .INTERNAL_MULT (INTERNAL_MULT)
+    .INTERNAL_MULT (INTERNAL_MULT),
+    .FMA_CYCLES    (FMA_CYCLES),
+    .MUL_CYCLES    (MUL_CYCLES),
+    .ADD_CYCLES    (ADD_CYCLES)
   ) dut (
     .clk                  (clk),
     .rst_n                (rst_n),
@@ -70,6 +78,17 @@ module fpr_mac_tb #(
   assign mult_result = INTERNAL_MULT ? 128'd0 : mult_in1 * mult_in2;
 
   always #5 clk = ~clk;
+
+  // Multicycle window checks: the first stage's sources (inputs and the addend = accumulator or cleared value),
+  // and the D input of the accumulator register
+  generate
+    if (MCP) begin : gen_check
+      mcp_stable_check #(.W (195), .N (C_A), .NAME ("inputs + addend")) chk_in (
+        .clk (clk), .rst_n (rst_n), .load (dut.fpr_fma_inst.a_load), .data ({in1, in2, op, acc_clear, dut.addend}));
+      mcp_stable_check #(.W (64), .N ((REG_STAGES == 2) ? ADD_CYCLES : FMA_CYCLES), .NAME ("accumulator D")) chk_out (
+        .clk (clk), .rst_n (rst_n), .load (dut.fpr_fma_inst.b_load), .data (dut.fpr_fma_inst.out_tdata));
+    end
+  endgenerate
 
   // Accumulator checker, in order
   always @(negedge clk) begin
@@ -123,11 +142,57 @@ module fpr_mac_tb #(
     end
     @(negedge clk);
     in_tvalid = 0;
-    repeat (REG_STAGES + 2) @(negedge clk);
+    repeat (8 * (FMA_CYCLES + MUL_CYCLES + ADD_CYCLES) + 4) @(negedge clk);
+    if (MCP) begin
+      mcp_err   = gen_check.chk_in.errors + gen_check.chk_out.errors;
+      mcp_loads = gen_check.chk_in.loads  + gen_check.chk_out.loads;
+    end
+    err = err + mcp_err;
 
     if (k != nvec) err = err + 1;
-    $display("fpr_mac FUSED=%0d REG_STAGES=%0d INTERNAL_MULT=%0d: checked %0d steps (%0d out of scope) in %0d cycles, %0d errors -> %s",
-             FUSED, REG_STAGES, INTERNAL_MULT, n, skipped, cycles, err, (err == 0) ? "PASS" : "FAIL");
+    if (MCP)
+      $display("fpr_mac FUSED=%0d REG_STAGES=%0d INTERNAL_MULT=%0d FMA/MUL/ADD_CYCLES=%0d/%0d/%0d: checked %0d steps (%0d out of scope) in %0d cycles, %0d multicycle window loads checked (%0d violations), %0d errors -> %s",
+               FUSED, REG_STAGES, INTERNAL_MULT, FMA_CYCLES, MUL_CYCLES, ADD_CYCLES, n, skipped, cycles, mcp_loads, mcp_err, err, (err == 0) ? "PASS" : "FAIL");
+    else
+      $display("fpr_mac FUSED=%0d REG_STAGES=%0d INTERNAL_MULT=%0d: checked %0d steps (%0d out of scope) in %0d cycles, %0d errors -> %s",
+               FUSED, REG_STAGES, INTERNAL_MULT, n, skipped, cycles, err, (err == 0) ? "PASS" : "FAIL");
     $finish;
+  end
+endmodule
+
+// Checks the condition that makes an N-cycle multicycle path safe: at every clock edge where `load` is 1,
+// `data` (the sources of the path, or the D input of the register) has had the same value at the N edges
+// ending with this one. Zero-delay simulation cannot show a multicycle timing failure, but it can show a
+// schedule that would make one possible.
+module mcp_stable_check #(
+  parameter W    = 64,
+  parameter N    = 1,
+  parameter NAME = "mcp"
+) (
+  input  wire         clk,
+  input  wire         rst_n,
+  input  wire         load,
+  input  wire [W-1:0] data
+);
+  reg  [W-1:0] prev;
+  integer      stable = 0;   // edges at which data has had its current value, this one included
+  integer      errors = 0;
+  integer      loads  = 0;
+
+  always @(posedge clk) begin
+    if (!rst_n) begin
+      stable = 0;
+    end else begin
+      stable = (data === prev) ? stable + 1 : 1;
+      if (load) begin
+        loads = loads + 1;
+        if (stable < N) begin
+          errors = errors + 1;
+          if (errors <= 5)
+            $display("MCP WINDOW %0s: loaded after %0d stable cycle(s), needs %0d (t=%0t)", NAME, stable, N, $time);
+        end
+      end
+    end
+    prev = data;
   end
 endmodule

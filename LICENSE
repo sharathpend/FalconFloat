@@ -70,3 +70,19 @@ following conditions:
    This license does not grant any rights in the copyright holder's
    trademarks, service marks, trade names, or logos, and does not grant any
    rights under any patents.
+
+7. THIRD-PARTY SOFTWARE
+
+   This license covers only the FalconFloat RTL, testbenches, scripts and
+   documentation written by the copyright holder above. It does not cover
+   third-party software that is used with or distributed alongside
+   FalconFloat, such as Berkeley SoftFloat and Berkeley TestFloat by John R.
+   Hauser (Copyright The Regents of the University of California), which
+   may be included as git submodules. Such software remains under the
+   license chosen by its own authors (for SoftFloat and TestFloat, the
+   BSD-style license in the COPYING.txt file of each), and its use,
+   modification and distribution are governed by that license alone, not by
+   this one. A program built from both FalconFloat code and third-party
+   software (for example scripts_ieee/sf_ref.c linked with SoftFloat) is
+   subject to this license for the FalconFloat parts and to the third-party
+   license for the third-party parts.

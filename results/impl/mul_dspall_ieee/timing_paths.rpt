@@ -1,0 +1,1400 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date              : Thu Dec 17 23:37:10 2026
+| Host              : build-host running 64-bit Red Hat Enterprise Linux 9.8 (Plow)
+| Command           : report_timing -max_paths 10 -nworst 1 -setup -file timing_paths_p1.rpt
+| Design            : impl_top
+| Device            : xczu7ev-ffvc1156
+| Speed File        : -2  PRODUCTION 1.31 12-08-2025
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -0.138ns  (required time - arrival time)
+  Source:                 fpr_mul_in1_tdata_r2_reg[50]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.325ns period=6.650ns})
+  Destination:            u_mut/fpr_mul_out_tdata_reg_reg[53]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.325ns period=6.650ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.650ns  (clk rise@6.650ns - clk rise@0.000ns)
+  Data Path Delay:        6.768ns  (logic 3.529ns (52.144%)  route 3.239ns (47.856%))
+  Logic Levels:           32  (CARRY8=15 DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1 LUT2=1 LUT3=1 LUT4=3 LUT5=3 LUT6=3)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 6.670 - 6.650 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=454, unset)          0.030     0.030    clk
+    SLICE_X93Y277        FDRE                                         r  fpr_mul_in1_tdata_r2_reg[50]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X93Y277        FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  fpr_mul_in1_tdata_r2_reg[50]/Q
+                         net (fo=5, routed)           0.468     0.574    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/A[24]
+    DSP48E2_X12Y107      DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_A[24]_A2_DATA[24])
+                                                      0.192     0.766 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_A_B_DATA_INST/A2_DATA[24]
+                         net (fo=1, routed)           0.000     0.766    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_A_B_DATA.A2_DATA<24>
+    DSP48E2_X12Y107      DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_A2_DATA[24]_A2A1[24])
+                                                      0.076     0.842 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_PREADD_DATA_INST/A2A1[24]
+                         net (fo=1, routed)           0.000     0.842    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_PREADD_DATA.A2A1<24>
+    DSP48E2_X12Y107      DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_A2A1[24]_U[31])
+                                                      0.505     1.347 f  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_MULTIPLIER_INST/U[31]
+                         net (fo=1, routed)           0.000     1.347    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_MULTIPLIER.U<31>
+    DSP48E2_X12Y107      DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[31]_U_DATA[31])
+                                                      0.047     1.394 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_M_DATA_INST/U_DATA[31]
+                         net (fo=1, routed)           0.000     1.394    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_M_DATA.U_DATA<31>
+    DSP48E2_X12Y107      DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[31]_ALU_OUT[31])
+                                                      0.585     1.979 f  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_ALU_INST/ALU_OUT[31]
+                         net (fo=1, routed)           0.000     1.979    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_ALU.ALU_OUT<31>
+    DSP48E2_X12Y107      DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[31]_P[31])
+                                                      0.109     2.088 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_OUTPUT_INST/P[31]
+                         net (fo=3, routed)           0.485     2.573    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod[31]
+    SLICE_X91Y274        LUT4 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.124     2.697 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3_i_15/O
+                         net (fo=1, routed)           0.009     2.706    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3_i_15_n_0
+    SLICE_X91Y274        CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     2.892 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3/CO[7]
+                         net (fo=1, routed)           0.026     2.918    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3_n_0
+    SLICE_X91Y275        CARRY8 (Prop_CARRY8_SLICEL_CI_O[5])
+                                                      0.116     3.034 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__4/O[5]
+                         net (fo=4, routed)           0.230     3.264    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__4_n_10
+    SLICE_X90Y275        LUT5 (Prop_A6LUT_SLICEL_I1_O)
+                                                      0.090     3.354 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_1/O
+                         net (fo=2, routed)           0.374     3.728    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_1_n_0
+    SLICE_X89Y273        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.053     3.781 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_9/O
+                         net (fo=1, routed)           0.015     3.796    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_9_n_0
+    SLICE_X89Y273        CARRY8 (Prop_CARRY8_SLICEM_S[7]_CO[7])
+                                                      0.117     3.913 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7/CO[7]
+                         net (fo=1, routed)           0.026     3.939    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_n_0
+    SLICE_X89Y274        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.954 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__8/CO[7]
+                         net (fo=1, routed)           0.026     3.980    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__8_n_0
+    SLICE_X89Y275        CARRY8 (Prop_CARRY8_SLICEM_CI_O[7])
+                                                      0.116     4.096 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__9/O[7]
+                         net (fo=58, routed)          0.216     4.312    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/temp_mant[105]
+    SLICE_X87Y275        LUT4 (Prop_C6LUT_SLICEL_I1_O)
+                                                      0.035     4.347 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_16/O
+                         net (fo=1, routed)           0.084     4.431    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_16_n_0
+    SLICE_X87Y274        LUT4 (Prop_C6LUT_SLICEL_I0_O)
+                                                      0.035     4.466 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_11/O
+                         net (fo=1, routed)           0.086     4.552    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_11_n_0
+    SLICE_X86Y274        LUT6 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.038     4.590 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_10/O
+                         net (fo=1, routed)           0.013     4.603    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_10_n_0
+    SLICE_X86Y274        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     4.795 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[7]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.821    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[7]_i_1_n_0
+    SLICE_X86Y275        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.836 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[15]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.862    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[15]_i_1_n_0
+    SLICE_X86Y276        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.877 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[23]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.903    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[23]_i_1_n_0
+    SLICE_X86Y277        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.918 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[31]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.944    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[31]_i_1_n_0
+    SLICE_X86Y278        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.959 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[39]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.985    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[39]_i_1_n_0
+    SLICE_X86Y279        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     5.000 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[47]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     5.026    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[47]_i_1_n_0
+    SLICE_X86Y280        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.060     5.086 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[50]_i_2/CO[3]
+                         net (fo=4, routed)           0.211     5.297    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[50]_i_2_n_4
+    SLICE_X89Y280        LUT5 (Prop_A6LUT_SLICEM_I3_O)
+                                                      0.090     5.387 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[59]_i_18/O
+                         net (fo=1, routed)           0.013     5.400    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[59]_i_18_n_0
+    SLICE_X89Y280        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     5.592 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[59]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     5.618    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[59]_i_2_n_0
+    SLICE_X89Y281        CARRY8 (Prop_CARRY8_SLICEM_CI_O[3])
+                                                      0.082     5.700 f  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[62]_i_5/O[3]
+                         net (fo=3, routed)           0.254     5.954    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[62]_i_5_n_12
+    SLICE_X89Y279        LUT2 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.037     5.991 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[62]_i_30/O
+                         net (fo=1, routed)           0.022     6.013    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[62]_i_30_n_0
+    SLICE_X89Y279        CARRY8 (Prop_CARRY8_SLICEM_S[5]_CO[6])
+                                                      0.113     6.126 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[62]_i_28/CO[6]
+                         net (fo=3, routed)           0.147     6.273    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/temp_exp_ovf
+    SLICE_X88Y279        LUT3 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.100     6.373 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[62]_i_27/O
+                         net (fo=1, routed)           0.091     6.464    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[62]_i_27_n_0
+    SLICE_X88Y279        LUT5 (Prop_E6LUT_SLICEM_I2_O)
+                                                      0.037     6.501 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[62]_i_6/O
+                         net (fo=12, routed)          0.210     6.711    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[62]_i_6_n_0
+    SLICE_X87Y280        LUT6 (Prop_H6LUT_SLICEL_I3_O)
+                                                      0.036     6.747 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[53]_i_1/O
+                         net (fo=1, routed)           0.051     6.798    u_mut/out_tdata[53]
+    SLICE_X87Y280        FDRE                                         r  u_mut/fpr_mul_out_tdata_reg_reg[53]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        6.650     6.650 r  <hidden>
+                                                      0.000     6.650 r  clk
+                         net (fo=454, unset)          0.020     6.670    u_mut/clk
+    SLICE_X87Y280        FDRE                                         r  u_mut/fpr_mul_out_tdata_reg_reg[53]/C
+                         clock pessimism              0.000     6.670    <hidden>
+                         clock uncertainty           -0.035     6.635    <hidden>
+    SLICE_X87Y280        FDRE (Setup_HFF_SLICEL_C_D)
+                                                      0.025     6.660    u_mut/fpr_mul_out_tdata_reg_reg[53]
+  -------------------------------------------------------------------
+                         required time                          6.660    <hidden>
+                         arrival time                          -6.798    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 -0.138    <hidden>
+
+Slack (VIOLATED) :        -0.134ns  (required time - arrival time)
+  Source:                 fpr_mul_in1_tdata_r2_reg[50]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.325ns period=6.650ns})
+  Destination:            u_mut/fpr_mul_out_tdata_reg_reg[62]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.325ns period=6.650ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.650ns  (clk rise@6.650ns - clk rise@0.000ns)
+  Data Path Delay:        6.764ns  (logic 3.528ns (52.160%)  route 3.236ns (47.840%))
+  Logic Levels:           32  (CARRY8=15 DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1 LUT2=1 LUT3=1 LUT4=3 LUT5=3 LUT6=3)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 6.670 - 6.650 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=454, unset)          0.030     0.030    clk
+    SLICE_X93Y277        FDRE                                         r  fpr_mul_in1_tdata_r2_reg[50]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X93Y277        FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  fpr_mul_in1_tdata_r2_reg[50]/Q
+                         net (fo=5, routed)           0.468     0.574    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/A[24]
+    DSP48E2_X12Y107      DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_A[24]_A2_DATA[24])
+                                                      0.192     0.766 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_A_B_DATA_INST/A2_DATA[24]
+                         net (fo=1, routed)           0.000     0.766    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_A_B_DATA.A2_DATA<24>
+    DSP48E2_X12Y107      DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_A2_DATA[24]_A2A1[24])
+                                                      0.076     0.842 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_PREADD_DATA_INST/A2A1[24]
+                         net (fo=1, routed)           0.000     0.842    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_PREADD_DATA.A2A1<24>
+    DSP48E2_X12Y107      DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_A2A1[24]_U[31])
+                                                      0.505     1.347 f  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_MULTIPLIER_INST/U[31]
+                         net (fo=1, routed)           0.000     1.347    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_MULTIPLIER.U<31>
+    DSP48E2_X12Y107      DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[31]_U_DATA[31])
+                                                      0.047     1.394 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_M_DATA_INST/U_DATA[31]
+                         net (fo=1, routed)           0.000     1.394    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_M_DATA.U_DATA<31>
+    DSP48E2_X12Y107      DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[31]_ALU_OUT[31])
+                                                      0.585     1.979 f  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_ALU_INST/ALU_OUT[31]
+                         net (fo=1, routed)           0.000     1.979    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_ALU.ALU_OUT<31>
+    DSP48E2_X12Y107      DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[31]_P[31])
+                                                      0.109     2.088 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_OUTPUT_INST/P[31]
+                         net (fo=3, routed)           0.485     2.573    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod[31]
+    SLICE_X91Y274        LUT4 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.124     2.697 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3_i_15/O
+                         net (fo=1, routed)           0.009     2.706    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3_i_15_n_0
+    SLICE_X91Y274        CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     2.892 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3/CO[7]
+                         net (fo=1, routed)           0.026     2.918    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3_n_0
+    SLICE_X91Y275        CARRY8 (Prop_CARRY8_SLICEL_CI_O[5])
+                                                      0.116     3.034 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__4/O[5]
+                         net (fo=4, routed)           0.230     3.264    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__4_n_10
+    SLICE_X90Y275        LUT5 (Prop_A6LUT_SLICEL_I1_O)
+                                                      0.090     3.354 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_1/O
+                         net (fo=2, routed)           0.374     3.728    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_1_n_0
+    SLICE_X89Y273        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.053     3.781 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_9/O
+                         net (fo=1, routed)           0.015     3.796    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_9_n_0
+    SLICE_X89Y273        CARRY8 (Prop_CARRY8_SLICEM_S[7]_CO[7])
+                                                      0.117     3.913 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7/CO[7]
+                         net (fo=1, routed)           0.026     3.939    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_n_0
+    SLICE_X89Y274        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.954 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__8/CO[7]
+                         net (fo=1, routed)           0.026     3.980    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__8_n_0
+    SLICE_X89Y275        CARRY8 (Prop_CARRY8_SLICEM_CI_O[7])
+                                                      0.116     4.096 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__9/O[7]
+                         net (fo=58, routed)          0.216     4.312    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/temp_mant[105]
+    SLICE_X87Y275        LUT4 (Prop_C6LUT_SLICEL_I1_O)
+                                                      0.035     4.347 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_16/O
+                         net (fo=1, routed)           0.084     4.431    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_16_n_0
+    SLICE_X87Y274        LUT4 (Prop_C6LUT_SLICEL_I0_O)
+                                                      0.035     4.466 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_11/O
+                         net (fo=1, routed)           0.086     4.552    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_11_n_0
+    SLICE_X86Y274        LUT6 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.038     4.590 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_10/O
+                         net (fo=1, routed)           0.013     4.603    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_10_n_0
+    SLICE_X86Y274        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     4.795 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[7]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.821    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[7]_i_1_n_0
+    SLICE_X86Y275        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.836 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[15]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.862    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[15]_i_1_n_0
+    SLICE_X86Y276        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.877 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[23]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.903    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[23]_i_1_n_0
+    SLICE_X86Y277        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.918 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[31]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.944    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[31]_i_1_n_0
+    SLICE_X86Y278        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.959 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[39]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.985    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[39]_i_1_n_0
+    SLICE_X86Y279        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     5.000 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[47]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     5.026    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[47]_i_1_n_0
+    SLICE_X86Y280        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.060     5.086 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[50]_i_2/CO[3]
+                         net (fo=4, routed)           0.211     5.297    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[50]_i_2_n_4
+    SLICE_X89Y280        LUT5 (Prop_A6LUT_SLICEM_I3_O)
+                                                      0.090     5.387 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[59]_i_18/O
+                         net (fo=1, routed)           0.013     5.400    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[59]_i_18_n_0
+    SLICE_X89Y280        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     5.592 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[59]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     5.618    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[59]_i_2_n_0
+    SLICE_X89Y281        CARRY8 (Prop_CARRY8_SLICEM_CI_O[3])
+                                                      0.082     5.700 f  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[62]_i_5/O[3]
+                         net (fo=3, routed)           0.254     5.954    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[62]_i_5_n_12
+    SLICE_X89Y279        LUT2 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.037     5.991 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[62]_i_30/O
+                         net (fo=1, routed)           0.022     6.013    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[62]_i_30_n_0
+    SLICE_X89Y279        CARRY8 (Prop_CARRY8_SLICEM_S[5]_CO[6])
+                                                      0.113     6.126 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[62]_i_28/CO[6]
+                         net (fo=3, routed)           0.147     6.273    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/temp_exp_ovf
+    SLICE_X88Y279        LUT3 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.100     6.373 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[62]_i_27/O
+                         net (fo=1, routed)           0.091     6.464    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[62]_i_27_n_0
+    SLICE_X88Y279        LUT5 (Prop_E6LUT_SLICEM_I2_O)
+                                                      0.037     6.501 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[62]_i_6/O
+                         net (fo=12, routed)          0.210     6.711    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[62]_i_6_n_0
+    SLICE_X87Y280        LUT6 (Prop_G6LUT_SLICEL_I4_O)
+                                                      0.035     6.746 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[62]_i_1/O
+                         net (fo=1, routed)           0.048     6.794    u_mut/out_tdata[62]
+    SLICE_X87Y280        FDRE                                         r  u_mut/fpr_mul_out_tdata_reg_reg[62]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        6.650     6.650 r  <hidden>
+                                                      0.000     6.650 r  clk
+                         net (fo=454, unset)          0.020     6.670    u_mut/clk
+    SLICE_X87Y280        FDRE                                         r  u_mut/fpr_mul_out_tdata_reg_reg[62]/C
+                         clock pessimism              0.000     6.670    <hidden>
+                         clock uncertainty           -0.035     6.635    <hidden>
+    SLICE_X87Y280        FDRE (Setup_GFF_SLICEL_C_D)
+                                                      0.025     6.660    u_mut/fpr_mul_out_tdata_reg_reg[62]
+  -------------------------------------------------------------------
+                         required time                          6.660    <hidden>
+                         arrival time                          -6.794    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 -0.134    <hidden>
+
+Slack (VIOLATED) :        -0.118ns  (required time - arrival time)
+  Source:                 fpr_mul_in1_tdata_r2_reg[50]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.325ns period=6.650ns})
+  Destination:            u_mut/fpr_mul_out_tdata_reg_reg[17]/R
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.325ns period=6.650ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.650ns  (clk rise@6.650ns - clk rise@0.000ns)
+  Data Path Delay:        6.649ns  (logic 3.406ns (51.226%)  route 3.243ns (48.774%))
+  Logic Levels:           30  (CARRY8=15 DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1 LUT2=1 LUT4=3 LUT5=2 LUT6=3)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 6.670 - 6.650 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=454, unset)          0.030     0.030    clk
+    SLICE_X93Y277        FDRE                                         r  fpr_mul_in1_tdata_r2_reg[50]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X93Y277        FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  fpr_mul_in1_tdata_r2_reg[50]/Q
+                         net (fo=5, routed)           0.468     0.574    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/A[24]
+    DSP48E2_X12Y107      DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_A[24]_A2_DATA[24])
+                                                      0.192     0.766 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_A_B_DATA_INST/A2_DATA[24]
+                         net (fo=1, routed)           0.000     0.766    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_A_B_DATA.A2_DATA<24>
+    DSP48E2_X12Y107      DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_A2_DATA[24]_A2A1[24])
+                                                      0.076     0.842 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_PREADD_DATA_INST/A2A1[24]
+                         net (fo=1, routed)           0.000     0.842    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_PREADD_DATA.A2A1<24>
+    DSP48E2_X12Y107      DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_A2A1[24]_U[31])
+                                                      0.505     1.347 f  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_MULTIPLIER_INST/U[31]
+                         net (fo=1, routed)           0.000     1.347    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_MULTIPLIER.U<31>
+    DSP48E2_X12Y107      DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[31]_U_DATA[31])
+                                                      0.047     1.394 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_M_DATA_INST/U_DATA[31]
+                         net (fo=1, routed)           0.000     1.394    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_M_DATA.U_DATA<31>
+    DSP48E2_X12Y107      DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[31]_ALU_OUT[31])
+                                                      0.585     1.979 f  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_ALU_INST/ALU_OUT[31]
+                         net (fo=1, routed)           0.000     1.979    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_ALU.ALU_OUT<31>
+    DSP48E2_X12Y107      DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[31]_P[31])
+                                                      0.109     2.088 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_OUTPUT_INST/P[31]
+                         net (fo=3, routed)           0.485     2.573    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod[31]
+    SLICE_X91Y274        LUT4 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.124     2.697 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3_i_15/O
+                         net (fo=1, routed)           0.009     2.706    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3_i_15_n_0
+    SLICE_X91Y274        CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     2.892 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3/CO[7]
+                         net (fo=1, routed)           0.026     2.918    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3_n_0
+    SLICE_X91Y275        CARRY8 (Prop_CARRY8_SLICEL_CI_O[5])
+                                                      0.116     3.034 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__4/O[5]
+                         net (fo=4, routed)           0.230     3.264    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__4_n_10
+    SLICE_X90Y275        LUT5 (Prop_A6LUT_SLICEL_I1_O)
+                                                      0.090     3.354 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_1/O
+                         net (fo=2, routed)           0.374     3.728    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_1_n_0
+    SLICE_X89Y273        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.053     3.781 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_9/O
+                         net (fo=1, routed)           0.015     3.796    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_9_n_0
+    SLICE_X89Y273        CARRY8 (Prop_CARRY8_SLICEM_S[7]_CO[7])
+                                                      0.117     3.913 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7/CO[7]
+                         net (fo=1, routed)           0.026     3.939    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_n_0
+    SLICE_X89Y274        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.954 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__8/CO[7]
+                         net (fo=1, routed)           0.026     3.980    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__8_n_0
+    SLICE_X89Y275        CARRY8 (Prop_CARRY8_SLICEM_CI_O[7])
+                                                      0.116     4.096 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__9/O[7]
+                         net (fo=58, routed)          0.216     4.312    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/temp_mant[105]
+    SLICE_X87Y275        LUT4 (Prop_C6LUT_SLICEL_I1_O)
+                                                      0.035     4.347 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_16/O
+                         net (fo=1, routed)           0.084     4.431    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_16_n_0
+    SLICE_X87Y274        LUT4 (Prop_C6LUT_SLICEL_I0_O)
+                                                      0.035     4.466 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_11/O
+                         net (fo=1, routed)           0.086     4.552    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_11_n_0
+    SLICE_X86Y274        LUT6 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.038     4.590 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_10/O
+                         net (fo=1, routed)           0.013     4.603    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_10_n_0
+    SLICE_X86Y274        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     4.795 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[7]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.821    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[7]_i_1_n_0
+    SLICE_X86Y275        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.836 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[15]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.862    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[15]_i_1_n_0
+    SLICE_X86Y276        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.877 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[23]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.903    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[23]_i_1_n_0
+    SLICE_X86Y277        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.918 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[31]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.944    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[31]_i_1_n_0
+    SLICE_X86Y278        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.959 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[39]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.985    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[39]_i_1_n_0
+    SLICE_X86Y279        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     5.000 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[47]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     5.026    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[47]_i_1_n_0
+    SLICE_X86Y280        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.060     5.086 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[50]_i_2/CO[3]
+                         net (fo=4, routed)           0.211     5.297    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[50]_i_2_n_4
+    SLICE_X89Y280        LUT5 (Prop_A6LUT_SLICEM_I3_O)
+                                                      0.090     5.387 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[59]_i_18/O
+                         net (fo=1, routed)           0.013     5.400    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[59]_i_18_n_0
+    SLICE_X89Y280        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     5.592 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[59]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     5.618    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[59]_i_2_n_0
+    SLICE_X89Y281        CARRY8 (Prop_CARRY8_SLICEM_CI_O[3])
+                                                      0.082     5.700 f  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[62]_i_5/O[3]
+                         net (fo=3, routed)           0.255     5.955    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[62]_i_5_n_12
+    SLICE_X89Y278        LUT2 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.051     6.006 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[62]_i_13/O
+                         net (fo=1, routed)           0.022     6.028    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[62]_i_13_n_0
+    SLICE_X89Y278        CARRY8 (Prop_CARRY8_SLICEM_S[5]_CO[6])
+                                                      0.113     6.141 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[62]_i_4/CO[6]
+                         net (fo=14, routed)          0.320     6.461    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/temp_exp_unf
+    SLICE_X87Y279        LUT6 (Prop_H6LUT_SLICEL_I3_O)
+                                                      0.036     6.497 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[50]_i_1_comp/O
+                         net (fo=16, routed)          0.182     6.679    u_mut/gen_internal_mult.uint_mul_core_inst_n_63
+    SLICE_X87Y279        FDRE                                         r  u_mut/fpr_mul_out_tdata_reg_reg[17]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        6.650     6.650 r  <hidden>
+                                                      0.000     6.650 r  clk
+                         net (fo=454, unset)          0.020     6.670    u_mut/clk
+    SLICE_X87Y279        FDRE                                         r  u_mut/fpr_mul_out_tdata_reg_reg[17]/C
+                         clock pessimism              0.000     6.670    <hidden>
+                         clock uncertainty           -0.035     6.635    <hidden>
+    SLICE_X87Y279        FDRE (Setup_CFF2_SLICEL_C_R)
+                                                     -0.074     6.561    u_mut/fpr_mul_out_tdata_reg_reg[17]
+  -------------------------------------------------------------------
+                         required time                          6.561    <hidden>
+                         arrival time                          -6.679    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 -0.118    <hidden>
+
+Slack (VIOLATED) :        -0.118ns  (required time - arrival time)
+  Source:                 fpr_mul_in1_tdata_r2_reg[50]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.325ns period=6.650ns})
+  Destination:            u_mut/fpr_mul_out_tdata_reg_reg[18]/R
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.325ns period=6.650ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.650ns  (clk rise@6.650ns - clk rise@0.000ns)
+  Data Path Delay:        6.649ns  (logic 3.406ns (51.226%)  route 3.243ns (48.774%))
+  Logic Levels:           30  (CARRY8=15 DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1 LUT2=1 LUT4=3 LUT5=2 LUT6=3)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 6.670 - 6.650 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=454, unset)          0.030     0.030    clk
+    SLICE_X93Y277        FDRE                                         r  fpr_mul_in1_tdata_r2_reg[50]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X93Y277        FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  fpr_mul_in1_tdata_r2_reg[50]/Q
+                         net (fo=5, routed)           0.468     0.574    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/A[24]
+    DSP48E2_X12Y107      DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_A[24]_A2_DATA[24])
+                                                      0.192     0.766 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_A_B_DATA_INST/A2_DATA[24]
+                         net (fo=1, routed)           0.000     0.766    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_A_B_DATA.A2_DATA<24>
+    DSP48E2_X12Y107      DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_A2_DATA[24]_A2A1[24])
+                                                      0.076     0.842 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_PREADD_DATA_INST/A2A1[24]
+                         net (fo=1, routed)           0.000     0.842    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_PREADD_DATA.A2A1<24>
+    DSP48E2_X12Y107      DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_A2A1[24]_U[31])
+                                                      0.505     1.347 f  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_MULTIPLIER_INST/U[31]
+                         net (fo=1, routed)           0.000     1.347    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_MULTIPLIER.U<31>
+    DSP48E2_X12Y107      DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[31]_U_DATA[31])
+                                                      0.047     1.394 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_M_DATA_INST/U_DATA[31]
+                         net (fo=1, routed)           0.000     1.394    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_M_DATA.U_DATA<31>
+    DSP48E2_X12Y107      DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[31]_ALU_OUT[31])
+                                                      0.585     1.979 f  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_ALU_INST/ALU_OUT[31]
+                         net (fo=1, routed)           0.000     1.979    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_ALU.ALU_OUT<31>
+    DSP48E2_X12Y107      DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[31]_P[31])
+                                                      0.109     2.088 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_OUTPUT_INST/P[31]
+                         net (fo=3, routed)           0.485     2.573    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod[31]
+    SLICE_X91Y274        LUT4 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.124     2.697 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3_i_15/O
+                         net (fo=1, routed)           0.009     2.706    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3_i_15_n_0
+    SLICE_X91Y274        CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     2.892 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3/CO[7]
+                         net (fo=1, routed)           0.026     2.918    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3_n_0
+    SLICE_X91Y275        CARRY8 (Prop_CARRY8_SLICEL_CI_O[5])
+                                                      0.116     3.034 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__4/O[5]
+                         net (fo=4, routed)           0.230     3.264    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__4_n_10
+    SLICE_X90Y275        LUT5 (Prop_A6LUT_SLICEL_I1_O)
+                                                      0.090     3.354 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_1/O
+                         net (fo=2, routed)           0.374     3.728    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_1_n_0
+    SLICE_X89Y273        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.053     3.781 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_9/O
+                         net (fo=1, routed)           0.015     3.796    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_9_n_0
+    SLICE_X89Y273        CARRY8 (Prop_CARRY8_SLICEM_S[7]_CO[7])
+                                                      0.117     3.913 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7/CO[7]
+                         net (fo=1, routed)           0.026     3.939    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_n_0
+    SLICE_X89Y274        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.954 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__8/CO[7]
+                         net (fo=1, routed)           0.026     3.980    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__8_n_0
+    SLICE_X89Y275        CARRY8 (Prop_CARRY8_SLICEM_CI_O[7])
+                                                      0.116     4.096 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__9/O[7]
+                         net (fo=58, routed)          0.216     4.312    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/temp_mant[105]
+    SLICE_X87Y275        LUT4 (Prop_C6LUT_SLICEL_I1_O)
+                                                      0.035     4.347 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_16/O
+                         net (fo=1, routed)           0.084     4.431    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_16_n_0
+    SLICE_X87Y274        LUT4 (Prop_C6LUT_SLICEL_I0_O)
+                                                      0.035     4.466 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_11/O
+                         net (fo=1, routed)           0.086     4.552    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_11_n_0
+    SLICE_X86Y274        LUT6 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.038     4.590 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_10/O
+                         net (fo=1, routed)           0.013     4.603    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_10_n_0
+    SLICE_X86Y274        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     4.795 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[7]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.821    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[7]_i_1_n_0
+    SLICE_X86Y275        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.836 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[15]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.862    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[15]_i_1_n_0
+    SLICE_X86Y276        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.877 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[23]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.903    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[23]_i_1_n_0
+    SLICE_X86Y277        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.918 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[31]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.944    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[31]_i_1_n_0
+    SLICE_X86Y278        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.959 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[39]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.985    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[39]_i_1_n_0
+    SLICE_X86Y279        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     5.000 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[47]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     5.026    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[47]_i_1_n_0
+    SLICE_X86Y280        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.060     5.086 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[50]_i_2/CO[3]
+                         net (fo=4, routed)           0.211     5.297    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[50]_i_2_n_4
+    SLICE_X89Y280        LUT5 (Prop_A6LUT_SLICEM_I3_O)
+                                                      0.090     5.387 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[59]_i_18/O
+                         net (fo=1, routed)           0.013     5.400    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[59]_i_18_n_0
+    SLICE_X89Y280        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     5.592 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[59]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     5.618    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[59]_i_2_n_0
+    SLICE_X89Y281        CARRY8 (Prop_CARRY8_SLICEM_CI_O[3])
+                                                      0.082     5.700 f  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[62]_i_5/O[3]
+                         net (fo=3, routed)           0.255     5.955    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[62]_i_5_n_12
+    SLICE_X89Y278        LUT2 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.051     6.006 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[62]_i_13/O
+                         net (fo=1, routed)           0.022     6.028    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[62]_i_13_n_0
+    SLICE_X89Y278        CARRY8 (Prop_CARRY8_SLICEM_S[5]_CO[6])
+                                                      0.113     6.141 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[62]_i_4/CO[6]
+                         net (fo=14, routed)          0.320     6.461    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/temp_exp_unf
+    SLICE_X87Y279        LUT6 (Prop_H6LUT_SLICEL_I3_O)
+                                                      0.036     6.497 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[50]_i_1_comp/O
+                         net (fo=16, routed)          0.182     6.679    u_mut/gen_internal_mult.uint_mul_core_inst_n_63
+    SLICE_X87Y279        FDRE                                         r  u_mut/fpr_mul_out_tdata_reg_reg[18]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        6.650     6.650 r  <hidden>
+                                                      0.000     6.650 r  clk
+                         net (fo=454, unset)          0.020     6.670    u_mut/clk
+    SLICE_X87Y279        FDRE                                         r  u_mut/fpr_mul_out_tdata_reg_reg[18]/C
+                         clock pessimism              0.000     6.670    <hidden>
+                         clock uncertainty           -0.035     6.635    <hidden>
+    SLICE_X87Y279        FDRE (Setup_DFF2_SLICEL_C_R)
+                                                     -0.074     6.561    u_mut/fpr_mul_out_tdata_reg_reg[18]
+  -------------------------------------------------------------------
+                         required time                          6.561    <hidden>
+                         arrival time                          -6.679    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 -0.118    <hidden>
+
+Slack (VIOLATED) :        -0.118ns  (required time - arrival time)
+  Source:                 fpr_mul_in1_tdata_r2_reg[50]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.325ns period=6.650ns})
+  Destination:            u_mut/fpr_mul_out_tdata_reg_reg[19]/R
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.325ns period=6.650ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.650ns  (clk rise@6.650ns - clk rise@0.000ns)
+  Data Path Delay:        6.649ns  (logic 3.406ns (51.226%)  route 3.243ns (48.774%))
+  Logic Levels:           30  (CARRY8=15 DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1 LUT2=1 LUT4=3 LUT5=2 LUT6=3)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 6.670 - 6.650 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=454, unset)          0.030     0.030    clk
+    SLICE_X93Y277        FDRE                                         r  fpr_mul_in1_tdata_r2_reg[50]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X93Y277        FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  fpr_mul_in1_tdata_r2_reg[50]/Q
+                         net (fo=5, routed)           0.468     0.574    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/A[24]
+    DSP48E2_X12Y107      DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_A[24]_A2_DATA[24])
+                                                      0.192     0.766 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_A_B_DATA_INST/A2_DATA[24]
+                         net (fo=1, routed)           0.000     0.766    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_A_B_DATA.A2_DATA<24>
+    DSP48E2_X12Y107      DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_A2_DATA[24]_A2A1[24])
+                                                      0.076     0.842 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_PREADD_DATA_INST/A2A1[24]
+                         net (fo=1, routed)           0.000     0.842    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_PREADD_DATA.A2A1<24>
+    DSP48E2_X12Y107      DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_A2A1[24]_U[31])
+                                                      0.505     1.347 f  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_MULTIPLIER_INST/U[31]
+                         net (fo=1, routed)           0.000     1.347    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_MULTIPLIER.U<31>
+    DSP48E2_X12Y107      DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[31]_U_DATA[31])
+                                                      0.047     1.394 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_M_DATA_INST/U_DATA[31]
+                         net (fo=1, routed)           0.000     1.394    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_M_DATA.U_DATA<31>
+    DSP48E2_X12Y107      DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[31]_ALU_OUT[31])
+                                                      0.585     1.979 f  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_ALU_INST/ALU_OUT[31]
+                         net (fo=1, routed)           0.000     1.979    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_ALU.ALU_OUT<31>
+    DSP48E2_X12Y107      DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[31]_P[31])
+                                                      0.109     2.088 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_OUTPUT_INST/P[31]
+                         net (fo=3, routed)           0.485     2.573    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod[31]
+    SLICE_X91Y274        LUT4 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.124     2.697 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3_i_15/O
+                         net (fo=1, routed)           0.009     2.706    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3_i_15_n_0
+    SLICE_X91Y274        CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     2.892 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3/CO[7]
+                         net (fo=1, routed)           0.026     2.918    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3_n_0
+    SLICE_X91Y275        CARRY8 (Prop_CARRY8_SLICEL_CI_O[5])
+                                                      0.116     3.034 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__4/O[5]
+                         net (fo=4, routed)           0.230     3.264    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__4_n_10
+    SLICE_X90Y275        LUT5 (Prop_A6LUT_SLICEL_I1_O)
+                                                      0.090     3.354 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_1/O
+                         net (fo=2, routed)           0.374     3.728    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_1_n_0
+    SLICE_X89Y273        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.053     3.781 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_9/O
+                         net (fo=1, routed)           0.015     3.796    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_9_n_0
+    SLICE_X89Y273        CARRY8 (Prop_CARRY8_SLICEM_S[7]_CO[7])
+                                                      0.117     3.913 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7/CO[7]
+                         net (fo=1, routed)           0.026     3.939    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_n_0
+    SLICE_X89Y274        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.954 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__8/CO[7]
+                         net (fo=1, routed)           0.026     3.980    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__8_n_0
+    SLICE_X89Y275        CARRY8 (Prop_CARRY8_SLICEM_CI_O[7])
+                                                      0.116     4.096 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__9/O[7]
+                         net (fo=58, routed)          0.216     4.312    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/temp_mant[105]
+    SLICE_X87Y275        LUT4 (Prop_C6LUT_SLICEL_I1_O)
+                                                      0.035     4.347 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_16/O
+                         net (fo=1, routed)           0.084     4.431    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_16_n_0
+    SLICE_X87Y274        LUT4 (Prop_C6LUT_SLICEL_I0_O)
+                                                      0.035     4.466 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_11/O
+                         net (fo=1, routed)           0.086     4.552    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_11_n_0
+    SLICE_X86Y274        LUT6 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.038     4.590 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_10/O
+                         net (fo=1, routed)           0.013     4.603    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_10_n_0
+    SLICE_X86Y274        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     4.795 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[7]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.821    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[7]_i_1_n_0
+    SLICE_X86Y275        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.836 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[15]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.862    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[15]_i_1_n_0
+    SLICE_X86Y276        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.877 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[23]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.903    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[23]_i_1_n_0
+    SLICE_X86Y277        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.918 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[31]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.944    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[31]_i_1_n_0
+    SLICE_X86Y278        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.959 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[39]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.985    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[39]_i_1_n_0
+    SLICE_X86Y279        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     5.000 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[47]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     5.026    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[47]_i_1_n_0
+    SLICE_X86Y280        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.060     5.086 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[50]_i_2/CO[3]
+                         net (fo=4, routed)           0.211     5.297    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[50]_i_2_n_4
+    SLICE_X89Y280        LUT5 (Prop_A6LUT_SLICEM_I3_O)
+                                                      0.090     5.387 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[59]_i_18/O
+                         net (fo=1, routed)           0.013     5.400    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[59]_i_18_n_0
+    SLICE_X89Y280        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     5.592 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[59]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     5.618    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[59]_i_2_n_0
+    SLICE_X89Y281        CARRY8 (Prop_CARRY8_SLICEM_CI_O[3])
+                                                      0.082     5.700 f  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[62]_i_5/O[3]
+                         net (fo=3, routed)           0.255     5.955    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[62]_i_5_n_12
+    SLICE_X89Y278        LUT2 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.051     6.006 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[62]_i_13/O
+                         net (fo=1, routed)           0.022     6.028    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[62]_i_13_n_0
+    SLICE_X89Y278        CARRY8 (Prop_CARRY8_SLICEM_S[5]_CO[6])
+                                                      0.113     6.141 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[62]_i_4/CO[6]
+                         net (fo=14, routed)          0.320     6.461    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/temp_exp_unf
+    SLICE_X87Y279        LUT6 (Prop_H6LUT_SLICEL_I3_O)
+                                                      0.036     6.497 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[50]_i_1_comp/O
+                         net (fo=16, routed)          0.182     6.679    u_mut/gen_internal_mult.uint_mul_core_inst_n_63
+    SLICE_X87Y279        FDRE                                         r  u_mut/fpr_mul_out_tdata_reg_reg[19]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        6.650     6.650 r  <hidden>
+                                                      0.000     6.650 r  clk
+                         net (fo=454, unset)          0.020     6.670    u_mut/clk
+    SLICE_X87Y279        FDRE                                         r  u_mut/fpr_mul_out_tdata_reg_reg[19]/C
+                         clock pessimism              0.000     6.670    <hidden>
+                         clock uncertainty           -0.035     6.635    <hidden>
+    SLICE_X87Y279        FDRE (Setup_BFF2_SLICEL_C_R)
+                                                     -0.074     6.561    u_mut/fpr_mul_out_tdata_reg_reg[19]
+  -------------------------------------------------------------------
+                         required time                          6.561    <hidden>
+                         arrival time                          -6.679    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 -0.118    <hidden>
+
+Slack (VIOLATED) :        -0.118ns  (required time - arrival time)
+  Source:                 fpr_mul_in1_tdata_r2_reg[50]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.325ns period=6.650ns})
+  Destination:            u_mut/fpr_mul_out_tdata_reg_reg[20]/R
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.325ns period=6.650ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.650ns  (clk rise@6.650ns - clk rise@0.000ns)
+  Data Path Delay:        6.649ns  (logic 3.406ns (51.226%)  route 3.243ns (48.774%))
+  Logic Levels:           30  (CARRY8=15 DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1 LUT2=1 LUT4=3 LUT5=2 LUT6=3)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 6.670 - 6.650 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=454, unset)          0.030     0.030    clk
+    SLICE_X93Y277        FDRE                                         r  fpr_mul_in1_tdata_r2_reg[50]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X93Y277        FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  fpr_mul_in1_tdata_r2_reg[50]/Q
+                         net (fo=5, routed)           0.468     0.574    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/A[24]
+    DSP48E2_X12Y107      DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_A[24]_A2_DATA[24])
+                                                      0.192     0.766 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_A_B_DATA_INST/A2_DATA[24]
+                         net (fo=1, routed)           0.000     0.766    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_A_B_DATA.A2_DATA<24>
+    DSP48E2_X12Y107      DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_A2_DATA[24]_A2A1[24])
+                                                      0.076     0.842 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_PREADD_DATA_INST/A2A1[24]
+                         net (fo=1, routed)           0.000     0.842    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_PREADD_DATA.A2A1<24>
+    DSP48E2_X12Y107      DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_A2A1[24]_U[31])
+                                                      0.505     1.347 f  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_MULTIPLIER_INST/U[31]
+                         net (fo=1, routed)           0.000     1.347    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_MULTIPLIER.U<31>
+    DSP48E2_X12Y107      DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[31]_U_DATA[31])
+                                                      0.047     1.394 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_M_DATA_INST/U_DATA[31]
+                         net (fo=1, routed)           0.000     1.394    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_M_DATA.U_DATA<31>
+    DSP48E2_X12Y107      DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[31]_ALU_OUT[31])
+                                                      0.585     1.979 f  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_ALU_INST/ALU_OUT[31]
+                         net (fo=1, routed)           0.000     1.979    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_ALU.ALU_OUT<31>
+    DSP48E2_X12Y107      DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[31]_P[31])
+                                                      0.109     2.088 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_OUTPUT_INST/P[31]
+                         net (fo=3, routed)           0.485     2.573    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod[31]
+    SLICE_X91Y274        LUT4 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.124     2.697 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3_i_15/O
+                         net (fo=1, routed)           0.009     2.706    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3_i_15_n_0
+    SLICE_X91Y274        CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     2.892 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3/CO[7]
+                         net (fo=1, routed)           0.026     2.918    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3_n_0
+    SLICE_X91Y275        CARRY8 (Prop_CARRY8_SLICEL_CI_O[5])
+                                                      0.116     3.034 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__4/O[5]
+                         net (fo=4, routed)           0.230     3.264    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__4_n_10
+    SLICE_X90Y275        LUT5 (Prop_A6LUT_SLICEL_I1_O)
+                                                      0.090     3.354 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_1/O
+                         net (fo=2, routed)           0.374     3.728    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_1_n_0
+    SLICE_X89Y273        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.053     3.781 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_9/O
+                         net (fo=1, routed)           0.015     3.796    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_9_n_0
+    SLICE_X89Y273        CARRY8 (Prop_CARRY8_SLICEM_S[7]_CO[7])
+                                                      0.117     3.913 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7/CO[7]
+                         net (fo=1, routed)           0.026     3.939    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_n_0
+    SLICE_X89Y274        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.954 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__8/CO[7]
+                         net (fo=1, routed)           0.026     3.980    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__8_n_0
+    SLICE_X89Y275        CARRY8 (Prop_CARRY8_SLICEM_CI_O[7])
+                                                      0.116     4.096 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__9/O[7]
+                         net (fo=58, routed)          0.216     4.312    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/temp_mant[105]
+    SLICE_X87Y275        LUT4 (Prop_C6LUT_SLICEL_I1_O)
+                                                      0.035     4.347 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_16/O
+                         net (fo=1, routed)           0.084     4.431    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_16_n_0
+    SLICE_X87Y274        LUT4 (Prop_C6LUT_SLICEL_I0_O)
+                                                      0.035     4.466 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_11/O
+                         net (fo=1, routed)           0.086     4.552    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_11_n_0
+    SLICE_X86Y274        LUT6 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.038     4.590 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_10/O
+                         net (fo=1, routed)           0.013     4.603    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_10_n_0
+    SLICE_X86Y274        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     4.795 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[7]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.821    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[7]_i_1_n_0
+    SLICE_X86Y275        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.836 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[15]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.862    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[15]_i_1_n_0
+    SLICE_X86Y276        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.877 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[23]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.903    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[23]_i_1_n_0
+    SLICE_X86Y277        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.918 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[31]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.944    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[31]_i_1_n_0
+    SLICE_X86Y278        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.959 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[39]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.985    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[39]_i_1_n_0
+    SLICE_X86Y279        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     5.000 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[47]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     5.026    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[47]_i_1_n_0
+    SLICE_X86Y280        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.060     5.086 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[50]_i_2/CO[3]
+                         net (fo=4, routed)           0.211     5.297    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[50]_i_2_n_4
+    SLICE_X89Y280        LUT5 (Prop_A6LUT_SLICEM_I3_O)
+                                                      0.090     5.387 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[59]_i_18/O
+                         net (fo=1, routed)           0.013     5.400    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[59]_i_18_n_0
+    SLICE_X89Y280        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     5.592 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[59]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     5.618    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[59]_i_2_n_0
+    SLICE_X89Y281        CARRY8 (Prop_CARRY8_SLICEM_CI_O[3])
+                                                      0.082     5.700 f  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[62]_i_5/O[3]
+                         net (fo=3, routed)           0.255     5.955    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[62]_i_5_n_12
+    SLICE_X89Y278        LUT2 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.051     6.006 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[62]_i_13/O
+                         net (fo=1, routed)           0.022     6.028    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[62]_i_13_n_0
+    SLICE_X89Y278        CARRY8 (Prop_CARRY8_SLICEM_S[5]_CO[6])
+                                                      0.113     6.141 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[62]_i_4/CO[6]
+                         net (fo=14, routed)          0.320     6.461    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/temp_exp_unf
+    SLICE_X87Y279        LUT6 (Prop_H6LUT_SLICEL_I3_O)
+                                                      0.036     6.497 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[50]_i_1_comp/O
+                         net (fo=16, routed)          0.182     6.679    u_mut/gen_internal_mult.uint_mul_core_inst_n_63
+    SLICE_X87Y279        FDRE                                         r  u_mut/fpr_mul_out_tdata_reg_reg[20]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        6.650     6.650 r  <hidden>
+                                                      0.000     6.650 r  clk
+                         net (fo=454, unset)          0.020     6.670    u_mut/clk
+    SLICE_X87Y279        FDRE                                         r  u_mut/fpr_mul_out_tdata_reg_reg[20]/C
+                         clock pessimism              0.000     6.670    <hidden>
+                         clock uncertainty           -0.035     6.635    <hidden>
+    SLICE_X87Y279        FDRE (Setup_AFF2_SLICEL_C_R)
+                                                     -0.074     6.561    u_mut/fpr_mul_out_tdata_reg_reg[20]
+  -------------------------------------------------------------------
+                         required time                          6.561    <hidden>
+                         arrival time                          -6.679    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 -0.118    <hidden>
+
+Slack (VIOLATED) :        -0.118ns  (required time - arrival time)
+  Source:                 fpr_mul_in1_tdata_r2_reg[50]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.325ns period=6.650ns})
+  Destination:            u_mut/fpr_mul_out_tdata_reg_reg[23]/R
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.325ns period=6.650ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.650ns  (clk rise@6.650ns - clk rise@0.000ns)
+  Data Path Delay:        6.649ns  (logic 3.406ns (51.226%)  route 3.243ns (48.774%))
+  Logic Levels:           30  (CARRY8=15 DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1 LUT2=1 LUT4=3 LUT5=2 LUT6=3)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 6.670 - 6.650 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=454, unset)          0.030     0.030    clk
+    SLICE_X93Y277        FDRE                                         r  fpr_mul_in1_tdata_r2_reg[50]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X93Y277        FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  fpr_mul_in1_tdata_r2_reg[50]/Q
+                         net (fo=5, routed)           0.468     0.574    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/A[24]
+    DSP48E2_X12Y107      DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_A[24]_A2_DATA[24])
+                                                      0.192     0.766 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_A_B_DATA_INST/A2_DATA[24]
+                         net (fo=1, routed)           0.000     0.766    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_A_B_DATA.A2_DATA<24>
+    DSP48E2_X12Y107      DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_A2_DATA[24]_A2A1[24])
+                                                      0.076     0.842 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_PREADD_DATA_INST/A2A1[24]
+                         net (fo=1, routed)           0.000     0.842    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_PREADD_DATA.A2A1<24>
+    DSP48E2_X12Y107      DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_A2A1[24]_U[31])
+                                                      0.505     1.347 f  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_MULTIPLIER_INST/U[31]
+                         net (fo=1, routed)           0.000     1.347    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_MULTIPLIER.U<31>
+    DSP48E2_X12Y107      DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[31]_U_DATA[31])
+                                                      0.047     1.394 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_M_DATA_INST/U_DATA[31]
+                         net (fo=1, routed)           0.000     1.394    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_M_DATA.U_DATA<31>
+    DSP48E2_X12Y107      DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[31]_ALU_OUT[31])
+                                                      0.585     1.979 f  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_ALU_INST/ALU_OUT[31]
+                         net (fo=1, routed)           0.000     1.979    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_ALU.ALU_OUT<31>
+    DSP48E2_X12Y107      DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[31]_P[31])
+                                                      0.109     2.088 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_OUTPUT_INST/P[31]
+                         net (fo=3, routed)           0.485     2.573    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod[31]
+    SLICE_X91Y274        LUT4 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.124     2.697 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3_i_15/O
+                         net (fo=1, routed)           0.009     2.706    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3_i_15_n_0
+    SLICE_X91Y274        CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     2.892 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3/CO[7]
+                         net (fo=1, routed)           0.026     2.918    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3_n_0
+    SLICE_X91Y275        CARRY8 (Prop_CARRY8_SLICEL_CI_O[5])
+                                                      0.116     3.034 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__4/O[5]
+                         net (fo=4, routed)           0.230     3.264    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__4_n_10
+    SLICE_X90Y275        LUT5 (Prop_A6LUT_SLICEL_I1_O)
+                                                      0.090     3.354 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_1/O
+                         net (fo=2, routed)           0.374     3.728    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_1_n_0
+    SLICE_X89Y273        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.053     3.781 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_9/O
+                         net (fo=1, routed)           0.015     3.796    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_9_n_0
+    SLICE_X89Y273        CARRY8 (Prop_CARRY8_SLICEM_S[7]_CO[7])
+                                                      0.117     3.913 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7/CO[7]
+                         net (fo=1, routed)           0.026     3.939    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_n_0
+    SLICE_X89Y274        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.954 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__8/CO[7]
+                         net (fo=1, routed)           0.026     3.980    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__8_n_0
+    SLICE_X89Y275        CARRY8 (Prop_CARRY8_SLICEM_CI_O[7])
+                                                      0.116     4.096 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__9/O[7]
+                         net (fo=58, routed)          0.216     4.312    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/temp_mant[105]
+    SLICE_X87Y275        LUT4 (Prop_C6LUT_SLICEL_I1_O)
+                                                      0.035     4.347 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_16/O
+                         net (fo=1, routed)           0.084     4.431    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_16_n_0
+    SLICE_X87Y274        LUT4 (Prop_C6LUT_SLICEL_I0_O)
+                                                      0.035     4.466 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_11/O
+                         net (fo=1, routed)           0.086     4.552    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_11_n_0
+    SLICE_X86Y274        LUT6 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.038     4.590 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_10/O
+                         net (fo=1, routed)           0.013     4.603    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_10_n_0
+    SLICE_X86Y274        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     4.795 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[7]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.821    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[7]_i_1_n_0
+    SLICE_X86Y275        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.836 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[15]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.862    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[15]_i_1_n_0
+    SLICE_X86Y276        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.877 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[23]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.903    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[23]_i_1_n_0
+    SLICE_X86Y277        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.918 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[31]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.944    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[31]_i_1_n_0
+    SLICE_X86Y278        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.959 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[39]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.985    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[39]_i_1_n_0
+    SLICE_X86Y279        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     5.000 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[47]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     5.026    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[47]_i_1_n_0
+    SLICE_X86Y280        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.060     5.086 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[50]_i_2/CO[3]
+                         net (fo=4, routed)           0.211     5.297    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[50]_i_2_n_4
+    SLICE_X89Y280        LUT5 (Prop_A6LUT_SLICEM_I3_O)
+                                                      0.090     5.387 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[59]_i_18/O
+                         net (fo=1, routed)           0.013     5.400    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[59]_i_18_n_0
+    SLICE_X89Y280        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     5.592 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[59]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     5.618    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[59]_i_2_n_0
+    SLICE_X89Y281        CARRY8 (Prop_CARRY8_SLICEM_CI_O[3])
+                                                      0.082     5.700 f  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[62]_i_5/O[3]
+                         net (fo=3, routed)           0.255     5.955    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[62]_i_5_n_12
+    SLICE_X89Y278        LUT2 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.051     6.006 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[62]_i_13/O
+                         net (fo=1, routed)           0.022     6.028    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[62]_i_13_n_0
+    SLICE_X89Y278        CARRY8 (Prop_CARRY8_SLICEM_S[5]_CO[6])
+                                                      0.113     6.141 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[62]_i_4/CO[6]
+                         net (fo=14, routed)          0.320     6.461    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/temp_exp_unf
+    SLICE_X87Y279        LUT6 (Prop_H6LUT_SLICEL_I3_O)
+                                                      0.036     6.497 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[50]_i_1_comp/O
+                         net (fo=16, routed)          0.182     6.679    u_mut/gen_internal_mult.uint_mul_core_inst_n_63
+    SLICE_X87Y279        FDRE                                         r  u_mut/fpr_mul_out_tdata_reg_reg[23]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        6.650     6.650 r  <hidden>
+                                                      0.000     6.650 r  clk
+                         net (fo=454, unset)          0.020     6.670    u_mut/clk
+    SLICE_X87Y279        FDRE                                         r  u_mut/fpr_mul_out_tdata_reg_reg[23]/C
+                         clock pessimism              0.000     6.670    <hidden>
+                         clock uncertainty           -0.035     6.635    <hidden>
+    SLICE_X87Y279        FDRE (Setup_DFF_SLICEL_C_R)
+                                                     -0.074     6.561    u_mut/fpr_mul_out_tdata_reg_reg[23]
+  -------------------------------------------------------------------
+                         required time                          6.561    <hidden>
+                         arrival time                          -6.679    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 -0.118    <hidden>
+
+Slack (VIOLATED) :        -0.118ns  (required time - arrival time)
+  Source:                 fpr_mul_in1_tdata_r2_reg[50]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.325ns period=6.650ns})
+  Destination:            u_mut/fpr_mul_out_tdata_reg_reg[25]/R
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.325ns period=6.650ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.650ns  (clk rise@6.650ns - clk rise@0.000ns)
+  Data Path Delay:        6.649ns  (logic 3.406ns (51.226%)  route 3.243ns (48.774%))
+  Logic Levels:           30  (CARRY8=15 DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1 LUT2=1 LUT4=3 LUT5=2 LUT6=3)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 6.670 - 6.650 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=454, unset)          0.030     0.030    clk
+    SLICE_X93Y277        FDRE                                         r  fpr_mul_in1_tdata_r2_reg[50]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X93Y277        FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  fpr_mul_in1_tdata_r2_reg[50]/Q
+                         net (fo=5, routed)           0.468     0.574    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/A[24]
+    DSP48E2_X12Y107      DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_A[24]_A2_DATA[24])
+                                                      0.192     0.766 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_A_B_DATA_INST/A2_DATA[24]
+                         net (fo=1, routed)           0.000     0.766    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_A_B_DATA.A2_DATA<24>
+    DSP48E2_X12Y107      DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_A2_DATA[24]_A2A1[24])
+                                                      0.076     0.842 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_PREADD_DATA_INST/A2A1[24]
+                         net (fo=1, routed)           0.000     0.842    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_PREADD_DATA.A2A1<24>
+    DSP48E2_X12Y107      DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_A2A1[24]_U[31])
+                                                      0.505     1.347 f  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_MULTIPLIER_INST/U[31]
+                         net (fo=1, routed)           0.000     1.347    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_MULTIPLIER.U<31>
+    DSP48E2_X12Y107      DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[31]_U_DATA[31])
+                                                      0.047     1.394 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_M_DATA_INST/U_DATA[31]
+                         net (fo=1, routed)           0.000     1.394    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_M_DATA.U_DATA<31>
+    DSP48E2_X12Y107      DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[31]_ALU_OUT[31])
+                                                      0.585     1.979 f  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_ALU_INST/ALU_OUT[31]
+                         net (fo=1, routed)           0.000     1.979    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_ALU.ALU_OUT<31>
+    DSP48E2_X12Y107      DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[31]_P[31])
+                                                      0.109     2.088 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_OUTPUT_INST/P[31]
+                         net (fo=3, routed)           0.485     2.573    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod[31]
+    SLICE_X91Y274        LUT4 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.124     2.697 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3_i_15/O
+                         net (fo=1, routed)           0.009     2.706    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3_i_15_n_0
+    SLICE_X91Y274        CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     2.892 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3/CO[7]
+                         net (fo=1, routed)           0.026     2.918    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3_n_0
+    SLICE_X91Y275        CARRY8 (Prop_CARRY8_SLICEL_CI_O[5])
+                                                      0.116     3.034 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__4/O[5]
+                         net (fo=4, routed)           0.230     3.264    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__4_n_10
+    SLICE_X90Y275        LUT5 (Prop_A6LUT_SLICEL_I1_O)
+                                                      0.090     3.354 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_1/O
+                         net (fo=2, routed)           0.374     3.728    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_1_n_0
+    SLICE_X89Y273        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.053     3.781 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_9/O
+                         net (fo=1, routed)           0.015     3.796    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_9_n_0
+    SLICE_X89Y273        CARRY8 (Prop_CARRY8_SLICEM_S[7]_CO[7])
+                                                      0.117     3.913 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7/CO[7]
+                         net (fo=1, routed)           0.026     3.939    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_n_0
+    SLICE_X89Y274        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.954 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__8/CO[7]
+                         net (fo=1, routed)           0.026     3.980    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__8_n_0
+    SLICE_X89Y275        CARRY8 (Prop_CARRY8_SLICEM_CI_O[7])
+                                                      0.116     4.096 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__9/O[7]
+                         net (fo=58, routed)          0.216     4.312    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/temp_mant[105]
+    SLICE_X87Y275        LUT4 (Prop_C6LUT_SLICEL_I1_O)
+                                                      0.035     4.347 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_16/O
+                         net (fo=1, routed)           0.084     4.431    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_16_n_0
+    SLICE_X87Y274        LUT4 (Prop_C6LUT_SLICEL_I0_O)
+                                                      0.035     4.466 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_11/O
+                         net (fo=1, routed)           0.086     4.552    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_11_n_0
+    SLICE_X86Y274        LUT6 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.038     4.590 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_10/O
+                         net (fo=1, routed)           0.013     4.603    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_10_n_0
+    SLICE_X86Y274        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     4.795 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[7]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.821    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[7]_i_1_n_0
+    SLICE_X86Y275        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.836 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[15]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.862    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[15]_i_1_n_0
+    SLICE_X86Y276        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.877 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[23]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.903    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[23]_i_1_n_0
+    SLICE_X86Y277        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.918 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[31]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.944    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[31]_i_1_n_0
+    SLICE_X86Y278        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.959 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[39]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.985    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[39]_i_1_n_0
+    SLICE_X86Y279        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     5.000 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[47]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     5.026    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[47]_i_1_n_0
+    SLICE_X86Y280        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.060     5.086 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[50]_i_2/CO[3]
+                         net (fo=4, routed)           0.211     5.297    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[50]_i_2_n_4
+    SLICE_X89Y280        LUT5 (Prop_A6LUT_SLICEM_I3_O)
+                                                      0.090     5.387 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[59]_i_18/O
+                         net (fo=1, routed)           0.013     5.400    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[59]_i_18_n_0
+    SLICE_X89Y280        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     5.592 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[59]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     5.618    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[59]_i_2_n_0
+    SLICE_X89Y281        CARRY8 (Prop_CARRY8_SLICEM_CI_O[3])
+                                                      0.082     5.700 f  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[62]_i_5/O[3]
+                         net (fo=3, routed)           0.255     5.955    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[62]_i_5_n_12
+    SLICE_X89Y278        LUT2 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.051     6.006 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[62]_i_13/O
+                         net (fo=1, routed)           0.022     6.028    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[62]_i_13_n_0
+    SLICE_X89Y278        CARRY8 (Prop_CARRY8_SLICEM_S[5]_CO[6])
+                                                      0.113     6.141 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[62]_i_4/CO[6]
+                         net (fo=14, routed)          0.320     6.461    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/temp_exp_unf
+    SLICE_X87Y279        LUT6 (Prop_H6LUT_SLICEL_I3_O)
+                                                      0.036     6.497 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[50]_i_1_comp/O
+                         net (fo=16, routed)          0.182     6.679    u_mut/gen_internal_mult.uint_mul_core_inst_n_63
+    SLICE_X87Y279        FDRE                                         r  u_mut/fpr_mul_out_tdata_reg_reg[25]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        6.650     6.650 r  <hidden>
+                                                      0.000     6.650 r  clk
+                         net (fo=454, unset)          0.020     6.670    u_mut/clk
+    SLICE_X87Y279        FDRE                                         r  u_mut/fpr_mul_out_tdata_reg_reg[25]/C
+                         clock pessimism              0.000     6.670    <hidden>
+                         clock uncertainty           -0.035     6.635    <hidden>
+    SLICE_X87Y279        FDRE (Setup_BFF_SLICEL_C_R)
+                                                     -0.074     6.561    u_mut/fpr_mul_out_tdata_reg_reg[25]
+  -------------------------------------------------------------------
+                         required time                          6.561    <hidden>
+                         arrival time                          -6.679    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 -0.118    <hidden>
+
+Slack (VIOLATED) :        -0.118ns  (required time - arrival time)
+  Source:                 fpr_mul_in1_tdata_r2_reg[50]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.325ns period=6.650ns})
+  Destination:            u_mut/fpr_mul_out_tdata_reg_reg[26]/R
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.325ns period=6.650ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.650ns  (clk rise@6.650ns - clk rise@0.000ns)
+  Data Path Delay:        6.649ns  (logic 3.406ns (51.226%)  route 3.243ns (48.774%))
+  Logic Levels:           30  (CARRY8=15 DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1 LUT2=1 LUT4=3 LUT5=2 LUT6=3)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 6.670 - 6.650 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=454, unset)          0.030     0.030    clk
+    SLICE_X93Y277        FDRE                                         r  fpr_mul_in1_tdata_r2_reg[50]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X93Y277        FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  fpr_mul_in1_tdata_r2_reg[50]/Q
+                         net (fo=5, routed)           0.468     0.574    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/A[24]
+    DSP48E2_X12Y107      DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_A[24]_A2_DATA[24])
+                                                      0.192     0.766 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_A_B_DATA_INST/A2_DATA[24]
+                         net (fo=1, routed)           0.000     0.766    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_A_B_DATA.A2_DATA<24>
+    DSP48E2_X12Y107      DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_A2_DATA[24]_A2A1[24])
+                                                      0.076     0.842 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_PREADD_DATA_INST/A2A1[24]
+                         net (fo=1, routed)           0.000     0.842    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_PREADD_DATA.A2A1<24>
+    DSP48E2_X12Y107      DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_A2A1[24]_U[31])
+                                                      0.505     1.347 f  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_MULTIPLIER_INST/U[31]
+                         net (fo=1, routed)           0.000     1.347    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_MULTIPLIER.U<31>
+    DSP48E2_X12Y107      DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[31]_U_DATA[31])
+                                                      0.047     1.394 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_M_DATA_INST/U_DATA[31]
+                         net (fo=1, routed)           0.000     1.394    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_M_DATA.U_DATA<31>
+    DSP48E2_X12Y107      DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[31]_ALU_OUT[31])
+                                                      0.585     1.979 f  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_ALU_INST/ALU_OUT[31]
+                         net (fo=1, routed)           0.000     1.979    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_ALU.ALU_OUT<31>
+    DSP48E2_X12Y107      DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[31]_P[31])
+                                                      0.109     2.088 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_OUTPUT_INST/P[31]
+                         net (fo=3, routed)           0.485     2.573    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod[31]
+    SLICE_X91Y274        LUT4 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.124     2.697 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3_i_15/O
+                         net (fo=1, routed)           0.009     2.706    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3_i_15_n_0
+    SLICE_X91Y274        CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     2.892 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3/CO[7]
+                         net (fo=1, routed)           0.026     2.918    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3_n_0
+    SLICE_X91Y275        CARRY8 (Prop_CARRY8_SLICEL_CI_O[5])
+                                                      0.116     3.034 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__4/O[5]
+                         net (fo=4, routed)           0.230     3.264    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__4_n_10
+    SLICE_X90Y275        LUT5 (Prop_A6LUT_SLICEL_I1_O)
+                                                      0.090     3.354 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_1/O
+                         net (fo=2, routed)           0.374     3.728    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_1_n_0
+    SLICE_X89Y273        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.053     3.781 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_9/O
+                         net (fo=1, routed)           0.015     3.796    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_9_n_0
+    SLICE_X89Y273        CARRY8 (Prop_CARRY8_SLICEM_S[7]_CO[7])
+                                                      0.117     3.913 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7/CO[7]
+                         net (fo=1, routed)           0.026     3.939    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_n_0
+    SLICE_X89Y274        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.954 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__8/CO[7]
+                         net (fo=1, routed)           0.026     3.980    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__8_n_0
+    SLICE_X89Y275        CARRY8 (Prop_CARRY8_SLICEM_CI_O[7])
+                                                      0.116     4.096 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__9/O[7]
+                         net (fo=58, routed)          0.216     4.312    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/temp_mant[105]
+    SLICE_X87Y275        LUT4 (Prop_C6LUT_SLICEL_I1_O)
+                                                      0.035     4.347 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_16/O
+                         net (fo=1, routed)           0.084     4.431    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_16_n_0
+    SLICE_X87Y274        LUT4 (Prop_C6LUT_SLICEL_I0_O)
+                                                      0.035     4.466 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_11/O
+                         net (fo=1, routed)           0.086     4.552    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_11_n_0
+    SLICE_X86Y274        LUT6 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.038     4.590 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_10/O
+                         net (fo=1, routed)           0.013     4.603    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_10_n_0
+    SLICE_X86Y274        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     4.795 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[7]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.821    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[7]_i_1_n_0
+    SLICE_X86Y275        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.836 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[15]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.862    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[15]_i_1_n_0
+    SLICE_X86Y276        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.877 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[23]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.903    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[23]_i_1_n_0
+    SLICE_X86Y277        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.918 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[31]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.944    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[31]_i_1_n_0
+    SLICE_X86Y278        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.959 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[39]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.985    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[39]_i_1_n_0
+    SLICE_X86Y279        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     5.000 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[47]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     5.026    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[47]_i_1_n_0
+    SLICE_X86Y280        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.060     5.086 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[50]_i_2/CO[3]
+                         net (fo=4, routed)           0.211     5.297    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[50]_i_2_n_4
+    SLICE_X89Y280        LUT5 (Prop_A6LUT_SLICEM_I3_O)
+                                                      0.090     5.387 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[59]_i_18/O
+                         net (fo=1, routed)           0.013     5.400    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[59]_i_18_n_0
+    SLICE_X89Y280        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     5.592 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[59]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     5.618    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[59]_i_2_n_0
+    SLICE_X89Y281        CARRY8 (Prop_CARRY8_SLICEM_CI_O[3])
+                                                      0.082     5.700 f  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[62]_i_5/O[3]
+                         net (fo=3, routed)           0.255     5.955    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[62]_i_5_n_12
+    SLICE_X89Y278        LUT2 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.051     6.006 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[62]_i_13/O
+                         net (fo=1, routed)           0.022     6.028    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[62]_i_13_n_0
+    SLICE_X89Y278        CARRY8 (Prop_CARRY8_SLICEM_S[5]_CO[6])
+                                                      0.113     6.141 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[62]_i_4/CO[6]
+                         net (fo=14, routed)          0.320     6.461    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/temp_exp_unf
+    SLICE_X87Y279        LUT6 (Prop_H6LUT_SLICEL_I3_O)
+                                                      0.036     6.497 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[50]_i_1_comp/O
+                         net (fo=16, routed)          0.182     6.679    u_mut/gen_internal_mult.uint_mul_core_inst_n_63
+    SLICE_X87Y279        FDRE                                         r  u_mut/fpr_mul_out_tdata_reg_reg[26]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        6.650     6.650 r  <hidden>
+                                                      0.000     6.650 r  clk
+                         net (fo=454, unset)          0.020     6.670    u_mut/clk
+    SLICE_X87Y279        FDRE                                         r  u_mut/fpr_mul_out_tdata_reg_reg[26]/C
+                         clock pessimism              0.000     6.670    <hidden>
+                         clock uncertainty           -0.035     6.635    <hidden>
+    SLICE_X87Y279        FDRE (Setup_CFF_SLICEL_C_R)
+                                                     -0.074     6.561    u_mut/fpr_mul_out_tdata_reg_reg[26]
+  -------------------------------------------------------------------
+                         required time                          6.561    <hidden>
+                         arrival time                          -6.679    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 -0.118    <hidden>
+
+Slack (VIOLATED) :        -0.118ns  (required time - arrival time)
+  Source:                 fpr_mul_in1_tdata_r2_reg[50]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.325ns period=6.650ns})
+  Destination:            u_mut/fpr_mul_out_tdata_reg_reg[27]/R
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.325ns period=6.650ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.650ns  (clk rise@6.650ns - clk rise@0.000ns)
+  Data Path Delay:        6.649ns  (logic 3.406ns (51.226%)  route 3.243ns (48.774%))
+  Logic Levels:           30  (CARRY8=15 DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1 LUT2=1 LUT4=3 LUT5=2 LUT6=3)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 6.670 - 6.650 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=454, unset)          0.030     0.030    clk
+    SLICE_X93Y277        FDRE                                         r  fpr_mul_in1_tdata_r2_reg[50]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X93Y277        FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  fpr_mul_in1_tdata_r2_reg[50]/Q
+                         net (fo=5, routed)           0.468     0.574    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/A[24]
+    DSP48E2_X12Y107      DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_A[24]_A2_DATA[24])
+                                                      0.192     0.766 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_A_B_DATA_INST/A2_DATA[24]
+                         net (fo=1, routed)           0.000     0.766    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_A_B_DATA.A2_DATA<24>
+    DSP48E2_X12Y107      DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_A2_DATA[24]_A2A1[24])
+                                                      0.076     0.842 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_PREADD_DATA_INST/A2A1[24]
+                         net (fo=1, routed)           0.000     0.842    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_PREADD_DATA.A2A1<24>
+    DSP48E2_X12Y107      DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_A2A1[24]_U[31])
+                                                      0.505     1.347 f  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_MULTIPLIER_INST/U[31]
+                         net (fo=1, routed)           0.000     1.347    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_MULTIPLIER.U<31>
+    DSP48E2_X12Y107      DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_U[31]_U_DATA[31])
+                                                      0.047     1.394 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_M_DATA_INST/U_DATA[31]
+                         net (fo=1, routed)           0.000     1.394    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_M_DATA.U_DATA<31>
+    DSP48E2_X12Y107      DSP_ALU (Prop_DSP_ALU_DSP48E2_U_DATA[31]_ALU_OUT[31])
+                                                      0.585     1.979 f  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_ALU_INST/ALU_OUT[31]
+                         net (fo=1, routed)           0.000     1.979    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_ALU.ALU_OUT<31>
+    DSP48E2_X12Y107      DSP_OUTPUT (Prop_DSP_OUTPUT_DSP48E2_ALU_OUT[31]_P[31])
+                                                      0.109     2.088 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod/DSP_OUTPUT_INST/P[31]
+                         net (fo=3, routed)           0.485     2.573    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/gen_a[1].gen_b[1].prod[31]
+    SLICE_X91Y274        LUT4 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.124     2.697 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3_i_15/O
+                         net (fo=1, routed)           0.009     2.706    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3_i_15_n_0
+    SLICE_X91Y274        CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     2.892 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3/CO[7]
+                         net (fo=1, routed)           0.026     2.918    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__3_n_0
+    SLICE_X91Y275        CARRY8 (Prop_CARRY8_SLICEL_CI_O[5])
+                                                      0.116     3.034 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__4/O[5]
+                         net (fo=4, routed)           0.230     3.264    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__94_carry__4_n_10
+    SLICE_X90Y275        LUT5 (Prop_A6LUT_SLICEL_I1_O)
+                                                      0.090     3.354 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_1/O
+                         net (fo=2, routed)           0.374     3.728    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_1_n_0
+    SLICE_X89Y273        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.053     3.781 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_9/O
+                         net (fo=1, routed)           0.015     3.796    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_i_9_n_0
+    SLICE_X89Y273        CARRY8 (Prop_CARRY8_SLICEM_S[7]_CO[7])
+                                                      0.117     3.913 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7/CO[7]
+                         net (fo=1, routed)           0.026     3.939    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__7_n_0
+    SLICE_X89Y274        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.954 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__8/CO[7]
+                         net (fo=1, routed)           0.026     3.980    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__8_n_0
+    SLICE_X89Y275        CARRY8 (Prop_CARRY8_SLICEM_CI_O[7])
+                                                      0.116     4.096 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/p0__398_carry__9/O[7]
+                         net (fo=58, routed)          0.216     4.312    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/temp_mant[105]
+    SLICE_X87Y275        LUT4 (Prop_C6LUT_SLICEL_I1_O)
+                                                      0.035     4.347 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_16/O
+                         net (fo=1, routed)           0.084     4.431    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_16_n_0
+    SLICE_X87Y274        LUT4 (Prop_C6LUT_SLICEL_I0_O)
+                                                      0.035     4.466 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_11/O
+                         net (fo=1, routed)           0.086     4.552    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_11_n_0
+    SLICE_X86Y274        LUT6 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.038     4.590 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_10/O
+                         net (fo=1, routed)           0.013     4.603    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[7]_i_10_n_0
+    SLICE_X86Y274        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     4.795 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[7]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.821    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[7]_i_1_n_0
+    SLICE_X86Y275        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.836 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[15]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.862    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[15]_i_1_n_0
+    SLICE_X86Y276        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.877 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[23]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.903    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[23]_i_1_n_0
+    SLICE_X86Y277        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.918 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[31]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.944    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[31]_i_1_n_0
+    SLICE_X86Y278        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     4.959 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[39]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     4.985    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[39]_i_1_n_0
+    SLICE_X86Y279        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     5.000 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[47]_i_1/CO[7]
+                         net (fo=1, routed)           0.026     5.026    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[47]_i_1_n_0
+    SLICE_X86Y280        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.060     5.086 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[50]_i_2/CO[3]
+                         net (fo=4, routed)           0.211     5.297    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[50]_i_2_n_4
+    SLICE_X89Y280        LUT5 (Prop_A6LUT_SLICEM_I3_O)
+                                                      0.090     5.387 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[59]_i_18/O
+                         net (fo=1, routed)           0.013     5.400    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[59]_i_18_n_0
+    SLICE_X89Y280        CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     5.592 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[59]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     5.618    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[59]_i_2_n_0
+    SLICE_X89Y281        CARRY8 (Prop_CARRY8_SLICEM_CI_O[3])
+                                                      0.082     5.700 f  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[62]_i_5/O[3]
+                         net (fo=3, routed)           0.255     5.955    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[62]_i_5_n_12
+    SLICE_X89Y278        LUT2 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.051     6.006 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[62]_i_13/O
+                         net (fo=1, routed)           0.022     6.028    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[62]_i_13_n_0
+    SLICE_X89Y278        CARRY8 (Prop_CARRY8_SLICEM_S[5]_CO[6])
+                                                      0.113     6.141 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg_reg[62]_i_4/CO[6]
+                         net (fo=14, routed)          0.320     6.461    u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/temp_exp_unf
+    SLICE_X87Y279        LUT6 (Prop_H6LUT_SLICEL_I3_O)
+                                                      0.036     6.497 r  u_mut/gen_internal_mult.uint_mul_core_inst/dsp_tiled_mul_inst/fpr_mul_out_tdata_reg[50]_i_1_comp/O
+                         net (fo=16, routed)          0.182     6.679    u_mut/gen_internal_mult.uint_mul_core_inst_n_63
+    SLICE_X87Y279        FDRE                                         r  u_mut/fpr_mul_out_tdata_reg_reg[27]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        6.650     6.650 r  <hidden>
+                                                      0.000     6.650 r  clk
+                         net (fo=454, unset)          0.020     6.670    u_mut/clk
+    SLICE_X87Y279        FDRE                                         r  u_mut/fpr_mul_out_tdata_reg_reg[27]/C
+                         clock pessimism              0.000     6.670    <hidden>
+                         clock uncertainty           -0.035     6.635    <hidden>
+    SLICE_X87Y279        FDRE (Setup_AFF_SLICEL_C_R)
+                                                     -0.074     6.561    u_mut/fpr_mul_out_tdata_reg_reg[27]
+  -------------------------------------------------------------------
+                         required time                          6.561    <hidden>
+                         arrival time                          -6.679    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 -0.118    <hidden>
+
+
+
+

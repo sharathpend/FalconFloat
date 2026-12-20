@@ -297,6 +297,7 @@ module fpr_top #(
       fpr_fma #(.DEBUG (DEBUG), .FUSED (FUSED), .REG_STAGES (FMA_REG_STAGES), .INTERNAL_MULT (0)) fpr_fma_inst (
         .clk (clk), .rst_n (rst_n),
         .fpr_fma_in_tvalid  (accept & sel_fma),
+        .fpr_fma_in_tready  (),
         .fpr_fma_in1_tdata  (fma_a_iso),
         .fpr_fma_in2_tdata  (fma_b_iso),
         .fpr_fma_in3_tdata  (fma_c_iso),
@@ -304,6 +305,7 @@ module fpr_top #(
         .uint64_mult_in1    (fma_m1),
         .uint64_mult_in2    (fma_m2),
         .uint64_mult_result (uint64_mult_result),
+        .fpr_fma_ext_ld_b   (1'b0),
         .fpr_fma_out_tvalid (),
         .fpr_fma_out_tdata  (fma_out)
       );

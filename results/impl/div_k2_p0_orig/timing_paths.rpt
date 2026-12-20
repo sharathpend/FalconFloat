@@ -1,0 +1,758 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date              : Fri Dec 18 01:23:00 2026
+| Host              : build-host running 64-bit Red Hat Enterprise Linux 9.8 (Plow)
+| Command           : report_timing -max_paths 10 -nworst 1 -setup -file timing_paths_p2.rpt
+| Design            : impl_top
+| Device            : xczu7ev-ffvc1156
+| Speed File        : -2  PRODUCTION 1.31 12-08-2025
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.006ns  (required time - arrival time)
+  Source:                 u_mut/gen_iterative.r_reg_reg[31]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_mut/gen_iterative.r_reg_reg[33]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (clk rise@2.500ns - clk rise@0.000ns)
+  Data Path Delay:        2.476ns  (logic 0.752ns (30.370%)  route 1.724ns (69.630%))
+  Logic Levels:           9  (CARRY8=4 LUT3=1 LUT4=1 LUT5=2 LUT6=1)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 2.520 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.028ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=638, unset)          0.028     0.028    u_mut/clk
+    SLICE_X62Y70         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[31]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y70         FDRE (Prop_DFF_SLICEL_C_Q)
+                                                      0.079     0.107 r  u_mut/gen_iterative.r_reg_reg[31]/Q
+                         net (fo=10, routed)          0.376     0.483    u_mut/gen_iterative.r_reg[31]
+    SLICE_X61Y66         LUT4 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.101     0.584 r  u_mut/gen_iterative.q_reg[1]_i_36/O
+                         net (fo=1, routed)           0.015     0.599    u_mut/gen_iterative.q_reg[1]_i_36_n_0
+    SLICE_X61Y66         CARRY8 (Prop_CARRY8_SLICEM_S[7]_CO[7])
+                                                      0.117     0.716 r  u_mut/gen_iterative.q_reg_reg[1]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     0.742    u_mut/gen_iterative.q_reg_reg[1]_i_10_n_0
+    SLICE_X61Y67         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     0.757 r  u_mut/gen_iterative.q_reg_reg[1]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     0.783    u_mut/gen_iterative.q_reg_reg[1]_i_2_n_0
+    SLICE_X61Y68         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.067     0.850 r  u_mut/gen_iterative.q_reg_reg[1]_i_1/CO[3]
+                         net (fo=238, routed)         0.386     1.236    u_mut/gen_iterative.q_reg_reg[1]_i_1_n_4
+    SLICE_X58Y72         LUT3 (Prop_A6LUT_SLICEL_I2_O)
+                                                      0.050     1.286 r  u_mut/gen_iterative.q_reg[0]_i_27/O
+                         net (fo=2, routed)           0.044     1.330    u_mut/gen_iterative.r2[49]
+    SLICE_X58Y72         LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.035     1.365 r  u_mut/gen_iterative.q_reg[0]_i_5/O
+                         net (fo=1, routed)           0.238     1.603    u_mut/gen_iterative.q_reg[0]_i_5_n_0
+    SLICE_X58Y68         CARRY8 (Prop_CARRY8_SLICEL_DI[0]_CO[3])
+                                                      0.187     1.790 r  u_mut/gen_iterative.q_reg_reg[0]_i_1/CO[3]
+                         net (fo=55, routed)          0.430     2.220    u_mut/gen_iterative.r1
+    SLICE_X62Y68         LUT5 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.051     2.271 r  u_mut/gen_iterative.r_reg[33]_i_2/O
+                         net (fo=1, routed)           0.135     2.406    u_mut/gen_iterative.r[32]
+    SLICE_X62Y68         LUT5 (Prop_A6LUT_SLICEL_I4_O)
+                                                      0.050     2.456 r  u_mut/gen_iterative.r_reg[33]_i_1/O
+                         net (fo=1, routed)           0.048     2.504    u_mut/gen_iterative.r_reg[33]_i_1_n_0
+    SLICE_X62Y68         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[33]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        2.500     2.500 r  <hidden>
+                                                      0.000     2.500 r  clk
+                         net (fo=638, unset)          0.020     2.520    u_mut/clk
+    SLICE_X62Y68         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[33]/C
+                         clock pessimism              0.000     2.520    <hidden>
+                         clock uncertainty           -0.035     2.485    <hidden>
+    SLICE_X62Y68         FDRE (Setup_AFF_SLICEL_C_D)
+                                                      0.025     2.510    u_mut/gen_iterative.r_reg_reg[33]
+  -------------------------------------------------------------------
+                         required time                          2.510    <hidden>
+                         arrival time                          -2.504    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.006    <hidden>
+
+Slack (MET) :             0.024ns  (required time - arrival time)
+  Source:                 u_mut/gen_iterative.r_reg_reg[31]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_mut/gen_iterative.r_reg_reg[38]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (clk rise@2.500ns - clk rise@0.000ns)
+  Data Path Delay:        2.458ns  (logic 0.736ns (29.943%)  route 1.722ns (70.057%))
+  Logic Levels:           9  (CARRY8=4 LUT3=1 LUT4=1 LUT5=2 LUT6=1)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 2.520 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.028ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=638, unset)          0.028     0.028    u_mut/clk
+    SLICE_X62Y70         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[31]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y70         FDRE (Prop_DFF_SLICEL_C_Q)
+                                                      0.079     0.107 r  u_mut/gen_iterative.r_reg_reg[31]/Q
+                         net (fo=10, routed)          0.376     0.483    u_mut/gen_iterative.r_reg[31]
+    SLICE_X61Y66         LUT4 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.101     0.584 r  u_mut/gen_iterative.q_reg[1]_i_36/O
+                         net (fo=1, routed)           0.015     0.599    u_mut/gen_iterative.q_reg[1]_i_36_n_0
+    SLICE_X61Y66         CARRY8 (Prop_CARRY8_SLICEM_S[7]_CO[7])
+                                                      0.117     0.716 r  u_mut/gen_iterative.q_reg_reg[1]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     0.742    u_mut/gen_iterative.q_reg_reg[1]_i_10_n_0
+    SLICE_X61Y67         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     0.757 r  u_mut/gen_iterative.q_reg_reg[1]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     0.783    u_mut/gen_iterative.q_reg_reg[1]_i_2_n_0
+    SLICE_X61Y68         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.067     0.850 r  u_mut/gen_iterative.q_reg_reg[1]_i_1/CO[3]
+                         net (fo=238, routed)         0.386     1.236    u_mut/gen_iterative.q_reg_reg[1]_i_1_n_4
+    SLICE_X58Y72         LUT3 (Prop_A6LUT_SLICEL_I2_O)
+                                                      0.050     1.286 r  u_mut/gen_iterative.q_reg[0]_i_27/O
+                         net (fo=2, routed)           0.044     1.330    u_mut/gen_iterative.r2[49]
+    SLICE_X58Y72         LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.035     1.365 r  u_mut/gen_iterative.q_reg[0]_i_5/O
+                         net (fo=1, routed)           0.238     1.603    u_mut/gen_iterative.q_reg[0]_i_5_n_0
+    SLICE_X58Y68         CARRY8 (Prop_CARRY8_SLICEL_DI[0]_CO[3])
+                                                      0.187     1.790 r  u_mut/gen_iterative.q_reg_reg[0]_i_1/CO[3]
+                         net (fo=55, routed)          0.432     2.222    u_mut/gen_iterative.r1
+    SLICE_X62Y68         LUT5 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.035     2.257 r  u_mut/gen_iterative.r_reg[38]_i_2/O
+                         net (fo=1, routed)           0.129     2.386    u_mut/gen_iterative.r[37]
+    SLICE_X62Y69         LUT5 (Prop_C6LUT_SLICEL_I4_O)
+                                                      0.050     2.436 r  u_mut/gen_iterative.r_reg[38]_i_1/O
+                         net (fo=1, routed)           0.050     2.486    u_mut/gen_iterative.r_reg[38]_i_1_n_0
+    SLICE_X62Y69         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[38]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        2.500     2.500 r  <hidden>
+                                                      0.000     2.500 r  clk
+                         net (fo=638, unset)          0.020     2.520    u_mut/clk
+    SLICE_X62Y69         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[38]/C
+                         clock pessimism              0.000     2.520    <hidden>
+                         clock uncertainty           -0.035     2.485    <hidden>
+    SLICE_X62Y69         FDRE (Setup_CFF_SLICEL_C_D)
+                                                      0.025     2.510    u_mut/gen_iterative.r_reg_reg[38]
+  -------------------------------------------------------------------
+                         required time                          2.510    <hidden>
+                         arrival time                          -2.486    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.024    <hidden>
+
+Slack (MET) :             0.046ns  (required time - arrival time)
+  Source:                 u_mut/gen_iterative.r_reg_reg[31]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_mut/gen_iterative.r_reg_reg[34]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (clk rise@2.500ns - clk rise@0.000ns)
+  Data Path Delay:        2.435ns  (logic 0.810ns (33.259%)  route 1.625ns (66.741%))
+  Logic Levels:           9  (CARRY8=4 LUT3=1 LUT4=1 LUT5=2 LUT6=1)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 2.520 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.028ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=638, unset)          0.028     0.028    u_mut/clk
+    SLICE_X62Y70         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[31]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y70         FDRE (Prop_DFF_SLICEL_C_Q)
+                                                      0.079     0.107 r  u_mut/gen_iterative.r_reg_reg[31]/Q
+                         net (fo=10, routed)          0.376     0.483    u_mut/gen_iterative.r_reg[31]
+    SLICE_X61Y66         LUT4 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.101     0.584 r  u_mut/gen_iterative.q_reg[1]_i_36/O
+                         net (fo=1, routed)           0.015     0.599    u_mut/gen_iterative.q_reg[1]_i_36_n_0
+    SLICE_X61Y66         CARRY8 (Prop_CARRY8_SLICEM_S[7]_CO[7])
+                                                      0.117     0.716 r  u_mut/gen_iterative.q_reg_reg[1]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     0.742    u_mut/gen_iterative.q_reg_reg[1]_i_10_n_0
+    SLICE_X61Y67         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     0.757 r  u_mut/gen_iterative.q_reg_reg[1]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     0.783    u_mut/gen_iterative.q_reg_reg[1]_i_2_n_0
+    SLICE_X61Y68         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.067     0.850 r  u_mut/gen_iterative.q_reg_reg[1]_i_1/CO[3]
+                         net (fo=238, routed)         0.386     1.236    u_mut/gen_iterative.q_reg_reg[1]_i_1_n_4
+    SLICE_X58Y72         LUT3 (Prop_A6LUT_SLICEL_I2_O)
+                                                      0.050     1.286 r  u_mut/gen_iterative.q_reg[0]_i_27/O
+                         net (fo=2, routed)           0.044     1.330    u_mut/gen_iterative.r2[49]
+    SLICE_X58Y72         LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.035     1.365 r  u_mut/gen_iterative.q_reg[0]_i_5/O
+                         net (fo=1, routed)           0.238     1.603    u_mut/gen_iterative.q_reg[0]_i_5_n_0
+    SLICE_X58Y68         CARRY8 (Prop_CARRY8_SLICEL_DI[0]_CO[3])
+                                                      0.187     1.790 r  u_mut/gen_iterative.q_reg_reg[0]_i_1/CO[3]
+                         net (fo=55, routed)          0.417     2.207    u_mut/gen_iterative.r1
+    SLICE_X62Y68         LUT5 (Prop_G6LUT_SLICEL_I1_O)
+                                                      0.035     2.242 r  u_mut/gen_iterative.r_reg[34]_i_2/O
+                         net (fo=1, routed)           0.048     2.290    u_mut/gen_iterative.r[33]
+    SLICE_X62Y68         LUT5 (Prop_B6LUT_SLICEL_I4_O)
+                                                      0.124     2.414 r  u_mut/gen_iterative.r_reg[34]_i_1/O
+                         net (fo=1, routed)           0.049     2.463    u_mut/gen_iterative.r_reg[34]_i_1_n_0
+    SLICE_X62Y68         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[34]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        2.500     2.500 r  <hidden>
+                                                      0.000     2.500 r  clk
+                         net (fo=638, unset)          0.020     2.520    u_mut/clk
+    SLICE_X62Y68         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[34]/C
+                         clock pessimism              0.000     2.520    <hidden>
+                         clock uncertainty           -0.035     2.485    <hidden>
+    SLICE_X62Y68         FDRE (Setup_BFF_SLICEL_C_D)
+                                                      0.025     2.510    u_mut/gen_iterative.r_reg_reg[34]
+  -------------------------------------------------------------------
+                         required time                          2.510    <hidden>
+                         arrival time                          -2.463    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.046    <hidden>
+
+Slack (MET) :             0.060ns  (required time - arrival time)
+  Source:                 u_mut/gen_iterative.r_reg_reg[31]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_mut/gen_iterative.r_reg_reg[39]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (clk rise@2.500ns - clk rise@0.000ns)
+  Data Path Delay:        2.423ns  (logic 0.755ns (31.161%)  route 1.668ns (68.839%))
+  Logic Levels:           9  (CARRY8=4 LUT3=1 LUT4=1 LUT5=2 LUT6=1)
+  Clock Path Skew:        -0.007ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 2.521 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.028ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=638, unset)          0.028     0.028    u_mut/clk
+    SLICE_X62Y70         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[31]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y70         FDRE (Prop_DFF_SLICEL_C_Q)
+                                                      0.079     0.107 r  u_mut/gen_iterative.r_reg_reg[31]/Q
+                         net (fo=10, routed)          0.376     0.483    u_mut/gen_iterative.r_reg[31]
+    SLICE_X61Y66         LUT4 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.101     0.584 r  u_mut/gen_iterative.q_reg[1]_i_36/O
+                         net (fo=1, routed)           0.015     0.599    u_mut/gen_iterative.q_reg[1]_i_36_n_0
+    SLICE_X61Y66         CARRY8 (Prop_CARRY8_SLICEM_S[7]_CO[7])
+                                                      0.117     0.716 r  u_mut/gen_iterative.q_reg_reg[1]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     0.742    u_mut/gen_iterative.q_reg_reg[1]_i_10_n_0
+    SLICE_X61Y67         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     0.757 r  u_mut/gen_iterative.q_reg_reg[1]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     0.783    u_mut/gen_iterative.q_reg_reg[1]_i_2_n_0
+    SLICE_X61Y68         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.067     0.850 r  u_mut/gen_iterative.q_reg_reg[1]_i_1/CO[3]
+                         net (fo=238, routed)         0.386     1.236    u_mut/gen_iterative.q_reg_reg[1]_i_1_n_4
+    SLICE_X58Y72         LUT3 (Prop_A6LUT_SLICEL_I2_O)
+                                                      0.050     1.286 r  u_mut/gen_iterative.q_reg[0]_i_27/O
+                         net (fo=2, routed)           0.044     1.330    u_mut/gen_iterative.r2[49]
+    SLICE_X58Y72         LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.035     1.365 r  u_mut/gen_iterative.q_reg[0]_i_5/O
+                         net (fo=1, routed)           0.238     1.603    u_mut/gen_iterative.q_reg[0]_i_5_n_0
+    SLICE_X58Y68         CARRY8 (Prop_CARRY8_SLICEL_DI[0]_CO[3])
+                                                      0.187     1.790 r  u_mut/gen_iterative.q_reg_reg[0]_i_1/CO[3]
+                         net (fo=55, routed)          0.407     2.198    u_mut/gen_iterative.r1
+    SLICE_X63Y68         LUT5 (Prop_D6LUT_SLICEM_I1_O)
+                                                      0.051     2.249 r  u_mut/gen_iterative.r_reg[39]_i_2/O
+                         net (fo=1, routed)           0.091     2.340    u_mut/gen_iterative.r[38]
+    SLICE_X63Y67         LUT5 (Prop_H6LUT_SLICEM_I4_O)
+                                                      0.053     2.393 r  u_mut/gen_iterative.r_reg[39]_i_1/O
+                         net (fo=1, routed)           0.058     2.451    u_mut/gen_iterative.r_reg[39]_i_1_n_0
+    SLICE_X63Y67         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[39]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        2.500     2.500 r  <hidden>
+                                                      0.000     2.500 r  clk
+                         net (fo=638, unset)          0.021     2.521    u_mut/clk
+    SLICE_X63Y67         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[39]/C
+                         clock pessimism              0.000     2.521    <hidden>
+                         clock uncertainty           -0.035     2.486    <hidden>
+    SLICE_X63Y67         FDRE (Setup_HFF_SLICEM_C_D)
+                                                      0.025     2.511    u_mut/gen_iterative.r_reg_reg[39]
+  -------------------------------------------------------------------
+                         required time                          2.511    <hidden>
+                         arrival time                          -2.451    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.060    <hidden>
+
+Slack (MET) :             0.064ns  (required time - arrival time)
+  Source:                 u_mut/gen_iterative.r_reg_reg[31]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_mut/gen_iterative.r_reg_reg[9]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (clk rise@2.500ns - clk rise@0.000ns)
+  Data Path Delay:        2.418ns  (logic 0.724ns (29.938%)  route 1.694ns (70.062%))
+  Logic Levels:           9  (CARRY8=4 LUT3=1 LUT4=1 LUT5=2 LUT6=1)
+  Clock Path Skew:        -0.007ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 2.521 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.028ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=638, unset)          0.028     0.028    u_mut/clk
+    SLICE_X62Y70         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[31]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y70         FDRE (Prop_DFF_SLICEL_C_Q)
+                                                      0.079     0.107 r  u_mut/gen_iterative.r_reg_reg[31]/Q
+                         net (fo=10, routed)          0.376     0.483    u_mut/gen_iterative.r_reg[31]
+    SLICE_X61Y66         LUT4 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.101     0.584 r  u_mut/gen_iterative.q_reg[1]_i_36/O
+                         net (fo=1, routed)           0.015     0.599    u_mut/gen_iterative.q_reg[1]_i_36_n_0
+    SLICE_X61Y66         CARRY8 (Prop_CARRY8_SLICEM_S[7]_CO[7])
+                                                      0.117     0.716 r  u_mut/gen_iterative.q_reg_reg[1]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     0.742    u_mut/gen_iterative.q_reg_reg[1]_i_10_n_0
+    SLICE_X61Y67         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     0.757 r  u_mut/gen_iterative.q_reg_reg[1]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     0.783    u_mut/gen_iterative.q_reg_reg[1]_i_2_n_0
+    SLICE_X61Y68         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.067     0.850 r  u_mut/gen_iterative.q_reg_reg[1]_i_1/CO[3]
+                         net (fo=238, routed)         0.386     1.236    u_mut/gen_iterative.q_reg_reg[1]_i_1_n_4
+    SLICE_X58Y72         LUT3 (Prop_A6LUT_SLICEL_I2_O)
+                                                      0.050     1.286 r  u_mut/gen_iterative.q_reg[0]_i_27/O
+                         net (fo=2, routed)           0.044     1.330    u_mut/gen_iterative.r2[49]
+    SLICE_X58Y72         LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.035     1.365 r  u_mut/gen_iterative.q_reg[0]_i_5/O
+                         net (fo=1, routed)           0.238     1.603    u_mut/gen_iterative.q_reg[0]_i_5_n_0
+    SLICE_X58Y68         CARRY8 (Prop_CARRY8_SLICEL_DI[0]_CO[3])
+                                                      0.187     1.790 r  u_mut/gen_iterative.q_reg_reg[0]_i_1/CO[3]
+                         net (fo=55, routed)          0.388     2.178    u_mut/gen_iterative.r1
+    SLICE_X62Y67         LUT5 (Prop_C6LUT_SLICEL_I1_O)
+                                                      0.035     2.213 r  u_mut/gen_iterative.r_reg[9]_i_2/O
+                         net (fo=1, routed)           0.142     2.355    u_mut/gen_iterative.r[8]
+    SLICE_X63Y65         LUT5 (Prop_A6LUT_SLICEM_I4_O)
+                                                      0.038     2.393 r  u_mut/gen_iterative.r_reg[9]_i_1/O
+                         net (fo=1, routed)           0.053     2.446    u_mut/gen_iterative.r_reg[9]_i_1_n_0
+    SLICE_X63Y65         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[9]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        2.500     2.500 r  <hidden>
+                                                      0.000     2.500 r  clk
+                         net (fo=638, unset)          0.021     2.521    u_mut/clk
+    SLICE_X63Y65         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[9]/C
+                         clock pessimism              0.000     2.521    <hidden>
+                         clock uncertainty           -0.035     2.486    <hidden>
+    SLICE_X63Y65         FDRE (Setup_AFF_SLICEM_C_D)
+                                                      0.025     2.511    u_mut/gen_iterative.r_reg_reg[9]
+  -------------------------------------------------------------------
+                         required time                          2.511    <hidden>
+                         arrival time                          -2.446    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.064    <hidden>
+
+Slack (MET) :             0.068ns  (required time - arrival time)
+  Source:                 u_mut/gen_iterative.r_reg_reg[31]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_mut/gen_iterative.r_reg_reg[14]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (clk rise@2.500ns - clk rise@0.000ns)
+  Data Path Delay:        2.415ns  (logic 0.741ns (30.684%)  route 1.674ns (69.316%))
+  Logic Levels:           9  (CARRY8=4 LUT3=1 LUT4=1 LUT5=2 LUT6=1)
+  Clock Path Skew:        -0.007ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 2.521 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.028ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=638, unset)          0.028     0.028    u_mut/clk
+    SLICE_X62Y70         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[31]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y70         FDRE (Prop_DFF_SLICEL_C_Q)
+                                                      0.079     0.107 r  u_mut/gen_iterative.r_reg_reg[31]/Q
+                         net (fo=10, routed)          0.376     0.483    u_mut/gen_iterative.r_reg[31]
+    SLICE_X61Y66         LUT4 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.101     0.584 r  u_mut/gen_iterative.q_reg[1]_i_36/O
+                         net (fo=1, routed)           0.015     0.599    u_mut/gen_iterative.q_reg[1]_i_36_n_0
+    SLICE_X61Y66         CARRY8 (Prop_CARRY8_SLICEM_S[7]_CO[7])
+                                                      0.117     0.716 r  u_mut/gen_iterative.q_reg_reg[1]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     0.742    u_mut/gen_iterative.q_reg_reg[1]_i_10_n_0
+    SLICE_X61Y67         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     0.757 r  u_mut/gen_iterative.q_reg_reg[1]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     0.783    u_mut/gen_iterative.q_reg_reg[1]_i_2_n_0
+    SLICE_X61Y68         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.067     0.850 r  u_mut/gen_iterative.q_reg_reg[1]_i_1/CO[3]
+                         net (fo=238, routed)         0.386     1.236    u_mut/gen_iterative.q_reg_reg[1]_i_1_n_4
+    SLICE_X58Y72         LUT3 (Prop_A6LUT_SLICEL_I2_O)
+                                                      0.050     1.286 r  u_mut/gen_iterative.q_reg[0]_i_27/O
+                         net (fo=2, routed)           0.044     1.330    u_mut/gen_iterative.r2[49]
+    SLICE_X58Y72         LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.035     1.365 r  u_mut/gen_iterative.q_reg[0]_i_5/O
+                         net (fo=1, routed)           0.238     1.603    u_mut/gen_iterative.q_reg[0]_i_5_n_0
+    SLICE_X58Y68         CARRY8 (Prop_CARRY8_SLICEL_DI[0]_CO[3])
+                                                      0.187     1.790 r  u_mut/gen_iterative.q_reg_reg[0]_i_1/CO[3]
+                         net (fo=55, routed)          0.408     2.199    u_mut/gen_iterative.r1
+    SLICE_X63Y68         LUT5 (Prop_C6LUT_SLICEM_I1_O)
+                                                      0.051     2.250 r  u_mut/gen_iterative.r_reg[14]_i_2/O
+                         net (fo=1, routed)           0.096     2.346    u_mut/gen_iterative.r[13]
+    SLICE_X63Y65         LUT5 (Prop_H6LUT_SLICEM_I4_O)
+                                                      0.039     2.385 r  u_mut/gen_iterative.r_reg[14]_i_1/O
+                         net (fo=1, routed)           0.058     2.443    u_mut/gen_iterative.r_reg[14]_i_1_n_0
+    SLICE_X63Y65         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[14]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        2.500     2.500 r  <hidden>
+                                                      0.000     2.500 r  clk
+                         net (fo=638, unset)          0.021     2.521    u_mut/clk
+    SLICE_X63Y65         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[14]/C
+                         clock pessimism              0.000     2.521    <hidden>
+                         clock uncertainty           -0.035     2.486    <hidden>
+    SLICE_X63Y65         FDRE (Setup_HFF_SLICEM_C_D)
+                                                      0.025     2.511    u_mut/gen_iterative.r_reg_reg[14]
+  -------------------------------------------------------------------
+                         required time                          2.511    <hidden>
+                         arrival time                          -2.443    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.068    <hidden>
+
+Slack (MET) :             0.073ns  (required time - arrival time)
+  Source:                 u_mut/gen_iterative.r_reg_reg[31]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_mut/gen_iterative.r_reg_reg[37]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (clk rise@2.500ns - clk rise@0.000ns)
+  Data Path Delay:        2.409ns  (logic 0.722ns (29.973%)  route 1.687ns (70.027%))
+  Logic Levels:           9  (CARRY8=4 LUT3=1 LUT4=1 LUT5=2 LUT6=1)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 2.520 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.028ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=638, unset)          0.028     0.028    u_mut/clk
+    SLICE_X62Y70         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[31]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y70         FDRE (Prop_DFF_SLICEL_C_Q)
+                                                      0.079     0.107 r  u_mut/gen_iterative.r_reg_reg[31]/Q
+                         net (fo=10, routed)          0.376     0.483    u_mut/gen_iterative.r_reg[31]
+    SLICE_X61Y66         LUT4 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.101     0.584 r  u_mut/gen_iterative.q_reg[1]_i_36/O
+                         net (fo=1, routed)           0.015     0.599    u_mut/gen_iterative.q_reg[1]_i_36_n_0
+    SLICE_X61Y66         CARRY8 (Prop_CARRY8_SLICEM_S[7]_CO[7])
+                                                      0.117     0.716 r  u_mut/gen_iterative.q_reg_reg[1]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     0.742    u_mut/gen_iterative.q_reg_reg[1]_i_10_n_0
+    SLICE_X61Y67         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     0.757 r  u_mut/gen_iterative.q_reg_reg[1]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     0.783    u_mut/gen_iterative.q_reg_reg[1]_i_2_n_0
+    SLICE_X61Y68         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.067     0.850 r  u_mut/gen_iterative.q_reg_reg[1]_i_1/CO[3]
+                         net (fo=238, routed)         0.386     1.236    u_mut/gen_iterative.q_reg_reg[1]_i_1_n_4
+    SLICE_X58Y72         LUT3 (Prop_A6LUT_SLICEL_I2_O)
+                                                      0.050     1.286 r  u_mut/gen_iterative.q_reg[0]_i_27/O
+                         net (fo=2, routed)           0.044     1.330    u_mut/gen_iterative.r2[49]
+    SLICE_X58Y72         LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.035     1.365 r  u_mut/gen_iterative.q_reg[0]_i_5/O
+                         net (fo=1, routed)           0.238     1.603    u_mut/gen_iterative.q_reg[0]_i_5_n_0
+    SLICE_X58Y68         CARRY8 (Prop_CARRY8_SLICEL_DI[0]_CO[3])
+                                                      0.187     1.790 r  u_mut/gen_iterative.q_reg_reg[0]_i_1/CO[3]
+                         net (fo=55, routed)          0.439     2.230    u_mut/gen_iterative.r1
+    SLICE_X62Y69         LUT5 (Prop_H6LUT_SLICEL_I1_O)
+                                                      0.036     2.266 r  u_mut/gen_iterative.r_reg[37]_i_2/O
+                         net (fo=1, routed)           0.088     2.354    u_mut/gen_iterative.r[36]
+    SLICE_X62Y70         LUT5 (Prop_A6LUT_SLICEL_I4_O)
+                                                      0.035     2.389 r  u_mut/gen_iterative.r_reg[37]_i_1/O
+                         net (fo=1, routed)           0.048     2.437    u_mut/gen_iterative.r_reg[37]_i_1_n_0
+    SLICE_X62Y70         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[37]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        2.500     2.500 r  <hidden>
+                                                      0.000     2.500 r  clk
+                         net (fo=638, unset)          0.020     2.520    u_mut/clk
+    SLICE_X62Y70         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[37]/C
+                         clock pessimism              0.000     2.520    <hidden>
+                         clock uncertainty           -0.035     2.485    <hidden>
+    SLICE_X62Y70         FDRE (Setup_AFF_SLICEL_C_D)
+                                                      0.025     2.510    u_mut/gen_iterative.r_reg_reg[37]
+  -------------------------------------------------------------------
+                         required time                          2.510    <hidden>
+                         arrival time                          -2.437    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.073    <hidden>
+
+Slack (MET) :             0.077ns  (required time - arrival time)
+  Source:                 u_mut/gen_iterative.r_reg_reg[31]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_mut/gen_iterative.r_reg_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (clk rise@2.500ns - clk rise@0.000ns)
+  Data Path Delay:        2.405ns  (logic 0.851ns (35.379%)  route 1.554ns (64.621%))
+  Logic Levels:           9  (CARRY8=4 LUT3=1 LUT4=1 LUT5=2 LUT6=1)
+  Clock Path Skew:        -0.007ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 2.521 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.028ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=638, unset)          0.028     0.028    u_mut/clk
+    SLICE_X62Y70         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[31]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y70         FDRE (Prop_DFF_SLICEL_C_Q)
+                                                      0.079     0.107 r  u_mut/gen_iterative.r_reg_reg[31]/Q
+                         net (fo=10, routed)          0.376     0.483    u_mut/gen_iterative.r_reg[31]
+    SLICE_X61Y66         LUT4 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.101     0.584 r  u_mut/gen_iterative.q_reg[1]_i_36/O
+                         net (fo=1, routed)           0.015     0.599    u_mut/gen_iterative.q_reg[1]_i_36_n_0
+    SLICE_X61Y66         CARRY8 (Prop_CARRY8_SLICEM_S[7]_CO[7])
+                                                      0.117     0.716 r  u_mut/gen_iterative.q_reg_reg[1]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     0.742    u_mut/gen_iterative.q_reg_reg[1]_i_10_n_0
+    SLICE_X61Y67         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     0.757 r  u_mut/gen_iterative.q_reg_reg[1]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     0.783    u_mut/gen_iterative.q_reg_reg[1]_i_2_n_0
+    SLICE_X61Y68         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.067     0.850 r  u_mut/gen_iterative.q_reg_reg[1]_i_1/CO[3]
+                         net (fo=238, routed)         0.386     1.236    u_mut/gen_iterative.q_reg_reg[1]_i_1_n_4
+    SLICE_X58Y72         LUT3 (Prop_A6LUT_SLICEL_I2_O)
+                                                      0.050     1.286 r  u_mut/gen_iterative.q_reg[0]_i_27/O
+                         net (fo=2, routed)           0.044     1.330    u_mut/gen_iterative.r2[49]
+    SLICE_X58Y72         LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.035     1.365 r  u_mut/gen_iterative.q_reg[0]_i_5/O
+                         net (fo=1, routed)           0.238     1.603    u_mut/gen_iterative.q_reg[0]_i_5_n_0
+    SLICE_X58Y68         CARRY8 (Prop_CARRY8_SLICEL_DI[0]_CO[3])
+                                                      0.187     1.790 r  u_mut/gen_iterative.q_reg_reg[0]_i_1/CO[3]
+                         net (fo=55, routed)          0.322     2.112    u_mut/gen_iterative.r1
+    SLICE_X61Y64         LUT5 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.051     2.163 r  u_mut/gen_iterative.r_reg[3]_i_2/O
+                         net (fo=1, routed)           0.062     2.225    u_mut/gen_iterative.r[2]
+    SLICE_X61Y64         LUT5 (Prop_B6LUT_SLICEM_I4_O)
+                                                      0.149     2.374 r  u_mut/gen_iterative.r_reg[3]_i_1/O
+                         net (fo=1, routed)           0.059     2.433    u_mut/gen_iterative.r_reg[3]_i_1_n_0
+    SLICE_X61Y64         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        2.500     2.500 r  <hidden>
+                                                      0.000     2.500 r  clk
+                         net (fo=638, unset)          0.021     2.521    u_mut/clk
+    SLICE_X61Y64         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[3]/C
+                         clock pessimism              0.000     2.521    <hidden>
+                         clock uncertainty           -0.035     2.486    <hidden>
+    SLICE_X61Y64         FDRE (Setup_BFF_SLICEM_C_D)
+                                                      0.025     2.511    u_mut/gen_iterative.r_reg_reg[3]
+  -------------------------------------------------------------------
+                         required time                          2.511    <hidden>
+                         arrival time                          -2.433    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.077    <hidden>
+
+Slack (MET) :             0.077ns  (required time - arrival time)
+  Source:                 u_mut/gen_iterative.r_reg_reg[31]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_mut/gen_iterative.r_reg_reg[48]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (clk rise@2.500ns - clk rise@0.000ns)
+  Data Path Delay:        2.405ns  (logic 0.740ns (30.766%)  route 1.665ns (69.234%))
+  Logic Levels:           9  (CARRY8=4 LUT3=1 LUT4=1 LUT5=2 LUT6=1)
+  Clock Path Skew:        -0.007ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 2.521 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.028ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=638, unset)          0.028     0.028    u_mut/clk
+    SLICE_X62Y70         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[31]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y70         FDRE (Prop_DFF_SLICEL_C_Q)
+                                                      0.079     0.107 r  u_mut/gen_iterative.r_reg_reg[31]/Q
+                         net (fo=10, routed)          0.376     0.483    u_mut/gen_iterative.r_reg[31]
+    SLICE_X61Y66         LUT4 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.101     0.584 r  u_mut/gen_iterative.q_reg[1]_i_36/O
+                         net (fo=1, routed)           0.015     0.599    u_mut/gen_iterative.q_reg[1]_i_36_n_0
+    SLICE_X61Y66         CARRY8 (Prop_CARRY8_SLICEM_S[7]_CO[7])
+                                                      0.117     0.716 r  u_mut/gen_iterative.q_reg_reg[1]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     0.742    u_mut/gen_iterative.q_reg_reg[1]_i_10_n_0
+    SLICE_X61Y67         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     0.757 r  u_mut/gen_iterative.q_reg_reg[1]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     0.783    u_mut/gen_iterative.q_reg_reg[1]_i_2_n_0
+    SLICE_X61Y68         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.067     0.850 r  u_mut/gen_iterative.q_reg_reg[1]_i_1/CO[3]
+                         net (fo=238, routed)         0.386     1.236    u_mut/gen_iterative.q_reg_reg[1]_i_1_n_4
+    SLICE_X58Y72         LUT3 (Prop_A6LUT_SLICEL_I2_O)
+                                                      0.050     1.286 r  u_mut/gen_iterative.q_reg[0]_i_27/O
+                         net (fo=2, routed)           0.044     1.330    u_mut/gen_iterative.r2[49]
+    SLICE_X58Y72         LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.035     1.365 r  u_mut/gen_iterative.q_reg[0]_i_5/O
+                         net (fo=1, routed)           0.238     1.603    u_mut/gen_iterative.q_reg[0]_i_5_n_0
+    SLICE_X58Y68         CARRY8 (Prop_CARRY8_SLICEL_DI[0]_CO[3])
+                                                      0.187     1.790 r  u_mut/gen_iterative.q_reg_reg[0]_i_1/CO[3]
+                         net (fo=55, routed)          0.394     2.184    u_mut/gen_iterative.r1
+    SLICE_X61Y72         LUT5 (Prop_B6LUT_SLICEM_I1_O)
+                                                      0.052     2.236 r  u_mut/gen_iterative.r_reg[48]_i_2/O
+                         net (fo=1, routed)           0.094     2.330    u_mut/gen_iterative.r[47]
+    SLICE_X61Y72         LUT5 (Prop_C6LUT_SLICEM_I4_O)
+                                                      0.037     2.367 r  u_mut/gen_iterative.r_reg[48]_i_1/O
+                         net (fo=1, routed)           0.066     2.433    u_mut/gen_iterative.r_reg[48]_i_1_n_0
+    SLICE_X61Y72         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[48]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        2.500     2.500 r  <hidden>
+                                                      0.000     2.500 r  clk
+                         net (fo=638, unset)          0.021     2.521    u_mut/clk
+    SLICE_X61Y72         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[48]/C
+                         clock pessimism              0.000     2.521    <hidden>
+                         clock uncertainty           -0.035     2.486    <hidden>
+    SLICE_X61Y72         FDRE (Setup_CFF_SLICEM_C_D)
+                                                      0.025     2.511    u_mut/gen_iterative.r_reg_reg[48]
+  -------------------------------------------------------------------
+                         required time                          2.511    <hidden>
+                         arrival time                          -2.433    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.077    <hidden>
+
+Slack (MET) :             0.082ns  (required time - arrival time)
+  Source:                 u_mut/gen_iterative.r_reg_reg[31]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_mut/gen_iterative.r_reg_reg[29]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (clk rise@2.500ns - clk rise@0.000ns)
+  Data Path Delay:        2.400ns  (logic 0.722ns (30.083%)  route 1.678ns (69.917%))
+  Logic Levels:           9  (CARRY8=4 LUT3=1 LUT4=1 LUT5=2 LUT6=1)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 2.520 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.028ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=638, unset)          0.028     0.028    u_mut/clk
+    SLICE_X62Y70         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[31]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y70         FDRE (Prop_DFF_SLICEL_C_Q)
+                                                      0.079     0.107 r  u_mut/gen_iterative.r_reg_reg[31]/Q
+                         net (fo=10, routed)          0.376     0.483    u_mut/gen_iterative.r_reg[31]
+    SLICE_X61Y66         LUT4 (Prop_H6LUT_SLICEM_I2_O)
+                                                      0.101     0.584 r  u_mut/gen_iterative.q_reg[1]_i_36/O
+                         net (fo=1, routed)           0.015     0.599    u_mut/gen_iterative.q_reg[1]_i_36_n_0
+    SLICE_X61Y66         CARRY8 (Prop_CARRY8_SLICEM_S[7]_CO[7])
+                                                      0.117     0.716 r  u_mut/gen_iterative.q_reg_reg[1]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     0.742    u_mut/gen_iterative.q_reg_reg[1]_i_10_n_0
+    SLICE_X61Y67         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     0.757 r  u_mut/gen_iterative.q_reg_reg[1]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     0.783    u_mut/gen_iterative.q_reg_reg[1]_i_2_n_0
+    SLICE_X61Y68         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.067     0.850 r  u_mut/gen_iterative.q_reg_reg[1]_i_1/CO[3]
+                         net (fo=238, routed)         0.386     1.236    u_mut/gen_iterative.q_reg_reg[1]_i_1_n_4
+    SLICE_X58Y72         LUT3 (Prop_A6LUT_SLICEL_I2_O)
+                                                      0.050     1.286 r  u_mut/gen_iterative.q_reg[0]_i_27/O
+                         net (fo=2, routed)           0.044     1.330    u_mut/gen_iterative.r2[49]
+    SLICE_X58Y72         LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.035     1.365 r  u_mut/gen_iterative.q_reg[0]_i_5/O
+                         net (fo=1, routed)           0.238     1.603    u_mut/gen_iterative.q_reg[0]_i_5_n_0
+    SLICE_X58Y68         CARRY8 (Prop_CARRY8_SLICEL_DI[0]_CO[3])
+                                                      0.187     1.790 r  u_mut/gen_iterative.q_reg_reg[0]_i_1/CO[3]
+                         net (fo=55, routed)          0.434     2.224    u_mut/gen_iterative.r1
+    SLICE_X62Y68         LUT5 (Prop_E6LUT_SLICEL_I1_O)
+                                                      0.035     2.259 r  u_mut/gen_iterative.r_reg[29]_i_2/O
+                         net (fo=1, routed)           0.084     2.343    u_mut/gen_iterative.r[28]
+    SLICE_X62Y69         LUT5 (Prop_D6LUT_SLICEL_I4_O)
+                                                      0.036     2.379 r  u_mut/gen_iterative.r_reg[29]_i_1/O
+                         net (fo=1, routed)           0.049     2.428    u_mut/gen_iterative.r_reg[29]_i_1_n_0
+    SLICE_X62Y69         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[29]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        2.500     2.500 r  <hidden>
+                                                      0.000     2.500 r  clk
+                         net (fo=638, unset)          0.020     2.520    u_mut/clk
+    SLICE_X62Y69         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[29]/C
+                         clock pessimism              0.000     2.520    <hidden>
+                         clock uncertainty           -0.035     2.485    <hidden>
+    SLICE_X62Y69         FDRE (Setup_DFF_SLICEL_C_D)
+                                                      0.025     2.510    u_mut/gen_iterative.r_reg_reg[29]
+  -------------------------------------------------------------------
+                         required time                          2.510    <hidden>
+                         arrival time                          -2.428    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.082    <hidden>
+
+
+
+

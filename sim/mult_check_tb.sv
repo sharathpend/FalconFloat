@@ -11,9 +11,9 @@ Designer: Sharath Pendyala
 
 `timescale 1ns/1ps
 
-// Self-checking testbench for karatsuba_mul and comba_mul against a * b, at 64x64
+// Self-checking testbench for karatsuba_mul, comba_mul and dsp_tiled_mul against a * b, at 64x64
 // (top level) and 53x53 (standalone units), with a few BASE / LIMB sizes.
-// Run:  iverilog -g2012 mult_check_tb.sv karatsuba_mul.sv comba_mul.sv && vvp a.out
+// Run:  iverilog -g2012 -I ../rtl mult_check_tb.sv ../rtl/karatsuba_mul.sv ../rtl/comba_mul.sv ../rtl/dsp_tiled_mul.sv && vvp a.out
 module mult_check_tb;
   parameter NUM_RANDOM = 50000;
 
@@ -21,6 +21,8 @@ module mult_check_tb;
   wire [52:0]  a53 = a64[52:0], b53 = b64[52:0];
   wire [127:0] p_ka18, p_ka17, p_ka9, p_co16, p_co17, p_co12;
   wire [105:0] p53_ka18, p53_ka17, p53_co16, p53_co17;
+  wire [127:0] p_dt4, p_dt0;
+  wire [105:0] p53_dt4, p53_dt0;
   reg  [127:0] exp64;
   reg  [105:0] exp53;
   integer      n = 0, err = 0, i, j;
@@ -35,6 +37,10 @@ module mult_check_tb;
   karatsuba_mul #(.N(53), .BASE(17)) ka17_53 (.a(a53), .b(b53), .p(p53_ka17));
   comba_mul     #(.N(53), .LIMB(16)) co16_53 (.a(a53), .b(b53), .p(p53_co16));
   comba_mul     #(.N(53), .LIMB(17)) co17_53 (.a(a53), .b(b53), .p(p53_co17));
+  dsp_tiled_mul #(.N(64), .LUT_REM(4)) dt4    (.a(a64), .b(b64), .p(p_dt4));
+  dsp_tiled_mul #(.N(64), .LUT_REM(0)) dt0    (.a(a64), .b(b64), .p(p_dt0));
+  dsp_tiled_mul #(.N(53), .LUT_REM(4)) dt4_53 (.a(a53), .b(b53), .p(p53_dt4));
+  dsp_tiled_mul #(.N(53), .LUT_REM(0)) dt0_53 (.a(a53), .b(b53), .p(p53_dt0));
 
   task check;
     begin
@@ -42,8 +48,8 @@ module mult_check_tb;
       exp64 = a64 * b64;
       exp53 = a53 * b53;
       n = n + 1;
-      if ({p_ka18, p_ka17, p_ka9, p_co16, p_co17, p_co12} !== {6{exp64}} ||
-          {p53_ka18, p53_ka17, p53_co16, p53_co17} !== {4{exp53}}) begin
+      if ({p_ka18, p_ka17, p_ka9, p_co16, p_co17, p_co12, p_dt4, p_dt0} !== {8{exp64}} ||
+          {p53_ka18, p53_ka17, p53_co16, p53_co17, p53_dt4, p53_dt0} !== {6{exp53}}) begin
         err = err + 1;
         if (err <= 10)
           $display("MISMATCH a=%h b=%h exp=%h ka18=%h ka17=%h ka9=%h co16=%h co17=%h co12=%h | 53b exp=%h ka18=%h ka17=%h co16=%h co17=%h",

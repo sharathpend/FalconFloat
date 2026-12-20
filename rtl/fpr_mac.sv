@@ -20,11 +20,20 @@ Designer: Sharath Pendyala
 // REG_STAGES = 2: the result feeds back into the next input, so in_tready drops for
 //                 the cycle after each accepted input (one input every 2 cycles).
 // An input is accepted when in_tvalid & in_tready.
+//
+// Multicycle options (MODULE_INTERFACES.md, constraints/falconfloat_mcp.tcl), passed to fpr_fma; 1 = normal:
+//   REG_STAGES = 1: FMA_CYCLES = F. One accumulate every F cycles, latency F.
+//   REG_STAGES = 2: MUL_CYCLES = D, ADD_CYCLES = E. The next step needs the new sum before its multiply stage
+//                   (c is registered with the product), so one accumulate every D + E cycles, latency D + E.
+// The source must hold its data while in_tvalid & ~in_tready (AXI-stream).
 module fpr_mac #(
   parameter DEBUG         = 0,
   parameter FUSED         = 1,
   parameter REG_STAGES    = 1,
-  parameter INTERNAL_MULT = 0
+  parameter INTERNAL_MULT = 0,
+  parameter FMA_CYCLES    = 1, // multicycle options, see above
+  parameter MUL_CYCLES    = 1,
+  parameter ADD_CYCLES    = 1
 ) (
   input  wire         clk,
   input  wire         rst_n,
@@ -55,8 +64,27 @@ module fpr_mac #(
     (* dont_touch = "true" *) reg busy_reg;
   `endif
 
-  assign fpr_mac_in_tready = (REG_STAGES == 2) ? ~busy_reg : 1'b1;
-  assign accept            = fpr_mac_in_tvalid & fpr_mac_in_tready;
+  localparam MCP = (REG_STAGES == 2) ? ((MUL_CYCLES > 1) || (ADD_CYCLES > 1)) : (FMA_CYCLES > 1);
+
+  wire fma_in_tvalid;
+  wire fma_in_tready;
+  wire fma_out_tvalid;
+  wire allow;                         // multicycle, REG_STAGES = 2: the accumulator holds the last sum
+
+  generate
+    if (MCP) begin : gen_mcp
+      // busy_reg: an accepted step whose sum is not in the accumulator yet. Its result is loaded at the edge
+      // before fma_out_tvalid, so the next step's window starts in the fma_out_tvalid cycle.
+      assign allow             = (REG_STAGES == 1) | ~busy_reg | fma_out_tvalid;
+      assign fma_in_tvalid     = fpr_mac_in_tvalid & allow;
+      assign fpr_mac_in_tready = fma_in_tready & allow;
+    end else begin : gen_no_mcp
+      assign allow             = 1'b1;
+      assign fma_in_tvalid     = accept;
+      assign fpr_mac_in_tready = (REG_STAGES == 2) ? ~busy_reg : 1'b1;
+    end
+  endgenerate
+  assign accept = fpr_mac_in_tvalid & fpr_mac_in_tready;
 
   // Cleared accumulator = -0 after op[0], since x + (-0) = x for every x, including -0.
   assign addend = fpr_mac_in_acc_clear ? {~fpr_mac_op[0], 63'd0} : acc;
@@ -65,12 +93,16 @@ module fpr_mac #(
     .DEBUG         (DEBUG),
     .FUSED         (FUSED),
     .REG_STAGES    (REG_STAGES),
-    .INTERNAL_MULT (INTERNAL_MULT)
+    .INTERNAL_MULT (INTERNAL_MULT),
+    .FMA_CYCLES    (FMA_CYCLES),
+    .MUL_CYCLES    (MUL_CYCLES),
+    .ADD_CYCLES    (ADD_CYCLES)
   ) fpr_fma_inst (
     .clk                (clk),
     .rst_n              (rst_n),
 
-    .fpr_fma_in_tvalid  (accept),
+    .fpr_fma_in_tvalid  (fma_in_tvalid),
+    .fpr_fma_in_tready  (fma_in_tready),
     .fpr_fma_in1_tdata  (fpr_mac_in1_tdata),
     .fpr_fma_in2_tdata  (fpr_mac_in2_tdata),
     .fpr_fma_in3_tdata  (addend),
@@ -79,8 +111,9 @@ module fpr_mac #(
     .uint64_mult_in1    (uint64_mult_in1),
     .uint64_mult_in2    (uint64_mult_in2),
     .uint64_mult_result (uint64_mult_result),
+    .fpr_fma_ext_ld_b   (1'b0),
 
-    .fpr_fma_out_tvalid (fpr_mac_out_tvalid),
+    .fpr_fma_out_tvalid (fma_out_tvalid),
     .fpr_fma_out_tdata  (acc)
   );
 
@@ -88,10 +121,14 @@ module fpr_mac #(
     if (~rst_n) begin
       busy_reg <= 1'b0;
     end else begin
-      busy_reg <= (REG_STAGES == 2) & accept;
+      if (MCP)
+        busy_reg <= (REG_STAGES == 2) & (accept | (busy_reg & ~fma_out_tvalid));
+      else
+        busy_reg <= (REG_STAGES == 2) & accept;
     end
   end
 
-  assign fpr_mac_out_tdata = acc;
+  assign fpr_mac_out_tvalid = fma_out_tvalid;
+  assign fpr_mac_out_tdata  = acc;
 
 endmodule

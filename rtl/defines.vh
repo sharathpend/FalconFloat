@@ -7,8 +7,11 @@
 
 //`define KARATSUBA_MUL
 //`define COMBA_MUL
+//`define DSP_TILED_MUL   // add DSP_TILED_ALL_DSP for a full DSP tiling (see dsp_tiled_mul.sv)
 `ifndef KARATSUBA_MUL
   `ifndef COMBA_MUL
-    `define DEFAULT_MUL
+    `ifndef DSP_TILED_MUL
+      `define DEFAULT_MUL
+    `endif
   `endif
 `endif

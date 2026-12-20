@@ -1,0 +1,1241 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date              : Thu Dec 17 21:35:01 2026
+| Host              : build-host running 64-bit Red Hat Enterprise Linux 9.8 (Plow)
+| Command           : report_timing -max_paths 10 -nworst 1 -setup -file timing_paths_p2.rpt
+| Design            : impl_top
+| Device            : xczu7ev-ffvc1156
+| Speed File        : -2  PRODUCTION 1.31 12-08-2025
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -0.469ns  (required time - arrival time)
+  Source:                 fpr_to_int_in_tdata_r2_reg[55]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.100ns period=6.200ns})
+  Destination:            u_mut/fpr_to_int_out_residue_reg_reg[51]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.100ns period=6.200ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.200ns  (clk rise@6.200ns - clk rise@0.000ns)
+  Data Path Delay:        6.651ns  (logic 2.441ns (36.703%)  route 4.210ns (63.297%))
+  Logic Levels:           25  (CARRY8=11 LUT2=1 LUT3=1 LUT5=3 LUT6=9)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 6.221 - 6.200 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=740, unset)          0.029     0.029    clk
+    SLICE_X62Y35         FDRE                                         r  fpr_to_int_in_tdata_r2_reg[55]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y35         FDRE (Prop_GFF_SLICEL_C_Q)
+                                                      0.079     0.108 r  fpr_to_int_in_tdata_r2_reg[55]/Q
+                         net (fo=12, routed)          0.314     0.422    u_mut/fpr_mul_pow2_inst/fpr_to_int_in_tdata[55]
+    SLICE_X62Y34         CARRY8 (Prop_CARRY8_SLICEL_DI[3]_O[4])
+                                                      0.141     0.563 r  u_mut/fpr_mul_pow2_inst/exp_scaled_carry/O[4]
+                         net (fo=7, routed)           0.282     0.845    u_mut/fpr_mul_pow2_inst/exp_scaled_carry_n_11
+    SLICE_X62Y37         LUT2 (Prop_C6LUT_SLICEL_I1_O)
+                                                      0.050     0.895 r  u_mut/fpr_mul_pow2_inst/exp_out1_carry_i_5/O
+                         net (fo=1, routed)           0.010     0.905    u_mut/fpr_mul_pow2_inst/exp_out1_carry_i_5_n_0
+    SLICE_X62Y37         CARRY8 (Prop_CARRY8_SLICEL_S[2]_CO[6])
+                                                      0.173     1.078 f  u_mut/fpr_mul_pow2_inst/exp_out1_carry/CO[6]
+                         net (fo=33, routed)          0.408     1.486    u_mut/fpr_mul_pow2_inst/exp_out1
+    SLICE_X61Y35         LUT6 (Prop_G6LUT_SLICEM_I3_O)
+                                                      0.090     1.576 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_fpr_reg[56]_i_2/O
+                         net (fo=152, routed)         0.301     1.877    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_fpr_reg[56]_i_2_n_0
+    SLICE_X61Y39         LUT6 (Prop_H6LUT_SLICEM_I4_O)
+                                                      0.152     2.029 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_45/O
+                         net (fo=2, routed)           0.341     2.371    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_45_n_0
+    SLICE_X62Y39         LUT3 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.090     2.461 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_29/O
+                         net (fo=4, routed)           0.210     2.670    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_29_n_0
+    SLICE_X62Y40         LUT6 (Prop_D6LUT_SLICEL_I1_O)
+                                                      0.050     2.720 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_17/O
+                         net (fo=3, routed)           0.284     3.005    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_17_n_0
+    SLICE_X58Y40         LUT6 (Prop_G6LUT_SLICEL_I3_O)
+                                                      0.097     3.102 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[56]_i_41/O
+                         net (fo=1, routed)           0.267     3.369    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[56]_i_41_n_0
+    SLICE_X57Y40         CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     3.561 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[56]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     3.587    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[56]_i_20_n_0
+    SLICE_X57Y41         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.602 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_72/CO[7]
+                         net (fo=1, routed)           0.026     3.628    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_72_n_0
+    SLICE_X57Y42         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.643 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_28/CO[7]
+                         net (fo=1, routed)           0.026     3.669    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_28_n_0
+    SLICE_X57Y43         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.684 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_22/CO[7]
+                         net (fo=1, routed)           0.026     3.710    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_22_n_0
+    SLICE_X57Y44         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.725 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_45/CO[7]
+                         net (fo=1, routed)           0.026     3.751    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_45_n_0
+    SLICE_X57Y45         CARRY8 (Prop_CARRY8_SLICEM_CI_O[5])
+                                                      0.116     3.867 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_39/O[5]
+                         net (fo=2, routed)           0.247     4.114    u_mut/fpr_mul_pow2_inst/gen_residue_out.res_fixed_full0[46]
+    SLICE_X58Y46         LUT5 (Prop_D6LUT_SLICEL_I2_O)
+                                                      0.146     4.260 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_10/O
+                         net (fo=1, routed)           0.048     4.308    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_10_n_0
+    SLICE_X58Y46         LUT6 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.124     4.432 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_4/O
+                         net (fo=26, routed)          0.114     4.546    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_4_n_0
+    SLICE_X58Y46         LUT6 (Prop_H6LUT_SLICEL_I0_O)
+                                                      0.051     4.597 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_3/O
+                         net (fo=46, routed)          0.268     4.866    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_3_n_0
+    SLICE_X55Y47         LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.098     4.964 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[53]_i_3/O
+                         net (fo=70, routed)          0.195     5.159    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[53]_i_3_n_0
+    SLICE_X55Y44         LUT6 (Prop_D6LUT_SLICEL_I3_O)
+                                                      0.146     5.305 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[15]_i_15/O
+                         net (fo=5, routed)           0.291     5.596    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[15]_i_15_n_0
+    SLICE_X54Y42         LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.037     5.633 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[39]_i_20/O
+                         net (fo=2, routed)           0.210     5.844    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[39]_i_20_n_0
+    SLICE_X56Y46         LUT5 (Prop_E6LUT_SLICEM_I0_O)
+                                                      0.148     5.992 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[39]_i_6/O
+                         net (fo=1, routed)           0.014     6.006    u_mut/fpr_mul_pow2_inst/p_0_in0_in[36]
+    SLICE_X56Y46         CARRY8 (Prop_CARRY8_SLICEM_S[4]_CO[7])
+                                                      0.156     6.162 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[39]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     6.188    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[39]_i_2_n_0
+    SLICE_X56Y47         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     6.203 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[47]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     6.229    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[47]_i_2_n_0
+    SLICE_X56Y48         CARRY8 (Prop_CARRY8_SLICEM_CI_O[3])
+                                                      0.082     6.311 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[52]_i_2/O[3]
+                         net (fo=1, routed)           0.166     6.477    u_mut/fpr_mul_pow2_inst/gen_residue_out.res_mant_rounded[51]
+    SLICE_X56Y48         LUT5 (Prop_E6LUT_SLICEM_I3_O)
+                                                      0.148     6.625 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[51]_i_1/O
+                         net (fo=1, routed)           0.055     6.680    u_mut/p_1_in[51]
+    SLICE_X56Y48         FDRE                                         r  u_mut/fpr_to_int_out_residue_reg_reg[51]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        6.200     6.200 r  <hidden>
+                                                      0.000     6.200 r  clk
+                         net (fo=740, unset)          0.021     6.221    u_mut/clk
+    SLICE_X56Y48         FDRE                                         r  u_mut/fpr_to_int_out_residue_reg_reg[51]/C
+                         clock pessimism              0.000     6.221    <hidden>
+                         clock uncertainty           -0.035     6.186    <hidden>
+    SLICE_X56Y48         FDRE (Setup_EFF_SLICEM_C_D)
+                                                      0.025     6.211    u_mut/fpr_to_int_out_residue_reg_reg[51]
+  -------------------------------------------------------------------
+                         required time                          6.211    <hidden>
+                         arrival time                          -6.680    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 -0.469    <hidden>
+
+Slack (VIOLATED) :        -0.428ns  (required time - arrival time)
+  Source:                 fpr_to_int_in_tdata_r2_reg[55]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.100ns period=6.200ns})
+  Destination:            u_mut/fpr_to_int_out_residue_reg_reg[53]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.100ns period=6.200ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.200ns  (clk rise@6.200ns - clk rise@0.000ns)
+  Data Path Delay:        6.610ns  (logic 2.323ns (35.145%)  route 4.287ns (64.855%))
+  Logic Levels:           25  (CARRY8=11 LUT2=1 LUT3=1 LUT5=2 LUT6=10)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 6.221 - 6.200 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=740, unset)          0.029     0.029    clk
+    SLICE_X62Y35         FDRE                                         r  fpr_to_int_in_tdata_r2_reg[55]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y35         FDRE (Prop_GFF_SLICEL_C_Q)
+                                                      0.079     0.108 r  fpr_to_int_in_tdata_r2_reg[55]/Q
+                         net (fo=12, routed)          0.314     0.422    u_mut/fpr_mul_pow2_inst/fpr_to_int_in_tdata[55]
+    SLICE_X62Y34         CARRY8 (Prop_CARRY8_SLICEL_DI[3]_O[4])
+                                                      0.141     0.563 r  u_mut/fpr_mul_pow2_inst/exp_scaled_carry/O[4]
+                         net (fo=7, routed)           0.282     0.845    u_mut/fpr_mul_pow2_inst/exp_scaled_carry_n_11
+    SLICE_X62Y37         LUT2 (Prop_C6LUT_SLICEL_I1_O)
+                                                      0.050     0.895 r  u_mut/fpr_mul_pow2_inst/exp_out1_carry_i_5/O
+                         net (fo=1, routed)           0.010     0.905    u_mut/fpr_mul_pow2_inst/exp_out1_carry_i_5_n_0
+    SLICE_X62Y37         CARRY8 (Prop_CARRY8_SLICEL_S[2]_CO[6])
+                                                      0.173     1.078 f  u_mut/fpr_mul_pow2_inst/exp_out1_carry/CO[6]
+                         net (fo=33, routed)          0.408     1.486    u_mut/fpr_mul_pow2_inst/exp_out1
+    SLICE_X61Y35         LUT6 (Prop_G6LUT_SLICEM_I3_O)
+                                                      0.090     1.576 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_fpr_reg[56]_i_2/O
+                         net (fo=152, routed)         0.301     1.877    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_fpr_reg[56]_i_2_n_0
+    SLICE_X61Y39         LUT6 (Prop_H6LUT_SLICEM_I4_O)
+                                                      0.152     2.029 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_45/O
+                         net (fo=2, routed)           0.341     2.371    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_45_n_0
+    SLICE_X62Y39         LUT3 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.090     2.461 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_29/O
+                         net (fo=4, routed)           0.210     2.670    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_29_n_0
+    SLICE_X62Y40         LUT6 (Prop_D6LUT_SLICEL_I1_O)
+                                                      0.050     2.720 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_17/O
+                         net (fo=3, routed)           0.284     3.005    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_17_n_0
+    SLICE_X58Y40         LUT6 (Prop_G6LUT_SLICEL_I3_O)
+                                                      0.097     3.102 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[56]_i_41/O
+                         net (fo=1, routed)           0.267     3.369    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[56]_i_41_n_0
+    SLICE_X57Y40         CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     3.561 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[56]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     3.587    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[56]_i_20_n_0
+    SLICE_X57Y41         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.602 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_72/CO[7]
+                         net (fo=1, routed)           0.026     3.628    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_72_n_0
+    SLICE_X57Y42         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.643 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_28/CO[7]
+                         net (fo=1, routed)           0.026     3.669    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_28_n_0
+    SLICE_X57Y43         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.684 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_22/CO[7]
+                         net (fo=1, routed)           0.026     3.710    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_22_n_0
+    SLICE_X57Y44         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.725 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_45/CO[7]
+                         net (fo=1, routed)           0.026     3.751    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_45_n_0
+    SLICE_X57Y45         CARRY8 (Prop_CARRY8_SLICEM_CI_O[5])
+                                                      0.116     3.867 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_39/O[5]
+                         net (fo=2, routed)           0.247     4.114    u_mut/fpr_mul_pow2_inst/gen_residue_out.res_fixed_full0[46]
+    SLICE_X58Y46         LUT5 (Prop_D6LUT_SLICEL_I2_O)
+                                                      0.146     4.260 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_10/O
+                         net (fo=1, routed)           0.048     4.308    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_10_n_0
+    SLICE_X58Y46         LUT6 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.124     4.432 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_4/O
+                         net (fo=26, routed)          0.114     4.546    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_4_n_0
+    SLICE_X58Y46         LUT6 (Prop_H6LUT_SLICEL_I0_O)
+                                                      0.051     4.597 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_3/O
+                         net (fo=46, routed)          0.268     4.866    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_3_n_0
+    SLICE_X55Y47         LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.098     4.964 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[53]_i_3/O
+                         net (fo=70, routed)          0.195     5.159    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[53]_i_3_n_0
+    SLICE_X55Y44         LUT6 (Prop_D6LUT_SLICEL_I3_O)
+                                                      0.146     5.305 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[15]_i_15/O
+                         net (fo=5, routed)           0.291     5.596    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[15]_i_15_n_0
+    SLICE_X54Y42         LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.037     5.633 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[39]_i_20/O
+                         net (fo=2, routed)           0.210     5.844    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[39]_i_20_n_0
+    SLICE_X56Y46         LUT5 (Prop_E6LUT_SLICEM_I0_O)
+                                                      0.148     5.992 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[39]_i_6/O
+                         net (fo=1, routed)           0.014     6.006    u_mut/fpr_mul_pow2_inst/p_0_in0_in[36]
+    SLICE_X56Y46         CARRY8 (Prop_CARRY8_SLICEM_S[4]_CO[7])
+                                                      0.156     6.162 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[39]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     6.188    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[39]_i_2_n_0
+    SLICE_X56Y47         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     6.203 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[47]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     6.229    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[47]_i_2_n_0
+    SLICE_X56Y48         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.060     6.289 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[52]_i_2/CO[3]
+                         net (fo=7, routed)           0.243     6.532    u_mut/fpr_mul_pow2_inst/gen_residue_out.res_mant_rounded[52]
+    SLICE_X56Y51         LUT6 (Prop_E6LUT_SLICEM_I5_O)
+                                                      0.052     6.584 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[53]_i_1_comp/O
+                         net (fo=1, routed)           0.055     6.639    u_mut/p_1_in[53]
+    SLICE_X56Y51         FDRE                                         r  u_mut/fpr_to_int_out_residue_reg_reg[53]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        6.200     6.200 r  <hidden>
+                                                      0.000     6.200 r  clk
+                         net (fo=740, unset)          0.021     6.221    u_mut/clk
+    SLICE_X56Y51         FDRE                                         r  u_mut/fpr_to_int_out_residue_reg_reg[53]/C
+                         clock pessimism              0.000     6.221    <hidden>
+                         clock uncertainty           -0.035     6.186    <hidden>
+    SLICE_X56Y51         FDRE (Setup_EFF_SLICEM_C_D)
+                                                      0.025     6.211    u_mut/fpr_to_int_out_residue_reg_reg[53]
+  -------------------------------------------------------------------
+                         required time                          6.211    <hidden>
+                         arrival time                          -6.639    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 -0.428    <hidden>
+
+Slack (VIOLATED) :        -0.416ns  (required time - arrival time)
+  Source:                 fpr_to_int_in_tdata_r2_reg[55]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.100ns period=6.200ns})
+  Destination:            u_mut/fpr_to_int_out_residue_reg_reg[57]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.100ns period=6.200ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.200ns  (clk rise@6.200ns - clk rise@0.000ns)
+  Data Path Delay:        6.598ns  (logic 2.345ns (35.541%)  route 4.253ns (64.459%))
+  Logic Levels:           26  (CARRY8=11 LUT2=1 LUT3=1 LUT5=2 LUT6=11)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 6.221 - 6.200 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=740, unset)          0.029     0.029    clk
+    SLICE_X62Y35         FDRE                                         r  fpr_to_int_in_tdata_r2_reg[55]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y35         FDRE (Prop_GFF_SLICEL_C_Q)
+                                                      0.079     0.108 r  fpr_to_int_in_tdata_r2_reg[55]/Q
+                         net (fo=12, routed)          0.314     0.422    u_mut/fpr_mul_pow2_inst/fpr_to_int_in_tdata[55]
+    SLICE_X62Y34         CARRY8 (Prop_CARRY8_SLICEL_DI[3]_O[4])
+                                                      0.141     0.563 r  u_mut/fpr_mul_pow2_inst/exp_scaled_carry/O[4]
+                         net (fo=7, routed)           0.282     0.845    u_mut/fpr_mul_pow2_inst/exp_scaled_carry_n_11
+    SLICE_X62Y37         LUT2 (Prop_C6LUT_SLICEL_I1_O)
+                                                      0.050     0.895 r  u_mut/fpr_mul_pow2_inst/exp_out1_carry_i_5/O
+                         net (fo=1, routed)           0.010     0.905    u_mut/fpr_mul_pow2_inst/exp_out1_carry_i_5_n_0
+    SLICE_X62Y37         CARRY8 (Prop_CARRY8_SLICEL_S[2]_CO[6])
+                                                      0.173     1.078 f  u_mut/fpr_mul_pow2_inst/exp_out1_carry/CO[6]
+                         net (fo=33, routed)          0.408     1.486    u_mut/fpr_mul_pow2_inst/exp_out1
+    SLICE_X61Y35         LUT6 (Prop_G6LUT_SLICEM_I3_O)
+                                                      0.090     1.576 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_fpr_reg[56]_i_2/O
+                         net (fo=152, routed)         0.301     1.877    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_fpr_reg[56]_i_2_n_0
+    SLICE_X61Y39         LUT6 (Prop_H6LUT_SLICEM_I4_O)
+                                                      0.152     2.029 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_45/O
+                         net (fo=2, routed)           0.341     2.371    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_45_n_0
+    SLICE_X62Y39         LUT3 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.090     2.461 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_29/O
+                         net (fo=4, routed)           0.210     2.670    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_29_n_0
+    SLICE_X62Y40         LUT6 (Prop_D6LUT_SLICEL_I1_O)
+                                                      0.050     2.720 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_17/O
+                         net (fo=3, routed)           0.284     3.005    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_17_n_0
+    SLICE_X58Y40         LUT6 (Prop_G6LUT_SLICEL_I3_O)
+                                                      0.097     3.102 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[56]_i_41/O
+                         net (fo=1, routed)           0.267     3.369    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[56]_i_41_n_0
+    SLICE_X57Y40         CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     3.561 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[56]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     3.587    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[56]_i_20_n_0
+    SLICE_X57Y41         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.602 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_72/CO[7]
+                         net (fo=1, routed)           0.026     3.628    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_72_n_0
+    SLICE_X57Y42         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.643 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_28/CO[7]
+                         net (fo=1, routed)           0.026     3.669    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_28_n_0
+    SLICE_X57Y43         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.684 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_22/CO[7]
+                         net (fo=1, routed)           0.026     3.710    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_22_n_0
+    SLICE_X57Y44         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.725 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_45/CO[7]
+                         net (fo=1, routed)           0.026     3.751    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_45_n_0
+    SLICE_X57Y45         CARRY8 (Prop_CARRY8_SLICEM_CI_O[5])
+                                                      0.116     3.867 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_39/O[5]
+                         net (fo=2, routed)           0.247     4.114    u_mut/fpr_mul_pow2_inst/gen_residue_out.res_fixed_full0[46]
+    SLICE_X58Y46         LUT5 (Prop_D6LUT_SLICEL_I2_O)
+                                                      0.146     4.260 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_10/O
+                         net (fo=1, routed)           0.048     4.308    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_10_n_0
+    SLICE_X58Y46         LUT6 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.124     4.432 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_4/O
+                         net (fo=26, routed)          0.114     4.546    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_4_n_0
+    SLICE_X58Y46         LUT6 (Prop_H6LUT_SLICEL_I0_O)
+                                                      0.051     4.597 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_3/O
+                         net (fo=46, routed)          0.268     4.866    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_3_n_0
+    SLICE_X55Y47         LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.098     4.964 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[53]_i_3/O
+                         net (fo=70, routed)          0.195     5.159    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[53]_i_3_n_0
+    SLICE_X55Y44         LUT6 (Prop_D6LUT_SLICEL_I3_O)
+                                                      0.146     5.305 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[15]_i_15/O
+                         net (fo=5, routed)           0.291     5.596    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[15]_i_15_n_0
+    SLICE_X54Y42         LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.037     5.633 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[39]_i_20/O
+                         net (fo=2, routed)           0.210     5.844    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[39]_i_20_n_0
+    SLICE_X56Y46         LUT5 (Prop_E6LUT_SLICEM_I0_O)
+                                                      0.148     5.992 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[39]_i_6/O
+                         net (fo=1, routed)           0.014     6.006    u_mut/fpr_mul_pow2_inst/p_0_in0_in[36]
+    SLICE_X56Y46         CARRY8 (Prop_CARRY8_SLICEM_S[4]_CO[7])
+                                                      0.156     6.162 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[39]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     6.188    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[39]_i_2_n_0
+    SLICE_X56Y47         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     6.203 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[47]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     6.229    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[47]_i_2_n_0
+    SLICE_X56Y48         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.060     6.289 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[52]_i_2/CO[3]
+                         net (fo=7, routed)           0.156     6.445    u_mut/fpr_mul_pow2_inst/gen_residue_out.res_mant_rounded[52]
+    SLICE_X56Y50         LUT6 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.037     6.482 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_2/O
+                         net (fo=1, routed)           0.041     6.523    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_2_n_0
+    SLICE_X56Y50         LUT6 (Prop_F6LUT_SLICEM_I5_O)
+                                                      0.037     6.560 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[57]_i_1/O
+                         net (fo=1, routed)           0.067     6.627    u_mut/p_1_in[57]
+    SLICE_X56Y50         FDRE                                         r  u_mut/fpr_to_int_out_residue_reg_reg[57]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        6.200     6.200 r  <hidden>
+                                                      0.000     6.200 r  clk
+                         net (fo=740, unset)          0.021     6.221    u_mut/clk
+    SLICE_X56Y50         FDRE                                         r  u_mut/fpr_to_int_out_residue_reg_reg[57]/C
+                         clock pessimism              0.000     6.221    <hidden>
+                         clock uncertainty           -0.035     6.186    <hidden>
+    SLICE_X56Y50         FDRE (Setup_FFF_SLICEM_C_D)
+                                                      0.025     6.211    u_mut/fpr_to_int_out_residue_reg_reg[57]
+  -------------------------------------------------------------------
+                         required time                          6.211    <hidden>
+                         arrival time                          -6.627    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 -0.416    <hidden>
+
+Slack (VIOLATED) :        -0.415ns  (required time - arrival time)
+  Source:                 fpr_to_int_in_tdata_r2_reg[55]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.100ns period=6.200ns})
+  Destination:            u_mut/fpr_to_int_out_residue_reg_reg[54]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.100ns period=6.200ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.200ns  (clk rise@6.200ns - clk rise@0.000ns)
+  Data Path Delay:        6.597ns  (logic 2.345ns (35.548%)  route 4.252ns (64.452%))
+  Logic Levels:           26  (CARRY8=11 LUT2=1 LUT3=2 LUT5=2 LUT6=10)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 6.221 - 6.200 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=740, unset)          0.029     0.029    clk
+    SLICE_X62Y35         FDRE                                         r  fpr_to_int_in_tdata_r2_reg[55]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y35         FDRE (Prop_GFF_SLICEL_C_Q)
+                                                      0.079     0.108 r  fpr_to_int_in_tdata_r2_reg[55]/Q
+                         net (fo=12, routed)          0.314     0.422    u_mut/fpr_mul_pow2_inst/fpr_to_int_in_tdata[55]
+    SLICE_X62Y34         CARRY8 (Prop_CARRY8_SLICEL_DI[3]_O[4])
+                                                      0.141     0.563 r  u_mut/fpr_mul_pow2_inst/exp_scaled_carry/O[4]
+                         net (fo=7, routed)           0.282     0.845    u_mut/fpr_mul_pow2_inst/exp_scaled_carry_n_11
+    SLICE_X62Y37         LUT2 (Prop_C6LUT_SLICEL_I1_O)
+                                                      0.050     0.895 r  u_mut/fpr_mul_pow2_inst/exp_out1_carry_i_5/O
+                         net (fo=1, routed)           0.010     0.905    u_mut/fpr_mul_pow2_inst/exp_out1_carry_i_5_n_0
+    SLICE_X62Y37         CARRY8 (Prop_CARRY8_SLICEL_S[2]_CO[6])
+                                                      0.173     1.078 f  u_mut/fpr_mul_pow2_inst/exp_out1_carry/CO[6]
+                         net (fo=33, routed)          0.408     1.486    u_mut/fpr_mul_pow2_inst/exp_out1
+    SLICE_X61Y35         LUT6 (Prop_G6LUT_SLICEM_I3_O)
+                                                      0.090     1.576 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_fpr_reg[56]_i_2/O
+                         net (fo=152, routed)         0.301     1.877    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_fpr_reg[56]_i_2_n_0
+    SLICE_X61Y39         LUT6 (Prop_H6LUT_SLICEM_I4_O)
+                                                      0.152     2.029 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_45/O
+                         net (fo=2, routed)           0.341     2.371    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_45_n_0
+    SLICE_X62Y39         LUT3 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.090     2.461 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_29/O
+                         net (fo=4, routed)           0.210     2.670    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_29_n_0
+    SLICE_X62Y40         LUT6 (Prop_D6LUT_SLICEL_I1_O)
+                                                      0.050     2.720 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_17/O
+                         net (fo=3, routed)           0.284     3.005    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_17_n_0
+    SLICE_X58Y40         LUT6 (Prop_G6LUT_SLICEL_I3_O)
+                                                      0.097     3.102 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[56]_i_41/O
+                         net (fo=1, routed)           0.267     3.369    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[56]_i_41_n_0
+    SLICE_X57Y40         CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     3.561 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[56]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     3.587    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[56]_i_20_n_0
+    SLICE_X57Y41         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.602 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_72/CO[7]
+                         net (fo=1, routed)           0.026     3.628    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_72_n_0
+    SLICE_X57Y42         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.643 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_28/CO[7]
+                         net (fo=1, routed)           0.026     3.669    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_28_n_0
+    SLICE_X57Y43         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.684 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_22/CO[7]
+                         net (fo=1, routed)           0.026     3.710    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_22_n_0
+    SLICE_X57Y44         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.725 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_45/CO[7]
+                         net (fo=1, routed)           0.026     3.751    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_45_n_0
+    SLICE_X57Y45         CARRY8 (Prop_CARRY8_SLICEM_CI_O[5])
+                                                      0.116     3.867 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_39/O[5]
+                         net (fo=2, routed)           0.247     4.114    u_mut/fpr_mul_pow2_inst/gen_residue_out.res_fixed_full0[46]
+    SLICE_X58Y46         LUT5 (Prop_D6LUT_SLICEL_I2_O)
+                                                      0.146     4.260 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_10/O
+                         net (fo=1, routed)           0.048     4.308    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_10_n_0
+    SLICE_X58Y46         LUT6 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.124     4.432 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_4/O
+                         net (fo=26, routed)          0.114     4.546    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_4_n_0
+    SLICE_X58Y46         LUT6 (Prop_H6LUT_SLICEL_I0_O)
+                                                      0.051     4.597 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_3/O
+                         net (fo=46, routed)          0.268     4.866    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_3_n_0
+    SLICE_X55Y47         LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.098     4.964 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[53]_i_3/O
+                         net (fo=70, routed)          0.195     5.159    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[53]_i_3_n_0
+    SLICE_X55Y44         LUT6 (Prop_D6LUT_SLICEL_I3_O)
+                                                      0.146     5.305 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[15]_i_15/O
+                         net (fo=5, routed)           0.291     5.596    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[15]_i_15_n_0
+    SLICE_X54Y42         LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.037     5.633 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[39]_i_20/O
+                         net (fo=2, routed)           0.210     5.844    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[39]_i_20_n_0
+    SLICE_X56Y46         LUT5 (Prop_E6LUT_SLICEM_I0_O)
+                                                      0.148     5.992 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[39]_i_6/O
+                         net (fo=1, routed)           0.014     6.006    u_mut/fpr_mul_pow2_inst/p_0_in0_in[36]
+    SLICE_X56Y46         CARRY8 (Prop_CARRY8_SLICEM_S[4]_CO[7])
+                                                      0.156     6.162 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[39]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     6.188    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[39]_i_2_n_0
+    SLICE_X56Y47         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     6.203 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[47]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     6.229    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[47]_i_2_n_0
+    SLICE_X56Y48         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.060     6.289 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[52]_i_2/CO[3]
+                         net (fo=7, routed)           0.159     6.448    u_mut/fpr_mul_pow2_inst/gen_residue_out.res_mant_rounded[52]
+    SLICE_X56Y50         LUT3 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.037     6.485 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[54]_i_3/O
+                         net (fo=1, routed)           0.045     6.530    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[54]_i_3_n_0
+    SLICE_X56Y49         LUT6 (Prop_G6LUT_SLICEM_I5_O)
+                                                      0.037     6.567 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[54]_i_1/O
+                         net (fo=1, routed)           0.059     6.626    u_mut/p_1_in[54]
+    SLICE_X56Y49         FDRE                                         r  u_mut/fpr_to_int_out_residue_reg_reg[54]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        6.200     6.200 r  <hidden>
+                                                      0.000     6.200 r  clk
+                         net (fo=740, unset)          0.021     6.221    u_mut/clk
+    SLICE_X56Y49         FDRE                                         r  u_mut/fpr_to_int_out_residue_reg_reg[54]/C
+                         clock pessimism              0.000     6.221    <hidden>
+                         clock uncertainty           -0.035     6.186    <hidden>
+    SLICE_X56Y49         FDRE (Setup_GFF_SLICEM_C_D)
+                                                      0.025     6.211    u_mut/fpr_to_int_out_residue_reg_reg[54]
+  -------------------------------------------------------------------
+                         required time                          6.211    <hidden>
+                         arrival time                          -6.626    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 -0.415    <hidden>
+
+Slack (VIOLATED) :        -0.405ns  (required time - arrival time)
+  Source:                 fpr_to_int_in_tdata_r2_reg[55]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.100ns period=6.200ns})
+  Destination:            u_mut/fpr_to_int_out_residue_reg_reg[55]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.100ns period=6.200ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.200ns  (clk rise@6.200ns - clk rise@0.000ns)
+  Data Path Delay:        6.587ns  (logic 2.345ns (35.602%)  route 4.242ns (64.398%))
+  Logic Levels:           26  (CARRY8=11 LUT2=1 LUT3=1 LUT4=1 LUT5=2 LUT6=10)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 6.221 - 6.200 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=740, unset)          0.029     0.029    clk
+    SLICE_X62Y35         FDRE                                         r  fpr_to_int_in_tdata_r2_reg[55]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y35         FDRE (Prop_GFF_SLICEL_C_Q)
+                                                      0.079     0.108 r  fpr_to_int_in_tdata_r2_reg[55]/Q
+                         net (fo=12, routed)          0.314     0.422    u_mut/fpr_mul_pow2_inst/fpr_to_int_in_tdata[55]
+    SLICE_X62Y34         CARRY8 (Prop_CARRY8_SLICEL_DI[3]_O[4])
+                                                      0.141     0.563 r  u_mut/fpr_mul_pow2_inst/exp_scaled_carry/O[4]
+                         net (fo=7, routed)           0.282     0.845    u_mut/fpr_mul_pow2_inst/exp_scaled_carry_n_11
+    SLICE_X62Y37         LUT2 (Prop_C6LUT_SLICEL_I1_O)
+                                                      0.050     0.895 r  u_mut/fpr_mul_pow2_inst/exp_out1_carry_i_5/O
+                         net (fo=1, routed)           0.010     0.905    u_mut/fpr_mul_pow2_inst/exp_out1_carry_i_5_n_0
+    SLICE_X62Y37         CARRY8 (Prop_CARRY8_SLICEL_S[2]_CO[6])
+                                                      0.173     1.078 f  u_mut/fpr_mul_pow2_inst/exp_out1_carry/CO[6]
+                         net (fo=33, routed)          0.408     1.486    u_mut/fpr_mul_pow2_inst/exp_out1
+    SLICE_X61Y35         LUT6 (Prop_G6LUT_SLICEM_I3_O)
+                                                      0.090     1.576 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_fpr_reg[56]_i_2/O
+                         net (fo=152, routed)         0.301     1.877    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_fpr_reg[56]_i_2_n_0
+    SLICE_X61Y39         LUT6 (Prop_H6LUT_SLICEM_I4_O)
+                                                      0.152     2.029 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_45/O
+                         net (fo=2, routed)           0.341     2.371    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_45_n_0
+    SLICE_X62Y39         LUT3 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.090     2.461 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_29/O
+                         net (fo=4, routed)           0.210     2.670    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_29_n_0
+    SLICE_X62Y40         LUT6 (Prop_D6LUT_SLICEL_I1_O)
+                                                      0.050     2.720 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_17/O
+                         net (fo=3, routed)           0.284     3.005    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_17_n_0
+    SLICE_X58Y40         LUT6 (Prop_G6LUT_SLICEL_I3_O)
+                                                      0.097     3.102 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[56]_i_41/O
+                         net (fo=1, routed)           0.267     3.369    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[56]_i_41_n_0
+    SLICE_X57Y40         CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     3.561 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[56]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     3.587    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[56]_i_20_n_0
+    SLICE_X57Y41         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.602 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_72/CO[7]
+                         net (fo=1, routed)           0.026     3.628    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_72_n_0
+    SLICE_X57Y42         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.643 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_28/CO[7]
+                         net (fo=1, routed)           0.026     3.669    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_28_n_0
+    SLICE_X57Y43         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.684 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_22/CO[7]
+                         net (fo=1, routed)           0.026     3.710    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_22_n_0
+    SLICE_X57Y44         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.725 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_45/CO[7]
+                         net (fo=1, routed)           0.026     3.751    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_45_n_0
+    SLICE_X57Y45         CARRY8 (Prop_CARRY8_SLICEM_CI_O[5])
+                                                      0.116     3.867 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_39/O[5]
+                         net (fo=2, routed)           0.247     4.114    u_mut/fpr_mul_pow2_inst/gen_residue_out.res_fixed_full0[46]
+    SLICE_X58Y46         LUT5 (Prop_D6LUT_SLICEL_I2_O)
+                                                      0.146     4.260 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_10/O
+                         net (fo=1, routed)           0.048     4.308    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_10_n_0
+    SLICE_X58Y46         LUT6 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.124     4.432 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_4/O
+                         net (fo=26, routed)          0.114     4.546    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_4_n_0
+    SLICE_X58Y46         LUT6 (Prop_H6LUT_SLICEL_I0_O)
+                                                      0.051     4.597 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_3/O
+                         net (fo=46, routed)          0.268     4.866    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_3_n_0
+    SLICE_X55Y47         LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.098     4.964 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[53]_i_3/O
+                         net (fo=70, routed)          0.195     5.159    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[53]_i_3_n_0
+    SLICE_X55Y44         LUT6 (Prop_D6LUT_SLICEL_I3_O)
+                                                      0.146     5.305 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[15]_i_15/O
+                         net (fo=5, routed)           0.291     5.596    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[15]_i_15_n_0
+    SLICE_X54Y42         LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.037     5.633 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[39]_i_20/O
+                         net (fo=2, routed)           0.210     5.844    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[39]_i_20_n_0
+    SLICE_X56Y46         LUT5 (Prop_E6LUT_SLICEM_I0_O)
+                                                      0.148     5.992 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[39]_i_6/O
+                         net (fo=1, routed)           0.014     6.006    u_mut/fpr_mul_pow2_inst/p_0_in0_in[36]
+    SLICE_X56Y46         CARRY8 (Prop_CARRY8_SLICEM_S[4]_CO[7])
+                                                      0.156     6.162 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[39]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     6.188    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[39]_i_2_n_0
+    SLICE_X56Y47         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     6.203 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[47]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     6.229    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[47]_i_2_n_0
+    SLICE_X56Y48         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.060     6.289 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[52]_i_2/CO[3]
+                         net (fo=7, routed)           0.159     6.448    u_mut/fpr_mul_pow2_inst/gen_residue_out.res_mant_rounded[52]
+    SLICE_X56Y50         LUT4 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.037     6.485 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[55]_i_3/O
+                         net (fo=1, routed)           0.039     6.524    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[55]_i_3_n_0
+    SLICE_X56Y50         LUT6 (Prop_E6LUT_SLICEM_I5_O)
+                                                      0.037     6.561 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[55]_i_1/O
+                         net (fo=1, routed)           0.055     6.616    u_mut/p_1_in[55]
+    SLICE_X56Y50         FDRE                                         r  u_mut/fpr_to_int_out_residue_reg_reg[55]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        6.200     6.200 r  <hidden>
+                                                      0.000     6.200 r  clk
+                         net (fo=740, unset)          0.021     6.221    u_mut/clk
+    SLICE_X56Y50         FDRE                                         r  u_mut/fpr_to_int_out_residue_reg_reg[55]/C
+                         clock pessimism              0.000     6.221    <hidden>
+                         clock uncertainty           -0.035     6.186    <hidden>
+    SLICE_X56Y50         FDRE (Setup_EFF_SLICEM_C_D)
+                                                      0.025     6.211    u_mut/fpr_to_int_out_residue_reg_reg[55]
+  -------------------------------------------------------------------
+                         required time                          6.211    <hidden>
+                         arrival time                          -6.616    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 -0.405    <hidden>
+
+Slack (VIOLATED) :        -0.404ns  (required time - arrival time)
+  Source:                 fpr_to_int_in_tdata_r2_reg[55]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.100ns period=6.200ns})
+  Destination:            u_mut/fpr_to_int_out_residue_reg_reg[58]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.100ns period=6.200ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.200ns  (clk rise@6.200ns - clk rise@0.000ns)
+  Data Path Delay:        6.585ns  (logic 2.306ns (35.020%)  route 4.279ns (64.980%))
+  Logic Levels:           25  (CARRY8=11 LUT2=1 LUT3=1 LUT5=2 LUT6=10)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 6.220 - 6.200 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=740, unset)          0.029     0.029    clk
+    SLICE_X62Y35         FDRE                                         r  fpr_to_int_in_tdata_r2_reg[55]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y35         FDRE (Prop_GFF_SLICEL_C_Q)
+                                                      0.079     0.108 r  fpr_to_int_in_tdata_r2_reg[55]/Q
+                         net (fo=12, routed)          0.314     0.422    u_mut/fpr_mul_pow2_inst/fpr_to_int_in_tdata[55]
+    SLICE_X62Y34         CARRY8 (Prop_CARRY8_SLICEL_DI[3]_O[4])
+                                                      0.141     0.563 r  u_mut/fpr_mul_pow2_inst/exp_scaled_carry/O[4]
+                         net (fo=7, routed)           0.282     0.845    u_mut/fpr_mul_pow2_inst/exp_scaled_carry_n_11
+    SLICE_X62Y37         LUT2 (Prop_C6LUT_SLICEL_I1_O)
+                                                      0.050     0.895 r  u_mut/fpr_mul_pow2_inst/exp_out1_carry_i_5/O
+                         net (fo=1, routed)           0.010     0.905    u_mut/fpr_mul_pow2_inst/exp_out1_carry_i_5_n_0
+    SLICE_X62Y37         CARRY8 (Prop_CARRY8_SLICEL_S[2]_CO[6])
+                                                      0.173     1.078 f  u_mut/fpr_mul_pow2_inst/exp_out1_carry/CO[6]
+                         net (fo=33, routed)          0.408     1.486    u_mut/fpr_mul_pow2_inst/exp_out1
+    SLICE_X61Y35         LUT6 (Prop_G6LUT_SLICEM_I3_O)
+                                                      0.090     1.576 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_fpr_reg[56]_i_2/O
+                         net (fo=152, routed)         0.301     1.877    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_fpr_reg[56]_i_2_n_0
+    SLICE_X61Y39         LUT6 (Prop_H6LUT_SLICEM_I4_O)
+                                                      0.152     2.029 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_45/O
+                         net (fo=2, routed)           0.341     2.371    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_45_n_0
+    SLICE_X62Y39         LUT3 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.090     2.461 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_29/O
+                         net (fo=4, routed)           0.210     2.670    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_29_n_0
+    SLICE_X62Y40         LUT6 (Prop_D6LUT_SLICEL_I1_O)
+                                                      0.050     2.720 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_17/O
+                         net (fo=3, routed)           0.284     3.005    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_17_n_0
+    SLICE_X58Y40         LUT6 (Prop_G6LUT_SLICEL_I3_O)
+                                                      0.097     3.102 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[56]_i_41/O
+                         net (fo=1, routed)           0.267     3.369    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[56]_i_41_n_0
+    SLICE_X57Y40         CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     3.561 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[56]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     3.587    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[56]_i_20_n_0
+    SLICE_X57Y41         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.602 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_72/CO[7]
+                         net (fo=1, routed)           0.026     3.628    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_72_n_0
+    SLICE_X57Y42         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.643 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_28/CO[7]
+                         net (fo=1, routed)           0.026     3.669    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_28_n_0
+    SLICE_X57Y43         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.684 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_22/CO[7]
+                         net (fo=1, routed)           0.026     3.710    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_22_n_0
+    SLICE_X57Y44         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.725 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_45/CO[7]
+                         net (fo=1, routed)           0.026     3.751    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_45_n_0
+    SLICE_X57Y45         CARRY8 (Prop_CARRY8_SLICEM_CI_O[5])
+                                                      0.116     3.867 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_39/O[5]
+                         net (fo=2, routed)           0.247     4.114    u_mut/fpr_mul_pow2_inst/gen_residue_out.res_fixed_full0[46]
+    SLICE_X58Y46         LUT5 (Prop_D6LUT_SLICEL_I2_O)
+                                                      0.146     4.260 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_10/O
+                         net (fo=1, routed)           0.048     4.308    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_10_n_0
+    SLICE_X58Y46         LUT6 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.124     4.432 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_4/O
+                         net (fo=26, routed)          0.114     4.546    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_4_n_0
+    SLICE_X58Y46         LUT6 (Prop_H6LUT_SLICEL_I0_O)
+                                                      0.051     4.597 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_3/O
+                         net (fo=46, routed)          0.268     4.866    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_3_n_0
+    SLICE_X55Y47         LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.098     4.964 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[53]_i_3/O
+                         net (fo=70, routed)          0.195     5.159    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[53]_i_3_n_0
+    SLICE_X55Y44         LUT6 (Prop_D6LUT_SLICEL_I3_O)
+                                                      0.146     5.305 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[15]_i_15/O
+                         net (fo=5, routed)           0.291     5.596    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[15]_i_15_n_0
+    SLICE_X54Y42         LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.037     5.633 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[39]_i_20/O
+                         net (fo=2, routed)           0.210     5.844    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[39]_i_20_n_0
+    SLICE_X56Y46         LUT5 (Prop_E6LUT_SLICEM_I0_O)
+                                                      0.148     5.992 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[39]_i_6/O
+                         net (fo=1, routed)           0.014     6.006    u_mut/fpr_mul_pow2_inst/p_0_in0_in[36]
+    SLICE_X56Y46         CARRY8 (Prop_CARRY8_SLICEM_S[4]_CO[7])
+                                                      0.156     6.162 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[39]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     6.188    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[39]_i_2_n_0
+    SLICE_X56Y47         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     6.203 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[47]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     6.229    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[47]_i_2_n_0
+    SLICE_X56Y48         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.060     6.289 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[52]_i_2/CO[3]
+                         net (fo=7, routed)           0.244     6.533    u_mut/fpr_mul_pow2_inst/gen_residue_out.res_mant_rounded[52]
+    SLICE_X55Y50         LUT6 (Prop_E6LUT_SLICEL_I4_O)
+                                                      0.035     6.568 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_1_comp/O
+                         net (fo=1, routed)           0.046     6.614    u_mut/p_1_in[58]
+    SLICE_X55Y50         FDRE                                         r  u_mut/fpr_to_int_out_residue_reg_reg[58]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        6.200     6.200 r  <hidden>
+                                                      0.000     6.200 r  clk
+                         net (fo=740, unset)          0.020     6.220    u_mut/clk
+    SLICE_X55Y50         FDRE                                         r  u_mut/fpr_to_int_out_residue_reg_reg[58]/C
+                         clock pessimism              0.000     6.220    <hidden>
+                         clock uncertainty           -0.035     6.185    <hidden>
+    SLICE_X55Y50         FDRE (Setup_EFF_SLICEL_C_D)
+                                                      0.025     6.210    u_mut/fpr_to_int_out_residue_reg_reg[58]
+  -------------------------------------------------------------------
+                         required time                          6.210    <hidden>
+                         arrival time                          -6.614    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 -0.404    <hidden>
+
+Slack (VIOLATED) :        -0.390ns  (required time - arrival time)
+  Source:                 fpr_to_int_in_tdata_r2_reg[55]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.100ns period=6.200ns})
+  Destination:            u_mut/fpr_to_int_out_residue_reg_reg[45]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.100ns period=6.200ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.200ns  (clk rise@6.200ns - clk rise@0.000ns)
+  Data Path Delay:        6.571ns  (logic 2.347ns (35.719%)  route 4.224ns (64.281%))
+  Logic Levels:           24  (CARRY8=10 LUT2=1 LUT3=1 LUT5=3 LUT6=9)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 6.220 - 6.200 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=740, unset)          0.029     0.029    clk
+    SLICE_X62Y35         FDRE                                         r  fpr_to_int_in_tdata_r2_reg[55]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y35         FDRE (Prop_GFF_SLICEL_C_Q)
+                                                      0.079     0.108 r  fpr_to_int_in_tdata_r2_reg[55]/Q
+                         net (fo=12, routed)          0.314     0.422    u_mut/fpr_mul_pow2_inst/fpr_to_int_in_tdata[55]
+    SLICE_X62Y34         CARRY8 (Prop_CARRY8_SLICEL_DI[3]_O[4])
+                                                      0.141     0.563 r  u_mut/fpr_mul_pow2_inst/exp_scaled_carry/O[4]
+                         net (fo=7, routed)           0.282     0.845    u_mut/fpr_mul_pow2_inst/exp_scaled_carry_n_11
+    SLICE_X62Y37         LUT2 (Prop_C6LUT_SLICEL_I1_O)
+                                                      0.050     0.895 r  u_mut/fpr_mul_pow2_inst/exp_out1_carry_i_5/O
+                         net (fo=1, routed)           0.010     0.905    u_mut/fpr_mul_pow2_inst/exp_out1_carry_i_5_n_0
+    SLICE_X62Y37         CARRY8 (Prop_CARRY8_SLICEL_S[2]_CO[6])
+                                                      0.173     1.078 f  u_mut/fpr_mul_pow2_inst/exp_out1_carry/CO[6]
+                         net (fo=33, routed)          0.408     1.486    u_mut/fpr_mul_pow2_inst/exp_out1
+    SLICE_X61Y35         LUT6 (Prop_G6LUT_SLICEM_I3_O)
+                                                      0.090     1.576 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_fpr_reg[56]_i_2/O
+                         net (fo=152, routed)         0.301     1.877    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_fpr_reg[56]_i_2_n_0
+    SLICE_X61Y39         LUT6 (Prop_H6LUT_SLICEM_I4_O)
+                                                      0.152     2.029 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_45/O
+                         net (fo=2, routed)           0.341     2.371    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_45_n_0
+    SLICE_X62Y39         LUT3 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.090     2.461 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_29/O
+                         net (fo=4, routed)           0.210     2.670    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_29_n_0
+    SLICE_X62Y40         LUT6 (Prop_D6LUT_SLICEL_I1_O)
+                                                      0.050     2.720 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_17/O
+                         net (fo=3, routed)           0.284     3.005    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_17_n_0
+    SLICE_X58Y40         LUT6 (Prop_G6LUT_SLICEL_I3_O)
+                                                      0.097     3.102 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[56]_i_41/O
+                         net (fo=1, routed)           0.267     3.369    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[56]_i_41_n_0
+    SLICE_X57Y40         CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     3.561 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[56]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     3.587    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[56]_i_20_n_0
+    SLICE_X57Y41         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.602 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_72/CO[7]
+                         net (fo=1, routed)           0.026     3.628    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_72_n_0
+    SLICE_X57Y42         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.643 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_28/CO[7]
+                         net (fo=1, routed)           0.026     3.669    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_28_n_0
+    SLICE_X57Y43         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.684 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_22/CO[7]
+                         net (fo=1, routed)           0.026     3.710    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_22_n_0
+    SLICE_X57Y44         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.725 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_45/CO[7]
+                         net (fo=1, routed)           0.026     3.751    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_45_n_0
+    SLICE_X57Y45         CARRY8 (Prop_CARRY8_SLICEM_CI_O[5])
+                                                      0.116     3.867 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_39/O[5]
+                         net (fo=2, routed)           0.247     4.114    u_mut/fpr_mul_pow2_inst/gen_residue_out.res_fixed_full0[46]
+    SLICE_X58Y46         LUT5 (Prop_D6LUT_SLICEL_I2_O)
+                                                      0.146     4.260 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_10/O
+                         net (fo=1, routed)           0.048     4.308    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_10_n_0
+    SLICE_X58Y46         LUT6 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.124     4.432 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_4/O
+                         net (fo=26, routed)          0.114     4.546    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_4_n_0
+    SLICE_X58Y46         LUT6 (Prop_H6LUT_SLICEL_I0_O)
+                                                      0.051     4.597 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_3/O
+                         net (fo=46, routed)          0.268     4.866    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_3_n_0
+    SLICE_X55Y47         LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.098     4.964 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[53]_i_3/O
+                         net (fo=70, routed)          0.195     5.159    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[53]_i_3_n_0
+    SLICE_X55Y44         LUT6 (Prop_D6LUT_SLICEL_I3_O)
+                                                      0.146     5.305 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[15]_i_15/O
+                         net (fo=5, routed)           0.291     5.596    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[15]_i_15_n_0
+    SLICE_X54Y42         LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.037     5.633 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[39]_i_20/O
+                         net (fo=2, routed)           0.210     5.844    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[39]_i_20_n_0
+    SLICE_X56Y46         LUT5 (Prop_E6LUT_SLICEM_I0_O)
+                                                      0.148     5.992 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[39]_i_6/O
+                         net (fo=1, routed)           0.014     6.006    u_mut/fpr_mul_pow2_inst/p_0_in0_in[36]
+    SLICE_X56Y46         CARRY8 (Prop_CARRY8_SLICEM_S[4]_CO[7])
+                                                      0.156     6.162 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[39]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     6.188    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[39]_i_2_n_0
+    SLICE_X56Y47         CARRY8 (Prop_CARRY8_SLICEM_CI_O[5])
+                                                      0.116     6.304 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[47]_i_2/O[5]
+                         net (fo=1, routed)           0.213     6.517    u_mut/fpr_mul_pow2_inst/gen_residue_out.res_mant_rounded[45]
+    SLICE_X59Y47         LUT5 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.035     6.552 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[45]_i_1/O
+                         net (fo=1, routed)           0.048     6.600    u_mut/p_1_in[45]
+    SLICE_X59Y47         FDRE                                         r  u_mut/fpr_to_int_out_residue_reg_reg[45]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        6.200     6.200 r  <hidden>
+                                                      0.000     6.200 r  clk
+                         net (fo=740, unset)          0.020     6.220    u_mut/clk
+    SLICE_X59Y47         FDRE                                         r  u_mut/fpr_to_int_out_residue_reg_reg[45]/C
+                         clock pessimism              0.000     6.220    <hidden>
+                         clock uncertainty           -0.035     6.185    <hidden>
+    SLICE_X59Y47         FDRE (Setup_AFF_SLICEL_C_D)
+                                                      0.025     6.210    u_mut/fpr_to_int_out_residue_reg_reg[45]
+  -------------------------------------------------------------------
+                         required time                          6.210    <hidden>
+                         arrival time                          -6.600    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 -0.390    <hidden>
+
+Slack (VIOLATED) :        -0.387ns  (required time - arrival time)
+  Source:                 fpr_to_int_in_tdata_r2_reg[55]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.100ns period=6.200ns})
+  Destination:            u_mut/fpr_to_int_out_residue_reg_reg[50]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.100ns period=6.200ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.200ns  (clk rise@6.200ns - clk rise@0.000ns)
+  Data Path Delay:        6.569ns  (logic 2.315ns (35.243%)  route 4.254ns (64.757%))
+  Logic Levels:           25  (CARRY8=11 LUT2=1 LUT3=1 LUT5=3 LUT6=9)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 6.221 - 6.200 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=740, unset)          0.029     0.029    clk
+    SLICE_X62Y35         FDRE                                         r  fpr_to_int_in_tdata_r2_reg[55]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y35         FDRE (Prop_GFF_SLICEL_C_Q)
+                                                      0.079     0.108 r  fpr_to_int_in_tdata_r2_reg[55]/Q
+                         net (fo=12, routed)          0.314     0.422    u_mut/fpr_mul_pow2_inst/fpr_to_int_in_tdata[55]
+    SLICE_X62Y34         CARRY8 (Prop_CARRY8_SLICEL_DI[3]_O[4])
+                                                      0.141     0.563 r  u_mut/fpr_mul_pow2_inst/exp_scaled_carry/O[4]
+                         net (fo=7, routed)           0.282     0.845    u_mut/fpr_mul_pow2_inst/exp_scaled_carry_n_11
+    SLICE_X62Y37         LUT2 (Prop_C6LUT_SLICEL_I1_O)
+                                                      0.050     0.895 r  u_mut/fpr_mul_pow2_inst/exp_out1_carry_i_5/O
+                         net (fo=1, routed)           0.010     0.905    u_mut/fpr_mul_pow2_inst/exp_out1_carry_i_5_n_0
+    SLICE_X62Y37         CARRY8 (Prop_CARRY8_SLICEL_S[2]_CO[6])
+                                                      0.173     1.078 f  u_mut/fpr_mul_pow2_inst/exp_out1_carry/CO[6]
+                         net (fo=33, routed)          0.408     1.486    u_mut/fpr_mul_pow2_inst/exp_out1
+    SLICE_X61Y35         LUT6 (Prop_G6LUT_SLICEM_I3_O)
+                                                      0.090     1.576 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_fpr_reg[56]_i_2/O
+                         net (fo=152, routed)         0.301     1.877    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_fpr_reg[56]_i_2_n_0
+    SLICE_X61Y39         LUT6 (Prop_H6LUT_SLICEM_I4_O)
+                                                      0.152     2.029 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_45/O
+                         net (fo=2, routed)           0.341     2.371    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_45_n_0
+    SLICE_X62Y39         LUT3 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.090     2.461 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_29/O
+                         net (fo=4, routed)           0.210     2.670    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_29_n_0
+    SLICE_X62Y40         LUT6 (Prop_D6LUT_SLICEL_I1_O)
+                                                      0.050     2.720 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_17/O
+                         net (fo=3, routed)           0.284     3.005    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_17_n_0
+    SLICE_X58Y40         LUT6 (Prop_G6LUT_SLICEL_I3_O)
+                                                      0.097     3.102 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[56]_i_41/O
+                         net (fo=1, routed)           0.267     3.369    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[56]_i_41_n_0
+    SLICE_X57Y40         CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     3.561 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[56]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     3.587    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[56]_i_20_n_0
+    SLICE_X57Y41         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.602 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_72/CO[7]
+                         net (fo=1, routed)           0.026     3.628    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_72_n_0
+    SLICE_X57Y42         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.643 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_28/CO[7]
+                         net (fo=1, routed)           0.026     3.669    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_28_n_0
+    SLICE_X57Y43         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.684 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_22/CO[7]
+                         net (fo=1, routed)           0.026     3.710    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_22_n_0
+    SLICE_X57Y44         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.725 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_45/CO[7]
+                         net (fo=1, routed)           0.026     3.751    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_45_n_0
+    SLICE_X57Y45         CARRY8 (Prop_CARRY8_SLICEM_CI_O[5])
+                                                      0.116     3.867 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_39/O[5]
+                         net (fo=2, routed)           0.247     4.114    u_mut/fpr_mul_pow2_inst/gen_residue_out.res_fixed_full0[46]
+    SLICE_X58Y46         LUT5 (Prop_D6LUT_SLICEL_I2_O)
+                                                      0.146     4.260 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_10/O
+                         net (fo=1, routed)           0.048     4.308    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_10_n_0
+    SLICE_X58Y46         LUT6 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.124     4.432 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_4/O
+                         net (fo=26, routed)          0.114     4.546    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_4_n_0
+    SLICE_X58Y46         LUT6 (Prop_H6LUT_SLICEL_I0_O)
+                                                      0.051     4.597 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_3/O
+                         net (fo=46, routed)          0.268     4.866    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_3_n_0
+    SLICE_X55Y47         LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.098     4.964 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[53]_i_3/O
+                         net (fo=70, routed)          0.195     5.159    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[53]_i_3_n_0
+    SLICE_X55Y44         LUT6 (Prop_D6LUT_SLICEL_I3_O)
+                                                      0.146     5.305 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[15]_i_15/O
+                         net (fo=5, routed)           0.291     5.596    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[15]_i_15_n_0
+    SLICE_X54Y42         LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.037     5.633 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[39]_i_20/O
+                         net (fo=2, routed)           0.210     5.844    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[39]_i_20_n_0
+    SLICE_X56Y46         LUT5 (Prop_E6LUT_SLICEM_I0_O)
+                                                      0.148     5.992 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[39]_i_6/O
+                         net (fo=1, routed)           0.014     6.006    u_mut/fpr_mul_pow2_inst/p_0_in0_in[36]
+    SLICE_X56Y46         CARRY8 (Prop_CARRY8_SLICEM_S[4]_CO[7])
+                                                      0.156     6.162 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[39]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     6.188    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[39]_i_2_n_0
+    SLICE_X56Y47         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     6.203 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[47]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     6.229    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[47]_i_2_n_0
+    SLICE_X56Y48         CARRY8 (Prop_CARRY8_SLICEM_CI_O[2])
+                                                      0.067     6.296 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[52]_i_2/O[2]
+                         net (fo=1, routed)           0.193     6.489    u_mut/fpr_mul_pow2_inst/gen_residue_out.res_mant_rounded[50]
+    SLICE_X57Y49         LUT5 (Prop_D6LUT_SLICEM_I3_O)
+                                                      0.037     6.526 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[50]_i_1/O
+                         net (fo=1, routed)           0.072     6.598    u_mut/p_1_in[50]
+    SLICE_X57Y49         FDRE                                         r  u_mut/fpr_to_int_out_residue_reg_reg[50]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        6.200     6.200 r  <hidden>
+                                                      0.000     6.200 r  clk
+                         net (fo=740, unset)          0.021     6.221    u_mut/clk
+    SLICE_X57Y49         FDRE                                         r  u_mut/fpr_to_int_out_residue_reg_reg[50]/C
+                         clock pessimism              0.000     6.221    <hidden>
+                         clock uncertainty           -0.035     6.186    <hidden>
+    SLICE_X57Y49         FDRE (Setup_DFF_SLICEM_C_D)
+                                                      0.025     6.211    u_mut/fpr_to_int_out_residue_reg_reg[50]
+  -------------------------------------------------------------------
+                         required time                          6.211    <hidden>
+                         arrival time                          -6.598    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 -0.387    <hidden>
+
+Slack (VIOLATED) :        -0.372ns  (required time - arrival time)
+  Source:                 fpr_to_int_in_tdata_r2_reg[55]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.100ns period=6.200ns})
+  Destination:            u_mut/fpr_to_int_out_residue_reg_reg[52]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.100ns period=6.200ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.200ns  (clk rise@6.200ns - clk rise@0.000ns)
+  Data Path Delay:        6.554ns  (logic 2.308ns (35.216%)  route 4.246ns (64.784%))
+  Logic Levels:           25  (CARRY8=11 LUT2=1 LUT3=1 LUT5=2 LUT6=10)
+  Clock Path Skew:        -0.008ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 6.221 - 6.200 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=740, unset)          0.029     0.029    clk
+    SLICE_X62Y35         FDRE                                         r  fpr_to_int_in_tdata_r2_reg[55]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y35         FDRE (Prop_GFF_SLICEL_C_Q)
+                                                      0.079     0.108 r  fpr_to_int_in_tdata_r2_reg[55]/Q
+                         net (fo=12, routed)          0.314     0.422    u_mut/fpr_mul_pow2_inst/fpr_to_int_in_tdata[55]
+    SLICE_X62Y34         CARRY8 (Prop_CARRY8_SLICEL_DI[3]_O[4])
+                                                      0.141     0.563 r  u_mut/fpr_mul_pow2_inst/exp_scaled_carry/O[4]
+                         net (fo=7, routed)           0.282     0.845    u_mut/fpr_mul_pow2_inst/exp_scaled_carry_n_11
+    SLICE_X62Y37         LUT2 (Prop_C6LUT_SLICEL_I1_O)
+                                                      0.050     0.895 r  u_mut/fpr_mul_pow2_inst/exp_out1_carry_i_5/O
+                         net (fo=1, routed)           0.010     0.905    u_mut/fpr_mul_pow2_inst/exp_out1_carry_i_5_n_0
+    SLICE_X62Y37         CARRY8 (Prop_CARRY8_SLICEL_S[2]_CO[6])
+                                                      0.173     1.078 f  u_mut/fpr_mul_pow2_inst/exp_out1_carry/CO[6]
+                         net (fo=33, routed)          0.408     1.486    u_mut/fpr_mul_pow2_inst/exp_out1
+    SLICE_X61Y35         LUT6 (Prop_G6LUT_SLICEM_I3_O)
+                                                      0.090     1.576 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_fpr_reg[56]_i_2/O
+                         net (fo=152, routed)         0.301     1.877    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_fpr_reg[56]_i_2_n_0
+    SLICE_X61Y39         LUT6 (Prop_H6LUT_SLICEM_I4_O)
+                                                      0.152     2.029 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_45/O
+                         net (fo=2, routed)           0.341     2.371    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_45_n_0
+    SLICE_X62Y39         LUT3 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.090     2.461 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_29/O
+                         net (fo=4, routed)           0.210     2.670    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_29_n_0
+    SLICE_X62Y40         LUT6 (Prop_D6LUT_SLICEL_I1_O)
+                                                      0.050     2.720 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_17/O
+                         net (fo=3, routed)           0.284     3.005    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_17_n_0
+    SLICE_X58Y40         LUT6 (Prop_G6LUT_SLICEL_I3_O)
+                                                      0.097     3.102 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[56]_i_41/O
+                         net (fo=1, routed)           0.267     3.369    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[56]_i_41_n_0
+    SLICE_X57Y40         CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     3.561 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[56]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     3.587    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[56]_i_20_n_0
+    SLICE_X57Y41         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.602 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_72/CO[7]
+                         net (fo=1, routed)           0.026     3.628    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_72_n_0
+    SLICE_X57Y42         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.643 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_28/CO[7]
+                         net (fo=1, routed)           0.026     3.669    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_28_n_0
+    SLICE_X57Y43         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.684 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_22/CO[7]
+                         net (fo=1, routed)           0.026     3.710    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_22_n_0
+    SLICE_X57Y44         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.725 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_45/CO[7]
+                         net (fo=1, routed)           0.026     3.751    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_45_n_0
+    SLICE_X57Y45         CARRY8 (Prop_CARRY8_SLICEM_CI_O[5])
+                                                      0.116     3.867 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_39/O[5]
+                         net (fo=2, routed)           0.247     4.114    u_mut/fpr_mul_pow2_inst/gen_residue_out.res_fixed_full0[46]
+    SLICE_X58Y46         LUT5 (Prop_D6LUT_SLICEL_I2_O)
+                                                      0.146     4.260 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_10/O
+                         net (fo=1, routed)           0.048     4.308    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_10_n_0
+    SLICE_X58Y46         LUT6 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.124     4.432 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_4/O
+                         net (fo=26, routed)          0.114     4.546    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_4_n_0
+    SLICE_X58Y46         LUT6 (Prop_H6LUT_SLICEL_I0_O)
+                                                      0.051     4.597 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_3/O
+                         net (fo=46, routed)          0.268     4.866    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_3_n_0
+    SLICE_X55Y47         LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.098     4.964 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[53]_i_3/O
+                         net (fo=70, routed)          0.195     5.159    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[53]_i_3_n_0
+    SLICE_X55Y44         LUT6 (Prop_D6LUT_SLICEL_I3_O)
+                                                      0.146     5.305 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[15]_i_15/O
+                         net (fo=5, routed)           0.291     5.596    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[15]_i_15_n_0
+    SLICE_X54Y42         LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.037     5.633 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[39]_i_20/O
+                         net (fo=2, routed)           0.210     5.844    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[39]_i_20_n_0
+    SLICE_X56Y46         LUT5 (Prop_E6LUT_SLICEM_I0_O)
+                                                      0.148     5.992 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[39]_i_6/O
+                         net (fo=1, routed)           0.014     6.006    u_mut/fpr_mul_pow2_inst/p_0_in0_in[36]
+    SLICE_X56Y46         CARRY8 (Prop_CARRY8_SLICEM_S[4]_CO[7])
+                                                      0.156     6.162 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[39]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     6.188    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[39]_i_2_n_0
+    SLICE_X56Y47         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     6.203 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[47]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     6.229    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[47]_i_2_n_0
+    SLICE_X56Y48         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.060     6.289 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[52]_i_2/CO[3]
+                         net (fo=7, routed)           0.191     6.480    u_mut/fpr_mul_pow2_inst/gen_residue_out.res_mant_rounded[52]
+    SLICE_X56Y51         LUT6 (Prop_C6LUT_SLICEM_I4_O)
+                                                      0.037     6.517 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[52]_i_1/O
+                         net (fo=1, routed)           0.066     6.583    u_mut/p_1_in[52]
+    SLICE_X56Y51         FDRE                                         r  u_mut/fpr_to_int_out_residue_reg_reg[52]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        6.200     6.200 r  <hidden>
+                                                      0.000     6.200 r  clk
+                         net (fo=740, unset)          0.021     6.221    u_mut/clk
+    SLICE_X56Y51         FDRE                                         r  u_mut/fpr_to_int_out_residue_reg_reg[52]/C
+                         clock pessimism              0.000     6.221    <hidden>
+                         clock uncertainty           -0.035     6.186    <hidden>
+    SLICE_X56Y51         FDRE (Setup_CFF_SLICEM_C_D)
+                                                      0.025     6.211    u_mut/fpr_to_int_out_residue_reg_reg[52]
+  -------------------------------------------------------------------
+                         required time                          6.211    <hidden>
+                         arrival time                          -6.583    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 -0.372    <hidden>
+
+Slack (VIOLATED) :        -0.369ns  (required time - arrival time)
+  Source:                 fpr_to_int_in_tdata_r2_reg[55]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.100ns period=6.200ns})
+  Destination:            u_mut/fpr_to_int_out_residue_reg_reg[47]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.100ns period=6.200ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.200ns  (clk rise@6.200ns - clk rise@0.000ns)
+  Data Path Delay:        6.550ns  (logic 2.361ns (36.048%)  route 4.189ns (63.952%))
+  Logic Levels:           24  (CARRY8=10 LUT2=1 LUT3=1 LUT5=3 LUT6=9)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 6.220 - 6.200 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=740, unset)          0.029     0.029    clk
+    SLICE_X62Y35         FDRE                                         r  fpr_to_int_in_tdata_r2_reg[55]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X62Y35         FDRE (Prop_GFF_SLICEL_C_Q)
+                                                      0.079     0.108 r  fpr_to_int_in_tdata_r2_reg[55]/Q
+                         net (fo=12, routed)          0.314     0.422    u_mut/fpr_mul_pow2_inst/fpr_to_int_in_tdata[55]
+    SLICE_X62Y34         CARRY8 (Prop_CARRY8_SLICEL_DI[3]_O[4])
+                                                      0.141     0.563 r  u_mut/fpr_mul_pow2_inst/exp_scaled_carry/O[4]
+                         net (fo=7, routed)           0.282     0.845    u_mut/fpr_mul_pow2_inst/exp_scaled_carry_n_11
+    SLICE_X62Y37         LUT2 (Prop_C6LUT_SLICEL_I1_O)
+                                                      0.050     0.895 r  u_mut/fpr_mul_pow2_inst/exp_out1_carry_i_5/O
+                         net (fo=1, routed)           0.010     0.905    u_mut/fpr_mul_pow2_inst/exp_out1_carry_i_5_n_0
+    SLICE_X62Y37         CARRY8 (Prop_CARRY8_SLICEL_S[2]_CO[6])
+                                                      0.173     1.078 f  u_mut/fpr_mul_pow2_inst/exp_out1_carry/CO[6]
+                         net (fo=33, routed)          0.408     1.486    u_mut/fpr_mul_pow2_inst/exp_out1
+    SLICE_X61Y35         LUT6 (Prop_G6LUT_SLICEM_I3_O)
+                                                      0.090     1.576 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_fpr_reg[56]_i_2/O
+                         net (fo=152, routed)         0.301     1.877    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_fpr_reg[56]_i_2_n_0
+    SLICE_X61Y39         LUT6 (Prop_H6LUT_SLICEM_I4_O)
+                                                      0.152     2.029 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_45/O
+                         net (fo=2, routed)           0.341     2.371    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_45_n_0
+    SLICE_X62Y39         LUT3 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.090     2.461 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_29/O
+                         net (fo=4, routed)           0.210     2.670    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_29_n_0
+    SLICE_X62Y40         LUT6 (Prop_D6LUT_SLICEL_I1_O)
+                                                      0.050     2.720 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_17/O
+                         net (fo=3, routed)           0.284     3.005    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_int_reg[15]_i_17_n_0
+    SLICE_X58Y40         LUT6 (Prop_G6LUT_SLICEL_I3_O)
+                                                      0.097     3.102 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[56]_i_41/O
+                         net (fo=1, routed)           0.267     3.369    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[56]_i_41_n_0
+    SLICE_X57Y40         CARRY8 (Prop_CARRY8_SLICEM_S[0]_CO[7])
+                                                      0.192     3.561 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[56]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     3.587    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[56]_i_20_n_0
+    SLICE_X57Y41         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.602 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_72/CO[7]
+                         net (fo=1, routed)           0.026     3.628    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_72_n_0
+    SLICE_X57Y42         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.643 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_28/CO[7]
+                         net (fo=1, routed)           0.026     3.669    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_28_n_0
+    SLICE_X57Y43         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.684 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_22/CO[7]
+                         net (fo=1, routed)           0.026     3.710    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_22_n_0
+    SLICE_X57Y44         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     3.725 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_45/CO[7]
+                         net (fo=1, routed)           0.026     3.751    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_45_n_0
+    SLICE_X57Y45         CARRY8 (Prop_CARRY8_SLICEM_CI_O[5])
+                                                      0.116     3.867 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[58]_i_39/O[5]
+                         net (fo=2, routed)           0.247     4.114    u_mut/fpr_mul_pow2_inst/gen_residue_out.res_fixed_full0[46]
+    SLICE_X58Y46         LUT5 (Prop_D6LUT_SLICEL_I2_O)
+                                                      0.146     4.260 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_10/O
+                         net (fo=1, routed)           0.048     4.308    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_10_n_0
+    SLICE_X58Y46         LUT6 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.124     4.432 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_4/O
+                         net (fo=26, routed)          0.114     4.546    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_4_n_0
+    SLICE_X58Y46         LUT6 (Prop_H6LUT_SLICEL_I0_O)
+                                                      0.051     4.597 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_3/O
+                         net (fo=46, routed)          0.268     4.866    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[58]_i_3_n_0
+    SLICE_X55Y47         LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.098     4.964 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[53]_i_3/O
+                         net (fo=70, routed)          0.195     5.159    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[53]_i_3_n_0
+    SLICE_X55Y44         LUT6 (Prop_D6LUT_SLICEL_I3_O)
+                                                      0.146     5.305 f  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[15]_i_15/O
+                         net (fo=5, routed)           0.291     5.596    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[15]_i_15_n_0
+    SLICE_X54Y42         LUT6 (Prop_F6LUT_SLICEM_I2_O)
+                                                      0.037     5.633 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[39]_i_20/O
+                         net (fo=2, routed)           0.210     5.844    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[39]_i_20_n_0
+    SLICE_X56Y46         LUT5 (Prop_E6LUT_SLICEM_I0_O)
+                                                      0.148     5.992 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[39]_i_6/O
+                         net (fo=1, routed)           0.014     6.006    u_mut/fpr_mul_pow2_inst/p_0_in0_in[36]
+    SLICE_X56Y46         CARRY8 (Prop_CARRY8_SLICEM_S[4]_CO[7])
+                                                      0.156     6.162 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[39]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     6.188    u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[39]_i_2_n_0
+    SLICE_X56Y47         CARRY8 (Prop_CARRY8_SLICEM_CI_O[7])
+                                                      0.116     6.304 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg_reg[47]_i_2/O[7]
+                         net (fo=1, routed)           0.175     6.479    u_mut/fpr_mul_pow2_inst/gen_residue_out.res_mant_rounded[47]
+    SLICE_X55Y47         LUT5 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.049     6.528 r  u_mut/fpr_mul_pow2_inst/fpr_to_int_out_residue_reg[47]_i_1/O
+                         net (fo=1, routed)           0.051     6.579    u_mut/p_1_in[47]
+    SLICE_X55Y47         FDRE                                         r  u_mut/fpr_to_int_out_residue_reg_reg[47]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        6.200     6.200 r  <hidden>
+                                                      0.000     6.200 r  clk
+                         net (fo=740, unset)          0.020     6.220    u_mut/clk
+    SLICE_X55Y47         FDRE                                         r  u_mut/fpr_to_int_out_residue_reg_reg[47]/C
+                         clock pessimism              0.000     6.220    <hidden>
+                         clock uncertainty           -0.035     6.185    <hidden>
+    SLICE_X55Y47         FDRE (Setup_FFF_SLICEL_C_D)
+                                                      0.025     6.210    u_mut/fpr_to_int_out_residue_reg_reg[47]
+  -------------------------------------------------------------------
+                         required time                          6.210    <hidden>
+                         arrival time                          -6.579    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 -0.369    <hidden>
+
+
+
+

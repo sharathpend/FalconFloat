@@ -1,0 +1,1754 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date              : Fri Dec 18 01:46:09 2026
+| Host              : build-host running 64-bit Red Hat Enterprise Linux 9.8 (Plow)
+| Command           : report_timing -max_paths 10 -nworst 1 -setup -file timing_paths_p1.rpt
+| Design            : impl_top
+| Device            : xczu7ev-ffvc1156
+| Speed File        : -2  PRODUCTION 1.31 12-08-2025
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -1.375ns  (required time - arrival time)
+  Source:                 u_mut/gen_iterative.r_reg_reg[8]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.150ns period=8.300ns})
+  Destination:            u_mut/gen_iterative.r_reg_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.150ns period=8.300ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.300ns  (clk rise@8.300ns - clk rise@0.000ns)
+  Data Path Delay:        9.654ns  (logic 3.440ns (35.632%)  route 6.214ns (64.368%))
+  Logic Levels:           43  (CARRY8=27 LUT3=2 LUT4=3 LUT5=5 LUT6=6)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 8.320 - 8.300 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=641, unset)          0.030     0.030    u_mut/clk
+    SLICE_X56Y65         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[8]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X56Y65         FDRE (Prop_EFF2_SLICEM_C_Q)
+                                                      0.079     0.109 r  u_mut/gen_iterative.r_reg_reg[8]/Q
+                         net (fo=11, routed)          0.264     0.373    u_mut/gen_iterative.r_reg[8]
+    SLICE_X57Y67         LUT4 (Prop_E6LUT_SLICEM_I0_O)
+                                                      0.124     0.497 r  u_mut/gen_iterative.q_reg[7]_i_55/O
+                         net (fo=1, routed)           0.014     0.511    u_mut/gen_iterative.q_reg[7]_i_55_n_0
+    SLICE_X57Y67         CARRY8 (Prop_CARRY8_SLICEM_S[4]_CO[7])
+                                                      0.156     0.667 r  u_mut/gen_iterative.q_reg_reg[7]_i_27/CO[7]
+                         net (fo=1, routed)           0.026     0.693    u_mut/gen_iterative.q_reg_reg[7]_i_27_n_0
+    SLICE_X57Y68         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     0.708 r  u_mut/gen_iterative.q_reg_reg[7]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     0.734    u_mut/gen_iterative.q_reg_reg[7]_i_10_n_0
+    SLICE_X57Y69         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     0.749 r  u_mut/gen_iterative.q_reg_reg[7]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     0.775    u_mut/gen_iterative.q_reg_reg[7]_i_2_n_0
+    SLICE_X57Y70         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.067     0.842 r  u_mut/gen_iterative.q_reg_reg[7]_i_1/CO[3]
+                         net (fo=337, routed)         0.352     1.194    u_mut/gen_iterative.q_reg_reg[7]_i_1_n_4
+    SLICE_X58Y65         LUT3 (Prop_A6LUT_SLICEL_I2_O)
+                                                      0.090     1.284 r  u_mut/gen_iterative.q_reg[6]_i_115/O
+                         net (fo=2, routed)           0.045     1.329    u_mut/gen_iterative.r2[9]
+    SLICE_X58Y65         LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.090     1.419 r  u_mut/gen_iterative.q_reg[6]_i_75/O
+                         net (fo=1, routed)           0.319     1.738    u_mut/gen_iterative.q_reg[6]_i_75_n_0
+    SLICE_X58Y68         CARRY8 (Prop_CARRY8_SLICEL_DI[4]_CO[7])
+                                                      0.091     1.829 r  u_mut/gen_iterative.q_reg_reg[6]_i_31/CO[7]
+                         net (fo=1, routed)           0.026     1.855    u_mut/gen_iterative.q_reg_reg[6]_i_31_n_0
+    SLICE_X58Y69         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.870 r  u_mut/gen_iterative.q_reg_reg[6]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     1.896    u_mut/gen_iterative.q_reg_reg[6]_i_10_n_0
+    SLICE_X58Y70         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.911 r  u_mut/gen_iterative.q_reg_reg[6]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     1.937    u_mut/gen_iterative.q_reg_reg[6]_i_2_n_0
+    SLICE_X58Y71         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     2.004 r  u_mut/gen_iterative.q_reg_reg[6]_i_1/CO[3]
+                         net (fo=160, routed)         0.360     2.364    u_mut/gen_iterative.q_reg_reg[6]_i_1_n_4
+    SLICE_X57Y71         LUT5 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.150     2.514 r  u_mut/gen_iterative.q_reg[5]_i_98/O
+                         net (fo=9, routed)           0.295     2.809    u_mut/gen_iterative.q_reg[5]_i_98_n_0
+    SLICE_X55Y77         LUT4 (Prop_E6LUT_SLICEL_I2_O)
+                                                      0.090     2.899 r  u_mut/gen_iterative.q_reg[5]_i_46/O
+                         net (fo=1, routed)           0.007     2.906    u_mut/gen_iterative.q_reg[5]_i_46_n_0
+    SLICE_X55Y77         CARRY8 (Prop_CARRY8_SLICEL_S[4]_CO[7])
+                                                      0.153     3.059 r  u_mut/gen_iterative.q_reg_reg[5]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     3.085    u_mut/gen_iterative.q_reg_reg[5]_i_10_n_0
+    SLICE_X55Y78         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.100 r  u_mut/gen_iterative.q_reg_reg[5]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.126    u_mut/gen_iterative.q_reg_reg[5]_i_2_n_0
+    SLICE_X55Y79         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     3.193 r  u_mut/gen_iterative.q_reg_reg[5]_i_1/CO[3]
+                         net (fo=385, routed)         0.292     3.485    u_mut/gen_iterative.q_reg_reg[5]_i_1_n_4
+    SLICE_X57Y79         LUT3 (Prop_C6LUT_SLICEM_I2_O)
+                                                      0.037     3.522 r  u_mut/gen_iterative.q_reg[4]_i_95/O
+                         net (fo=2, routed)           0.147     3.669    u_mut/gen_iterative.q_reg[4]_i_95_n_0
+    SLICE_X58Y81         LUT6 (Prop_D6LUT_SLICEL_I5_O)
+                                                      0.099     3.768 r  u_mut/gen_iterative.q_reg[4]_i_39/O
+                         net (fo=1, routed)           0.216     3.984    u_mut/gen_iterative.q_reg[4]_i_39_n_0
+    SLICE_X58Y78         CARRY8 (Prop_CARRY8_SLICEL_DI[1]_CO[7])
+                                                      0.117     4.101 r  u_mut/gen_iterative.q_reg_reg[4]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     4.127    u_mut/gen_iterative.q_reg_reg[4]_i_10_n_0
+    SLICE_X58Y79         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     4.142 r  u_mut/gen_iterative.q_reg_reg[4]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     4.168    u_mut/gen_iterative.q_reg_reg[4]_i_2_n_0
+    SLICE_X58Y80         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     4.235 r  u_mut/gen_iterative.q_reg_reg[4]_i_1/CO[3]
+                         net (fo=162, routed)         0.279     4.514    u_mut/gen_iterative.q_reg_reg[4]_i_1_n_4
+    SLICE_X58Y75         LUT5 (Prop_F6LUT_SLICEL_I4_O)
+                                                      0.148     4.662 r  u_mut/gen_iterative.r_reg[28]_i_10/O
+                         net (fo=8, routed)           0.223     4.885    u_mut/gen_iterative.r_reg[28]_i_10_n_0
+    SLICE_X59Y75         LUT4 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.098     4.983 r  u_mut/gen_iterative.q_reg[3]_i_48/O
+                         net (fo=1, routed)           0.009     4.992    u_mut/gen_iterative.q_reg[3]_i_48_n_0
+    SLICE_X59Y75         CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     5.178 r  u_mut/gen_iterative.q_reg_reg[3]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     5.204    u_mut/gen_iterative.q_reg_reg[3]_i_10_n_0
+    SLICE_X59Y76         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     5.219 r  u_mut/gen_iterative.q_reg_reg[3]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     5.245    u_mut/gen_iterative.q_reg_reg[3]_i_2_n_0
+    SLICE_X59Y77         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     5.312 r  u_mut/gen_iterative.q_reg_reg[3]_i_1/CO[3]
+                         net (fo=266, routed)         0.309     5.621    u_mut/gen_iterative.q_reg_reg[3]_i_1_n_4
+    SLICE_X59Y72         LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.123     5.744 r  u_mut/gen_iterative.r_reg[24]_i_4/O
+                         net (fo=4, routed)           0.265     6.009    u_mut/gen_iterative.r_reg[24]_i_4_n_0
+    SLICE_X60Y80         LUT6 (Prop_H6LUT_SLICEL_I5_O)
+                                                      0.099     6.108 r  u_mut/gen_iterative.q_reg[2]_i_36/O
+                         net (fo=1, routed)           0.218     6.326    u_mut/gen_iterative.q_reg[2]_i_36_n_0
+    SLICE_X60Y74         CARRY8 (Prop_CARRY8_SLICEL_DI[2]_CO[7])
+                                                      0.105     6.431 r  u_mut/gen_iterative.q_reg_reg[2]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     6.457    u_mut/gen_iterative.q_reg_reg[2]_i_10_n_0
+    SLICE_X60Y75         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     6.472 r  u_mut/gen_iterative.q_reg_reg[2]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     6.498    u_mut/gen_iterative.q_reg_reg[2]_i_2_n_0
+    SLICE_X60Y76         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     6.565 r  u_mut/gen_iterative.q_reg_reg[2]_i_1/CO[3]
+                         net (fo=166, routed)         0.374     6.940    u_mut/gen_iterative.q_reg_reg[2]_i_1_n_4
+    SLICE_X60Y67         LUT5 (Prop_H6LUT_SLICEL_I4_O)
+                                                      0.099     7.039 r  u_mut/gen_iterative.r_reg[18]_i_8/O
+                         net (fo=6, routed)           0.534     7.573    u_mut/gen_iterative.r_reg[18]_i_8_n_0
+    SLICE_X63Y71         CARRY8 (Prop_CARRY8_SLICEM_DI[4]_CO[7])
+                                                      0.093     7.666 r  u_mut/gen_iterative.r_reg_reg[18]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.692    u_mut/gen_iterative.r_reg_reg[18]_i_4_n_0
+    SLICE_X63Y72         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     7.707 r  u_mut/gen_iterative.r_reg_reg[26]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.733    u_mut/gen_iterative.r_reg_reg[26]_i_4_n_0
+    SLICE_X63Y73         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     7.748 r  u_mut/gen_iterative.r_reg_reg[34]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.774    u_mut/gen_iterative.r_reg_reg[34]_i_4_n_0
+    SLICE_X63Y74         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     7.789 r  u_mut/gen_iterative.r_reg_reg[42]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.815    u_mut/gen_iterative.r_reg_reg[42]_i_4_n_0
+    SLICE_X63Y75         CARRY8 (Prop_CARRY8_SLICEM_CI_O[1])
+                                                      0.076     7.891 r  u_mut/gen_iterative.r_reg_reg[50]_i_4/O[1]
+                         net (fo=2, routed)           0.194     8.085    u_mut/gen_iterative.r_reg_reg[50]_i_4_n_14
+    SLICE_X62Y74         LUT5 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.124     8.209 r  u_mut/gen_iterative.r_reg[44]_i_3/O
+                         net (fo=4, routed)           0.128     8.337    u_mut/gen_iterative.r[42]
+    SLICE_X62Y72         LUT6 (Prop_H6LUT_SLICEL_I5_O)
+                                                      0.150     8.487 r  u_mut/gen_iterative.q_reg[0]_i_13/O
+                         net (fo=1, routed)           0.258     8.745    u_mut/gen_iterative.q_reg[0]_i_13_n_0
+    SLICE_X64Y72         CARRY8 (Prop_CARRY8_SLICEM_DI[5]_CO[7])
+                                                      0.088     8.833 r  u_mut/gen_iterative.q_reg_reg[0]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     8.859    u_mut/gen_iterative.q_reg_reg[0]_i_2_n_0
+    SLICE_X64Y73         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.067     8.926 r  u_mut/gen_iterative.q_reg_reg[0]_i_1/CO[3]
+                         net (fo=55, routed)          0.255     9.181    u_mut/gen_iterative.r1
+    SLICE_X64Y67         LUT6 (Prop_E6LUT_SLICEM_I1_O)
+                                                      0.091     9.272 r  u_mut/gen_iterative.r_reg[3]_i_2/O
+                         net (fo=1, routed)           0.313     9.585    u_mut/gen_iterative.r__0__0[2]
+    SLICE_X60Y67         LUT5 (Prop_D6LUT_SLICEL_I4_O)
+                                                      0.050     9.635 r  u_mut/gen_iterative.r_reg[3]_i_1/O
+                         net (fo=1, routed)           0.049     9.684    u_mut/gen_iterative.r_reg[3]_i_1_n_0
+    SLICE_X60Y67         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.300     8.300 r  <hidden>
+                                                      0.000     8.300 r  clk
+                         net (fo=641, unset)          0.020     8.320    u_mut/clk
+    SLICE_X60Y67         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[3]/C
+                         clock pessimism              0.000     8.320    <hidden>
+                         clock uncertainty           -0.035     8.285    <hidden>
+    SLICE_X60Y67         FDRE (Setup_DFF_SLICEL_C_D)
+                                                      0.025     8.310    u_mut/gen_iterative.r_reg_reg[3]
+  -------------------------------------------------------------------
+                         required time                          8.310    <hidden>
+                         arrival time                          -9.684    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 -1.375    <hidden>
+
+Slack (VIOLATED) :        -1.353ns  (required time - arrival time)
+  Source:                 u_mut/gen_iterative.r_reg_reg[8]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.150ns period=8.300ns})
+  Destination:            u_mut/gen_iterative.r_reg_reg[24]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.150ns period=8.300ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.300ns  (clk rise@8.300ns - clk rise@0.000ns)
+  Data Path Delay:        9.633ns  (logic 3.388ns (35.172%)  route 6.245ns (64.828%))
+  Logic Levels:           42  (CARRY8=27 LUT3=2 LUT4=3 LUT5=5 LUT6=5)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 8.320 - 8.300 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=641, unset)          0.030     0.030    u_mut/clk
+    SLICE_X56Y65         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[8]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X56Y65         FDRE (Prop_EFF2_SLICEM_C_Q)
+                                                      0.079     0.109 r  u_mut/gen_iterative.r_reg_reg[8]/Q
+                         net (fo=11, routed)          0.264     0.373    u_mut/gen_iterative.r_reg[8]
+    SLICE_X57Y67         LUT4 (Prop_E6LUT_SLICEM_I0_O)
+                                                      0.124     0.497 r  u_mut/gen_iterative.q_reg[7]_i_55/O
+                         net (fo=1, routed)           0.014     0.511    u_mut/gen_iterative.q_reg[7]_i_55_n_0
+    SLICE_X57Y67         CARRY8 (Prop_CARRY8_SLICEM_S[4]_CO[7])
+                                                      0.156     0.667 r  u_mut/gen_iterative.q_reg_reg[7]_i_27/CO[7]
+                         net (fo=1, routed)           0.026     0.693    u_mut/gen_iterative.q_reg_reg[7]_i_27_n_0
+    SLICE_X57Y68         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     0.708 r  u_mut/gen_iterative.q_reg_reg[7]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     0.734    u_mut/gen_iterative.q_reg_reg[7]_i_10_n_0
+    SLICE_X57Y69         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     0.749 r  u_mut/gen_iterative.q_reg_reg[7]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     0.775    u_mut/gen_iterative.q_reg_reg[7]_i_2_n_0
+    SLICE_X57Y70         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.067     0.842 r  u_mut/gen_iterative.q_reg_reg[7]_i_1/CO[3]
+                         net (fo=337, routed)         0.352     1.194    u_mut/gen_iterative.q_reg_reg[7]_i_1_n_4
+    SLICE_X58Y65         LUT3 (Prop_A6LUT_SLICEL_I2_O)
+                                                      0.090     1.284 r  u_mut/gen_iterative.q_reg[6]_i_115/O
+                         net (fo=2, routed)           0.045     1.329    u_mut/gen_iterative.r2[9]
+    SLICE_X58Y65         LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.090     1.419 r  u_mut/gen_iterative.q_reg[6]_i_75/O
+                         net (fo=1, routed)           0.319     1.738    u_mut/gen_iterative.q_reg[6]_i_75_n_0
+    SLICE_X58Y68         CARRY8 (Prop_CARRY8_SLICEL_DI[4]_CO[7])
+                                                      0.091     1.829 r  u_mut/gen_iterative.q_reg_reg[6]_i_31/CO[7]
+                         net (fo=1, routed)           0.026     1.855    u_mut/gen_iterative.q_reg_reg[6]_i_31_n_0
+    SLICE_X58Y69         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.870 r  u_mut/gen_iterative.q_reg_reg[6]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     1.896    u_mut/gen_iterative.q_reg_reg[6]_i_10_n_0
+    SLICE_X58Y70         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.911 r  u_mut/gen_iterative.q_reg_reg[6]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     1.937    u_mut/gen_iterative.q_reg_reg[6]_i_2_n_0
+    SLICE_X58Y71         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     2.004 r  u_mut/gen_iterative.q_reg_reg[6]_i_1/CO[3]
+                         net (fo=160, routed)         0.360     2.364    u_mut/gen_iterative.q_reg_reg[6]_i_1_n_4
+    SLICE_X57Y71         LUT5 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.150     2.514 r  u_mut/gen_iterative.q_reg[5]_i_98/O
+                         net (fo=9, routed)           0.295     2.809    u_mut/gen_iterative.q_reg[5]_i_98_n_0
+    SLICE_X55Y77         LUT4 (Prop_E6LUT_SLICEL_I2_O)
+                                                      0.090     2.899 r  u_mut/gen_iterative.q_reg[5]_i_46/O
+                         net (fo=1, routed)           0.007     2.906    u_mut/gen_iterative.q_reg[5]_i_46_n_0
+    SLICE_X55Y77         CARRY8 (Prop_CARRY8_SLICEL_S[4]_CO[7])
+                                                      0.153     3.059 r  u_mut/gen_iterative.q_reg_reg[5]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     3.085    u_mut/gen_iterative.q_reg_reg[5]_i_10_n_0
+    SLICE_X55Y78         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.100 r  u_mut/gen_iterative.q_reg_reg[5]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.126    u_mut/gen_iterative.q_reg_reg[5]_i_2_n_0
+    SLICE_X55Y79         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     3.193 r  u_mut/gen_iterative.q_reg_reg[5]_i_1/CO[3]
+                         net (fo=385, routed)         0.292     3.485    u_mut/gen_iterative.q_reg_reg[5]_i_1_n_4
+    SLICE_X57Y79         LUT3 (Prop_C6LUT_SLICEM_I2_O)
+                                                      0.037     3.522 r  u_mut/gen_iterative.q_reg[4]_i_95/O
+                         net (fo=2, routed)           0.147     3.669    u_mut/gen_iterative.q_reg[4]_i_95_n_0
+    SLICE_X58Y81         LUT6 (Prop_D6LUT_SLICEL_I5_O)
+                                                      0.099     3.768 r  u_mut/gen_iterative.q_reg[4]_i_39/O
+                         net (fo=1, routed)           0.216     3.984    u_mut/gen_iterative.q_reg[4]_i_39_n_0
+    SLICE_X58Y78         CARRY8 (Prop_CARRY8_SLICEL_DI[1]_CO[7])
+                                                      0.117     4.101 r  u_mut/gen_iterative.q_reg_reg[4]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     4.127    u_mut/gen_iterative.q_reg_reg[4]_i_10_n_0
+    SLICE_X58Y79         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     4.142 r  u_mut/gen_iterative.q_reg_reg[4]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     4.168    u_mut/gen_iterative.q_reg_reg[4]_i_2_n_0
+    SLICE_X58Y80         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     4.235 r  u_mut/gen_iterative.q_reg_reg[4]_i_1/CO[3]
+                         net (fo=162, routed)         0.279     4.514    u_mut/gen_iterative.q_reg_reg[4]_i_1_n_4
+    SLICE_X58Y75         LUT5 (Prop_F6LUT_SLICEL_I4_O)
+                                                      0.148     4.662 r  u_mut/gen_iterative.r_reg[28]_i_10/O
+                         net (fo=8, routed)           0.223     4.885    u_mut/gen_iterative.r_reg[28]_i_10_n_0
+    SLICE_X59Y75         LUT4 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.098     4.983 r  u_mut/gen_iterative.q_reg[3]_i_48/O
+                         net (fo=1, routed)           0.009     4.992    u_mut/gen_iterative.q_reg[3]_i_48_n_0
+    SLICE_X59Y75         CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     5.178 r  u_mut/gen_iterative.q_reg_reg[3]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     5.204    u_mut/gen_iterative.q_reg_reg[3]_i_10_n_0
+    SLICE_X59Y76         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     5.219 r  u_mut/gen_iterative.q_reg_reg[3]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     5.245    u_mut/gen_iterative.q_reg_reg[3]_i_2_n_0
+    SLICE_X59Y77         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     5.312 r  u_mut/gen_iterative.q_reg_reg[3]_i_1/CO[3]
+                         net (fo=266, routed)         0.309     5.621    u_mut/gen_iterative.q_reg_reg[3]_i_1_n_4
+    SLICE_X59Y72         LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.123     5.744 r  u_mut/gen_iterative.r_reg[24]_i_4/O
+                         net (fo=4, routed)           0.265     6.009    u_mut/gen_iterative.r_reg[24]_i_4_n_0
+    SLICE_X60Y80         LUT6 (Prop_H6LUT_SLICEL_I5_O)
+                                                      0.099     6.108 r  u_mut/gen_iterative.q_reg[2]_i_36/O
+                         net (fo=1, routed)           0.218     6.326    u_mut/gen_iterative.q_reg[2]_i_36_n_0
+    SLICE_X60Y74         CARRY8 (Prop_CARRY8_SLICEL_DI[2]_CO[7])
+                                                      0.105     6.431 r  u_mut/gen_iterative.q_reg_reg[2]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     6.457    u_mut/gen_iterative.q_reg_reg[2]_i_10_n_0
+    SLICE_X60Y75         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     6.472 r  u_mut/gen_iterative.q_reg_reg[2]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     6.498    u_mut/gen_iterative.q_reg_reg[2]_i_2_n_0
+    SLICE_X60Y76         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     6.565 r  u_mut/gen_iterative.q_reg_reg[2]_i_1/CO[3]
+                         net (fo=166, routed)         0.374     6.940    u_mut/gen_iterative.q_reg_reg[2]_i_1_n_4
+    SLICE_X60Y67         LUT5 (Prop_H6LUT_SLICEL_I4_O)
+                                                      0.099     7.039 r  u_mut/gen_iterative.r_reg[18]_i_8/O
+                         net (fo=6, routed)           0.534     7.573    u_mut/gen_iterative.r_reg[18]_i_8_n_0
+    SLICE_X63Y71         CARRY8 (Prop_CARRY8_SLICEM_DI[4]_CO[7])
+                                                      0.093     7.666 r  u_mut/gen_iterative.r_reg_reg[18]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.692    u_mut/gen_iterative.r_reg_reg[18]_i_4_n_0
+    SLICE_X63Y72         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     7.707 r  u_mut/gen_iterative.r_reg_reg[26]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.733    u_mut/gen_iterative.r_reg_reg[26]_i_4_n_0
+    SLICE_X63Y73         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     7.748 r  u_mut/gen_iterative.r_reg_reg[34]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.774    u_mut/gen_iterative.r_reg_reg[34]_i_4_n_0
+    SLICE_X63Y74         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     7.789 r  u_mut/gen_iterative.r_reg_reg[42]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.815    u_mut/gen_iterative.r_reg_reg[42]_i_4_n_0
+    SLICE_X63Y75         CARRY8 (Prop_CARRY8_SLICEM_CI_O[1])
+                                                      0.076     7.891 r  u_mut/gen_iterative.r_reg_reg[50]_i_4/O[1]
+                         net (fo=2, routed)           0.194     8.085    u_mut/gen_iterative.r_reg_reg[50]_i_4_n_14
+    SLICE_X62Y74         LUT5 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.124     8.209 r  u_mut/gen_iterative.r_reg[44]_i_3/O
+                         net (fo=4, routed)           0.128     8.337    u_mut/gen_iterative.r[42]
+    SLICE_X62Y72         LUT6 (Prop_H6LUT_SLICEL_I5_O)
+                                                      0.150     8.487 r  u_mut/gen_iterative.q_reg[0]_i_13/O
+                         net (fo=1, routed)           0.258     8.745    u_mut/gen_iterative.q_reg[0]_i_13_n_0
+    SLICE_X64Y72         CARRY8 (Prop_CARRY8_SLICEM_DI[5]_CO[7])
+                                                      0.088     8.833 r  u_mut/gen_iterative.q_reg_reg[0]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     8.859    u_mut/gen_iterative.q_reg_reg[0]_i_2_n_0
+    SLICE_X64Y73         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.067     8.926 r  u_mut/gen_iterative.q_reg_reg[0]_i_1/CO[3]
+                         net (fo=55, routed)          0.599     9.525    u_mut/gen_iterative.r1
+    SLICE_X59Y69         LUT5 (Prop_D6LUT_SLICEL_I3_O)
+                                                      0.089     9.614 r  u_mut/gen_iterative.r_reg[24]_i_1/O
+                         net (fo=1, routed)           0.049     9.663    u_mut/gen_iterative.r_reg[24]_i_1_n_0
+    SLICE_X59Y69         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[24]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.300     8.300 r  <hidden>
+                                                      0.000     8.300 r  clk
+                         net (fo=641, unset)          0.020     8.320    u_mut/clk
+    SLICE_X59Y69         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[24]/C
+                         clock pessimism              0.000     8.320    <hidden>
+                         clock uncertainty           -0.035     8.285    <hidden>
+    SLICE_X59Y69         FDRE (Setup_DFF_SLICEL_C_D)
+                                                      0.025     8.310    u_mut/gen_iterative.r_reg_reg[24]
+  -------------------------------------------------------------------
+                         required time                          8.310    <hidden>
+                         arrival time                          -9.663    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 -1.353    <hidden>
+
+Slack (VIOLATED) :        -1.339ns  (required time - arrival time)
+  Source:                 u_mut/gen_iterative.r_reg_reg[8]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.150ns period=8.300ns})
+  Destination:            u_mut/gen_iterative.r_reg_reg[15]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.150ns period=8.300ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.300ns  (clk rise@8.300ns - clk rise@0.000ns)
+  Data Path Delay:        9.619ns  (logic 3.422ns (35.576%)  route 6.197ns (64.424%))
+  Logic Levels:           42  (CARRY8=27 LUT3=2 LUT4=3 LUT5=5 LUT6=5)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 8.320 - 8.300 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=641, unset)          0.030     0.030    u_mut/clk
+    SLICE_X56Y65         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[8]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X56Y65         FDRE (Prop_EFF2_SLICEM_C_Q)
+                                                      0.079     0.109 r  u_mut/gen_iterative.r_reg_reg[8]/Q
+                         net (fo=11, routed)          0.264     0.373    u_mut/gen_iterative.r_reg[8]
+    SLICE_X57Y67         LUT4 (Prop_E6LUT_SLICEM_I0_O)
+                                                      0.124     0.497 r  u_mut/gen_iterative.q_reg[7]_i_55/O
+                         net (fo=1, routed)           0.014     0.511    u_mut/gen_iterative.q_reg[7]_i_55_n_0
+    SLICE_X57Y67         CARRY8 (Prop_CARRY8_SLICEM_S[4]_CO[7])
+                                                      0.156     0.667 r  u_mut/gen_iterative.q_reg_reg[7]_i_27/CO[7]
+                         net (fo=1, routed)           0.026     0.693    u_mut/gen_iterative.q_reg_reg[7]_i_27_n_0
+    SLICE_X57Y68         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     0.708 r  u_mut/gen_iterative.q_reg_reg[7]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     0.734    u_mut/gen_iterative.q_reg_reg[7]_i_10_n_0
+    SLICE_X57Y69         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     0.749 r  u_mut/gen_iterative.q_reg_reg[7]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     0.775    u_mut/gen_iterative.q_reg_reg[7]_i_2_n_0
+    SLICE_X57Y70         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.067     0.842 r  u_mut/gen_iterative.q_reg_reg[7]_i_1/CO[3]
+                         net (fo=337, routed)         0.352     1.194    u_mut/gen_iterative.q_reg_reg[7]_i_1_n_4
+    SLICE_X58Y65         LUT3 (Prop_A6LUT_SLICEL_I2_O)
+                                                      0.090     1.284 r  u_mut/gen_iterative.q_reg[6]_i_115/O
+                         net (fo=2, routed)           0.045     1.329    u_mut/gen_iterative.r2[9]
+    SLICE_X58Y65         LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.090     1.419 r  u_mut/gen_iterative.q_reg[6]_i_75/O
+                         net (fo=1, routed)           0.319     1.738    u_mut/gen_iterative.q_reg[6]_i_75_n_0
+    SLICE_X58Y68         CARRY8 (Prop_CARRY8_SLICEL_DI[4]_CO[7])
+                                                      0.091     1.829 r  u_mut/gen_iterative.q_reg_reg[6]_i_31/CO[7]
+                         net (fo=1, routed)           0.026     1.855    u_mut/gen_iterative.q_reg_reg[6]_i_31_n_0
+    SLICE_X58Y69         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.870 r  u_mut/gen_iterative.q_reg_reg[6]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     1.896    u_mut/gen_iterative.q_reg_reg[6]_i_10_n_0
+    SLICE_X58Y70         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.911 r  u_mut/gen_iterative.q_reg_reg[6]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     1.937    u_mut/gen_iterative.q_reg_reg[6]_i_2_n_0
+    SLICE_X58Y71         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     2.004 r  u_mut/gen_iterative.q_reg_reg[6]_i_1/CO[3]
+                         net (fo=160, routed)         0.360     2.364    u_mut/gen_iterative.q_reg_reg[6]_i_1_n_4
+    SLICE_X57Y71         LUT5 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.150     2.514 r  u_mut/gen_iterative.q_reg[5]_i_98/O
+                         net (fo=9, routed)           0.295     2.809    u_mut/gen_iterative.q_reg[5]_i_98_n_0
+    SLICE_X55Y77         LUT4 (Prop_E6LUT_SLICEL_I2_O)
+                                                      0.090     2.899 r  u_mut/gen_iterative.q_reg[5]_i_46/O
+                         net (fo=1, routed)           0.007     2.906    u_mut/gen_iterative.q_reg[5]_i_46_n_0
+    SLICE_X55Y77         CARRY8 (Prop_CARRY8_SLICEL_S[4]_CO[7])
+                                                      0.153     3.059 r  u_mut/gen_iterative.q_reg_reg[5]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     3.085    u_mut/gen_iterative.q_reg_reg[5]_i_10_n_0
+    SLICE_X55Y78         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.100 r  u_mut/gen_iterative.q_reg_reg[5]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.126    u_mut/gen_iterative.q_reg_reg[5]_i_2_n_0
+    SLICE_X55Y79         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     3.193 r  u_mut/gen_iterative.q_reg_reg[5]_i_1/CO[3]
+                         net (fo=385, routed)         0.292     3.485    u_mut/gen_iterative.q_reg_reg[5]_i_1_n_4
+    SLICE_X57Y79         LUT3 (Prop_C6LUT_SLICEM_I2_O)
+                                                      0.037     3.522 r  u_mut/gen_iterative.q_reg[4]_i_95/O
+                         net (fo=2, routed)           0.147     3.669    u_mut/gen_iterative.q_reg[4]_i_95_n_0
+    SLICE_X58Y81         LUT6 (Prop_D6LUT_SLICEL_I5_O)
+                                                      0.099     3.768 r  u_mut/gen_iterative.q_reg[4]_i_39/O
+                         net (fo=1, routed)           0.216     3.984    u_mut/gen_iterative.q_reg[4]_i_39_n_0
+    SLICE_X58Y78         CARRY8 (Prop_CARRY8_SLICEL_DI[1]_CO[7])
+                                                      0.117     4.101 r  u_mut/gen_iterative.q_reg_reg[4]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     4.127    u_mut/gen_iterative.q_reg_reg[4]_i_10_n_0
+    SLICE_X58Y79         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     4.142 r  u_mut/gen_iterative.q_reg_reg[4]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     4.168    u_mut/gen_iterative.q_reg_reg[4]_i_2_n_0
+    SLICE_X58Y80         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     4.235 r  u_mut/gen_iterative.q_reg_reg[4]_i_1/CO[3]
+                         net (fo=162, routed)         0.279     4.514    u_mut/gen_iterative.q_reg_reg[4]_i_1_n_4
+    SLICE_X58Y75         LUT5 (Prop_F6LUT_SLICEL_I4_O)
+                                                      0.148     4.662 r  u_mut/gen_iterative.r_reg[28]_i_10/O
+                         net (fo=8, routed)           0.223     4.885    u_mut/gen_iterative.r_reg[28]_i_10_n_0
+    SLICE_X59Y75         LUT4 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.098     4.983 r  u_mut/gen_iterative.q_reg[3]_i_48/O
+                         net (fo=1, routed)           0.009     4.992    u_mut/gen_iterative.q_reg[3]_i_48_n_0
+    SLICE_X59Y75         CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     5.178 r  u_mut/gen_iterative.q_reg_reg[3]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     5.204    u_mut/gen_iterative.q_reg_reg[3]_i_10_n_0
+    SLICE_X59Y76         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     5.219 r  u_mut/gen_iterative.q_reg_reg[3]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     5.245    u_mut/gen_iterative.q_reg_reg[3]_i_2_n_0
+    SLICE_X59Y77         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     5.312 r  u_mut/gen_iterative.q_reg_reg[3]_i_1/CO[3]
+                         net (fo=266, routed)         0.309     5.621    u_mut/gen_iterative.q_reg_reg[3]_i_1_n_4
+    SLICE_X59Y72         LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.123     5.744 r  u_mut/gen_iterative.r_reg[24]_i_4/O
+                         net (fo=4, routed)           0.265     6.009    u_mut/gen_iterative.r_reg[24]_i_4_n_0
+    SLICE_X60Y80         LUT6 (Prop_H6LUT_SLICEL_I5_O)
+                                                      0.099     6.108 r  u_mut/gen_iterative.q_reg[2]_i_36/O
+                         net (fo=1, routed)           0.218     6.326    u_mut/gen_iterative.q_reg[2]_i_36_n_0
+    SLICE_X60Y74         CARRY8 (Prop_CARRY8_SLICEL_DI[2]_CO[7])
+                                                      0.105     6.431 r  u_mut/gen_iterative.q_reg_reg[2]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     6.457    u_mut/gen_iterative.q_reg_reg[2]_i_10_n_0
+    SLICE_X60Y75         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     6.472 r  u_mut/gen_iterative.q_reg_reg[2]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     6.498    u_mut/gen_iterative.q_reg_reg[2]_i_2_n_0
+    SLICE_X60Y76         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     6.565 r  u_mut/gen_iterative.q_reg_reg[2]_i_1/CO[3]
+                         net (fo=166, routed)         0.374     6.940    u_mut/gen_iterative.q_reg_reg[2]_i_1_n_4
+    SLICE_X60Y67         LUT5 (Prop_H6LUT_SLICEL_I4_O)
+                                                      0.099     7.039 r  u_mut/gen_iterative.r_reg[18]_i_8/O
+                         net (fo=6, routed)           0.534     7.573    u_mut/gen_iterative.r_reg[18]_i_8_n_0
+    SLICE_X63Y71         CARRY8 (Prop_CARRY8_SLICEM_DI[4]_CO[7])
+                                                      0.093     7.666 r  u_mut/gen_iterative.r_reg_reg[18]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.692    u_mut/gen_iterative.r_reg_reg[18]_i_4_n_0
+    SLICE_X63Y72         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     7.707 r  u_mut/gen_iterative.r_reg_reg[26]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.733    u_mut/gen_iterative.r_reg_reg[26]_i_4_n_0
+    SLICE_X63Y73         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     7.748 r  u_mut/gen_iterative.r_reg_reg[34]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.774    u_mut/gen_iterative.r_reg_reg[34]_i_4_n_0
+    SLICE_X63Y74         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     7.789 r  u_mut/gen_iterative.r_reg_reg[42]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.815    u_mut/gen_iterative.r_reg_reg[42]_i_4_n_0
+    SLICE_X63Y75         CARRY8 (Prop_CARRY8_SLICEM_CI_O[1])
+                                                      0.076     7.891 r  u_mut/gen_iterative.r_reg_reg[50]_i_4/O[1]
+                         net (fo=2, routed)           0.194     8.085    u_mut/gen_iterative.r_reg_reg[50]_i_4_n_14
+    SLICE_X62Y74         LUT5 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.124     8.209 r  u_mut/gen_iterative.r_reg[44]_i_3/O
+                         net (fo=4, routed)           0.128     8.337    u_mut/gen_iterative.r[42]
+    SLICE_X62Y72         LUT6 (Prop_H6LUT_SLICEL_I5_O)
+                                                      0.150     8.487 r  u_mut/gen_iterative.q_reg[0]_i_13/O
+                         net (fo=1, routed)           0.258     8.745    u_mut/gen_iterative.q_reg[0]_i_13_n_0
+    SLICE_X64Y72         CARRY8 (Prop_CARRY8_SLICEM_DI[5]_CO[7])
+                                                      0.088     8.833 r  u_mut/gen_iterative.q_reg_reg[0]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     8.859    u_mut/gen_iterative.q_reg_reg[0]_i_2_n_0
+    SLICE_X64Y73         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.067     8.926 r  u_mut/gen_iterative.q_reg_reg[0]_i_1/CO[3]
+                         net (fo=55, routed)          0.549     9.475    u_mut/gen_iterative.r1
+    SLICE_X59Y69         LUT5 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.123     9.598 r  u_mut/gen_iterative.r_reg[15]_i_1/O
+                         net (fo=1, routed)           0.051     9.649    u_mut/gen_iterative.r_reg[15]_i_1_n_0
+    SLICE_X59Y69         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[15]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.300     8.300 r  <hidden>
+                                                      0.000     8.300 r  clk
+                         net (fo=641, unset)          0.020     8.320    u_mut/clk
+    SLICE_X59Y69         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[15]/C
+                         clock pessimism              0.000     8.320    <hidden>
+                         clock uncertainty           -0.035     8.285    <hidden>
+    SLICE_X59Y69         FDRE (Setup_FFF_SLICEL_C_D)
+                                                      0.025     8.310    u_mut/gen_iterative.r_reg_reg[15]
+  -------------------------------------------------------------------
+                         required time                          8.310    <hidden>
+                         arrival time                          -9.649    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 -1.339    <hidden>
+
+Slack (VIOLATED) :        -1.337ns  (required time - arrival time)
+  Source:                 u_mut/gen_iterative.r_reg_reg[8]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.150ns period=8.300ns})
+  Destination:            u_mut/gen_iterative.r_reg_reg[5]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.150ns period=8.300ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.300ns  (clk rise@8.300ns - clk rise@0.000ns)
+  Data Path Delay:        9.617ns  (logic 3.498ns (36.373%)  route 6.119ns (63.627%))
+  Logic Levels:           43  (CARRY8=27 LUT3=2 LUT4=3 LUT5=6 LUT6=5)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 8.320 - 8.300 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=641, unset)          0.030     0.030    u_mut/clk
+    SLICE_X56Y65         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[8]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X56Y65         FDRE (Prop_EFF2_SLICEM_C_Q)
+                                                      0.079     0.109 r  u_mut/gen_iterative.r_reg_reg[8]/Q
+                         net (fo=11, routed)          0.264     0.373    u_mut/gen_iterative.r_reg[8]
+    SLICE_X57Y67         LUT4 (Prop_E6LUT_SLICEM_I0_O)
+                                                      0.124     0.497 r  u_mut/gen_iterative.q_reg[7]_i_55/O
+                         net (fo=1, routed)           0.014     0.511    u_mut/gen_iterative.q_reg[7]_i_55_n_0
+    SLICE_X57Y67         CARRY8 (Prop_CARRY8_SLICEM_S[4]_CO[7])
+                                                      0.156     0.667 r  u_mut/gen_iterative.q_reg_reg[7]_i_27/CO[7]
+                         net (fo=1, routed)           0.026     0.693    u_mut/gen_iterative.q_reg_reg[7]_i_27_n_0
+    SLICE_X57Y68         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     0.708 r  u_mut/gen_iterative.q_reg_reg[7]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     0.734    u_mut/gen_iterative.q_reg_reg[7]_i_10_n_0
+    SLICE_X57Y69         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     0.749 r  u_mut/gen_iterative.q_reg_reg[7]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     0.775    u_mut/gen_iterative.q_reg_reg[7]_i_2_n_0
+    SLICE_X57Y70         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.067     0.842 r  u_mut/gen_iterative.q_reg_reg[7]_i_1/CO[3]
+                         net (fo=337, routed)         0.352     1.194    u_mut/gen_iterative.q_reg_reg[7]_i_1_n_4
+    SLICE_X58Y65         LUT3 (Prop_A6LUT_SLICEL_I2_O)
+                                                      0.090     1.284 r  u_mut/gen_iterative.q_reg[6]_i_115/O
+                         net (fo=2, routed)           0.045     1.329    u_mut/gen_iterative.r2[9]
+    SLICE_X58Y65         LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.090     1.419 r  u_mut/gen_iterative.q_reg[6]_i_75/O
+                         net (fo=1, routed)           0.319     1.738    u_mut/gen_iterative.q_reg[6]_i_75_n_0
+    SLICE_X58Y68         CARRY8 (Prop_CARRY8_SLICEL_DI[4]_CO[7])
+                                                      0.091     1.829 r  u_mut/gen_iterative.q_reg_reg[6]_i_31/CO[7]
+                         net (fo=1, routed)           0.026     1.855    u_mut/gen_iterative.q_reg_reg[6]_i_31_n_0
+    SLICE_X58Y69         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.870 r  u_mut/gen_iterative.q_reg_reg[6]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     1.896    u_mut/gen_iterative.q_reg_reg[6]_i_10_n_0
+    SLICE_X58Y70         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.911 r  u_mut/gen_iterative.q_reg_reg[6]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     1.937    u_mut/gen_iterative.q_reg_reg[6]_i_2_n_0
+    SLICE_X58Y71         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     2.004 r  u_mut/gen_iterative.q_reg_reg[6]_i_1/CO[3]
+                         net (fo=160, routed)         0.360     2.364    u_mut/gen_iterative.q_reg_reg[6]_i_1_n_4
+    SLICE_X57Y71         LUT5 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.150     2.514 r  u_mut/gen_iterative.q_reg[5]_i_98/O
+                         net (fo=9, routed)           0.295     2.809    u_mut/gen_iterative.q_reg[5]_i_98_n_0
+    SLICE_X55Y77         LUT4 (Prop_E6LUT_SLICEL_I2_O)
+                                                      0.090     2.899 r  u_mut/gen_iterative.q_reg[5]_i_46/O
+                         net (fo=1, routed)           0.007     2.906    u_mut/gen_iterative.q_reg[5]_i_46_n_0
+    SLICE_X55Y77         CARRY8 (Prop_CARRY8_SLICEL_S[4]_CO[7])
+                                                      0.153     3.059 r  u_mut/gen_iterative.q_reg_reg[5]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     3.085    u_mut/gen_iterative.q_reg_reg[5]_i_10_n_0
+    SLICE_X55Y78         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.100 r  u_mut/gen_iterative.q_reg_reg[5]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.126    u_mut/gen_iterative.q_reg_reg[5]_i_2_n_0
+    SLICE_X55Y79         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     3.193 r  u_mut/gen_iterative.q_reg_reg[5]_i_1/CO[3]
+                         net (fo=385, routed)         0.292     3.485    u_mut/gen_iterative.q_reg_reg[5]_i_1_n_4
+    SLICE_X57Y79         LUT3 (Prop_C6LUT_SLICEM_I2_O)
+                                                      0.037     3.522 r  u_mut/gen_iterative.q_reg[4]_i_95/O
+                         net (fo=2, routed)           0.147     3.669    u_mut/gen_iterative.q_reg[4]_i_95_n_0
+    SLICE_X58Y81         LUT6 (Prop_D6LUT_SLICEL_I5_O)
+                                                      0.099     3.768 r  u_mut/gen_iterative.q_reg[4]_i_39/O
+                         net (fo=1, routed)           0.216     3.984    u_mut/gen_iterative.q_reg[4]_i_39_n_0
+    SLICE_X58Y78         CARRY8 (Prop_CARRY8_SLICEL_DI[1]_CO[7])
+                                                      0.117     4.101 r  u_mut/gen_iterative.q_reg_reg[4]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     4.127    u_mut/gen_iterative.q_reg_reg[4]_i_10_n_0
+    SLICE_X58Y79         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     4.142 r  u_mut/gen_iterative.q_reg_reg[4]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     4.168    u_mut/gen_iterative.q_reg_reg[4]_i_2_n_0
+    SLICE_X58Y80         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     4.235 r  u_mut/gen_iterative.q_reg_reg[4]_i_1/CO[3]
+                         net (fo=162, routed)         0.279     4.514    u_mut/gen_iterative.q_reg_reg[4]_i_1_n_4
+    SLICE_X58Y75         LUT5 (Prop_F6LUT_SLICEL_I4_O)
+                                                      0.148     4.662 r  u_mut/gen_iterative.r_reg[28]_i_10/O
+                         net (fo=8, routed)           0.223     4.885    u_mut/gen_iterative.r_reg[28]_i_10_n_0
+    SLICE_X59Y75         LUT4 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.098     4.983 r  u_mut/gen_iterative.q_reg[3]_i_48/O
+                         net (fo=1, routed)           0.009     4.992    u_mut/gen_iterative.q_reg[3]_i_48_n_0
+    SLICE_X59Y75         CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     5.178 r  u_mut/gen_iterative.q_reg_reg[3]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     5.204    u_mut/gen_iterative.q_reg_reg[3]_i_10_n_0
+    SLICE_X59Y76         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     5.219 r  u_mut/gen_iterative.q_reg_reg[3]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     5.245    u_mut/gen_iterative.q_reg_reg[3]_i_2_n_0
+    SLICE_X59Y77         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     5.312 r  u_mut/gen_iterative.q_reg_reg[3]_i_1/CO[3]
+                         net (fo=266, routed)         0.309     5.621    u_mut/gen_iterative.q_reg_reg[3]_i_1_n_4
+    SLICE_X59Y72         LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.123     5.744 r  u_mut/gen_iterative.r_reg[24]_i_4/O
+                         net (fo=4, routed)           0.265     6.009    u_mut/gen_iterative.r_reg[24]_i_4_n_0
+    SLICE_X60Y80         LUT6 (Prop_H6LUT_SLICEL_I5_O)
+                                                      0.099     6.108 r  u_mut/gen_iterative.q_reg[2]_i_36/O
+                         net (fo=1, routed)           0.218     6.326    u_mut/gen_iterative.q_reg[2]_i_36_n_0
+    SLICE_X60Y74         CARRY8 (Prop_CARRY8_SLICEL_DI[2]_CO[7])
+                                                      0.105     6.431 r  u_mut/gen_iterative.q_reg_reg[2]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     6.457    u_mut/gen_iterative.q_reg_reg[2]_i_10_n_0
+    SLICE_X60Y75         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     6.472 r  u_mut/gen_iterative.q_reg_reg[2]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     6.498    u_mut/gen_iterative.q_reg_reg[2]_i_2_n_0
+    SLICE_X60Y76         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     6.565 r  u_mut/gen_iterative.q_reg_reg[2]_i_1/CO[3]
+                         net (fo=166, routed)         0.374     6.940    u_mut/gen_iterative.q_reg_reg[2]_i_1_n_4
+    SLICE_X60Y67         LUT5 (Prop_H6LUT_SLICEL_I4_O)
+                                                      0.099     7.039 r  u_mut/gen_iterative.r_reg[18]_i_8/O
+                         net (fo=6, routed)           0.534     7.573    u_mut/gen_iterative.r_reg[18]_i_8_n_0
+    SLICE_X63Y71         CARRY8 (Prop_CARRY8_SLICEM_DI[4]_CO[7])
+                                                      0.093     7.666 r  u_mut/gen_iterative.r_reg_reg[18]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.692    u_mut/gen_iterative.r_reg_reg[18]_i_4_n_0
+    SLICE_X63Y72         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     7.707 r  u_mut/gen_iterative.r_reg_reg[26]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.733    u_mut/gen_iterative.r_reg_reg[26]_i_4_n_0
+    SLICE_X63Y73         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     7.748 r  u_mut/gen_iterative.r_reg_reg[34]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.774    u_mut/gen_iterative.r_reg_reg[34]_i_4_n_0
+    SLICE_X63Y74         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     7.789 r  u_mut/gen_iterative.r_reg_reg[42]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.815    u_mut/gen_iterative.r_reg_reg[42]_i_4_n_0
+    SLICE_X63Y75         CARRY8 (Prop_CARRY8_SLICEM_CI_O[1])
+                                                      0.076     7.891 r  u_mut/gen_iterative.r_reg_reg[50]_i_4/O[1]
+                         net (fo=2, routed)           0.194     8.085    u_mut/gen_iterative.r_reg_reg[50]_i_4_n_14
+    SLICE_X62Y74         LUT5 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.124     8.209 r  u_mut/gen_iterative.r_reg[44]_i_3/O
+                         net (fo=4, routed)           0.128     8.337    u_mut/gen_iterative.r[42]
+    SLICE_X62Y72         LUT6 (Prop_H6LUT_SLICEL_I5_O)
+                                                      0.150     8.487 r  u_mut/gen_iterative.q_reg[0]_i_13/O
+                         net (fo=1, routed)           0.258     8.745    u_mut/gen_iterative.q_reg[0]_i_13_n_0
+    SLICE_X64Y72         CARRY8 (Prop_CARRY8_SLICEM_DI[5]_CO[7])
+                                                      0.088     8.833 r  u_mut/gen_iterative.q_reg_reg[0]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     8.859    u_mut/gen_iterative.q_reg_reg[0]_i_2_n_0
+    SLICE_X64Y73         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.067     8.926 r  u_mut/gen_iterative.q_reg_reg[0]_i_1/CO[3]
+                         net (fo=55, routed)          0.462     9.388    u_mut/gen_iterative.r1
+    SLICE_X55Y67         LUT5 (Prop_B6LUT_SLICEL_I1_O)
+                                                      0.090     9.478 r  u_mut/gen_iterative.r_reg[5]_i_2/O
+                         net (fo=1, routed)           0.045     9.523    u_mut/gen_iterative.r__0__0[4]
+    SLICE_X55Y67         LUT5 (Prop_H5LUT_SLICEL_I4_O)
+                                                      0.109     9.632 r  u_mut/gen_iterative.r_reg[5]_i_1/O
+                         net (fo=1, routed)           0.015     9.647    u_mut/gen_iterative.r_reg[5]_i_1_n_0
+    SLICE_X55Y67         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[5]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.300     8.300 r  <hidden>
+                                                      0.000     8.300 r  clk
+                         net (fo=641, unset)          0.020     8.320    u_mut/clk
+    SLICE_X55Y67         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[5]/C
+                         clock pessimism              0.000     8.320    <hidden>
+                         clock uncertainty           -0.035     8.285    <hidden>
+    SLICE_X55Y67         FDRE (Setup_HFF2_SLICEL_C_D)
+                                                      0.025     8.310    u_mut/gen_iterative.r_reg_reg[5]
+  -------------------------------------------------------------------
+                         required time                          8.310    <hidden>
+                         arrival time                          -9.647    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 -1.337    <hidden>
+
+Slack (VIOLATED) :        -1.333ns  (required time - arrival time)
+  Source:                 u_mut/gen_iterative.r_reg_reg[8]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.150ns period=8.300ns})
+  Destination:            u_mut/gen_iterative.r_reg_reg[27]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.150ns period=8.300ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.300ns  (clk rise@8.300ns - clk rise@0.000ns)
+  Data Path Delay:        9.613ns  (logic 3.422ns (35.598%)  route 6.191ns (64.402%))
+  Logic Levels:           42  (CARRY8=27 LUT3=2 LUT4=3 LUT5=5 LUT6=5)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 8.320 - 8.300 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=641, unset)          0.030     0.030    u_mut/clk
+    SLICE_X56Y65         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[8]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X56Y65         FDRE (Prop_EFF2_SLICEM_C_Q)
+                                                      0.079     0.109 r  u_mut/gen_iterative.r_reg_reg[8]/Q
+                         net (fo=11, routed)          0.264     0.373    u_mut/gen_iterative.r_reg[8]
+    SLICE_X57Y67         LUT4 (Prop_E6LUT_SLICEM_I0_O)
+                                                      0.124     0.497 r  u_mut/gen_iterative.q_reg[7]_i_55/O
+                         net (fo=1, routed)           0.014     0.511    u_mut/gen_iterative.q_reg[7]_i_55_n_0
+    SLICE_X57Y67         CARRY8 (Prop_CARRY8_SLICEM_S[4]_CO[7])
+                                                      0.156     0.667 r  u_mut/gen_iterative.q_reg_reg[7]_i_27/CO[7]
+                         net (fo=1, routed)           0.026     0.693    u_mut/gen_iterative.q_reg_reg[7]_i_27_n_0
+    SLICE_X57Y68         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     0.708 r  u_mut/gen_iterative.q_reg_reg[7]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     0.734    u_mut/gen_iterative.q_reg_reg[7]_i_10_n_0
+    SLICE_X57Y69         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     0.749 r  u_mut/gen_iterative.q_reg_reg[7]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     0.775    u_mut/gen_iterative.q_reg_reg[7]_i_2_n_0
+    SLICE_X57Y70         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.067     0.842 r  u_mut/gen_iterative.q_reg_reg[7]_i_1/CO[3]
+                         net (fo=337, routed)         0.352     1.194    u_mut/gen_iterative.q_reg_reg[7]_i_1_n_4
+    SLICE_X58Y65         LUT3 (Prop_A6LUT_SLICEL_I2_O)
+                                                      0.090     1.284 r  u_mut/gen_iterative.q_reg[6]_i_115/O
+                         net (fo=2, routed)           0.045     1.329    u_mut/gen_iterative.r2[9]
+    SLICE_X58Y65         LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.090     1.419 r  u_mut/gen_iterative.q_reg[6]_i_75/O
+                         net (fo=1, routed)           0.319     1.738    u_mut/gen_iterative.q_reg[6]_i_75_n_0
+    SLICE_X58Y68         CARRY8 (Prop_CARRY8_SLICEL_DI[4]_CO[7])
+                                                      0.091     1.829 r  u_mut/gen_iterative.q_reg_reg[6]_i_31/CO[7]
+                         net (fo=1, routed)           0.026     1.855    u_mut/gen_iterative.q_reg_reg[6]_i_31_n_0
+    SLICE_X58Y69         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.870 r  u_mut/gen_iterative.q_reg_reg[6]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     1.896    u_mut/gen_iterative.q_reg_reg[6]_i_10_n_0
+    SLICE_X58Y70         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.911 r  u_mut/gen_iterative.q_reg_reg[6]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     1.937    u_mut/gen_iterative.q_reg_reg[6]_i_2_n_0
+    SLICE_X58Y71         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     2.004 r  u_mut/gen_iterative.q_reg_reg[6]_i_1/CO[3]
+                         net (fo=160, routed)         0.360     2.364    u_mut/gen_iterative.q_reg_reg[6]_i_1_n_4
+    SLICE_X57Y71         LUT5 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.150     2.514 r  u_mut/gen_iterative.q_reg[5]_i_98/O
+                         net (fo=9, routed)           0.295     2.809    u_mut/gen_iterative.q_reg[5]_i_98_n_0
+    SLICE_X55Y77         LUT4 (Prop_E6LUT_SLICEL_I2_O)
+                                                      0.090     2.899 r  u_mut/gen_iterative.q_reg[5]_i_46/O
+                         net (fo=1, routed)           0.007     2.906    u_mut/gen_iterative.q_reg[5]_i_46_n_0
+    SLICE_X55Y77         CARRY8 (Prop_CARRY8_SLICEL_S[4]_CO[7])
+                                                      0.153     3.059 r  u_mut/gen_iterative.q_reg_reg[5]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     3.085    u_mut/gen_iterative.q_reg_reg[5]_i_10_n_0
+    SLICE_X55Y78         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.100 r  u_mut/gen_iterative.q_reg_reg[5]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.126    u_mut/gen_iterative.q_reg_reg[5]_i_2_n_0
+    SLICE_X55Y79         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     3.193 r  u_mut/gen_iterative.q_reg_reg[5]_i_1/CO[3]
+                         net (fo=385, routed)         0.292     3.485    u_mut/gen_iterative.q_reg_reg[5]_i_1_n_4
+    SLICE_X57Y79         LUT3 (Prop_C6LUT_SLICEM_I2_O)
+                                                      0.037     3.522 r  u_mut/gen_iterative.q_reg[4]_i_95/O
+                         net (fo=2, routed)           0.147     3.669    u_mut/gen_iterative.q_reg[4]_i_95_n_0
+    SLICE_X58Y81         LUT6 (Prop_D6LUT_SLICEL_I5_O)
+                                                      0.099     3.768 r  u_mut/gen_iterative.q_reg[4]_i_39/O
+                         net (fo=1, routed)           0.216     3.984    u_mut/gen_iterative.q_reg[4]_i_39_n_0
+    SLICE_X58Y78         CARRY8 (Prop_CARRY8_SLICEL_DI[1]_CO[7])
+                                                      0.117     4.101 r  u_mut/gen_iterative.q_reg_reg[4]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     4.127    u_mut/gen_iterative.q_reg_reg[4]_i_10_n_0
+    SLICE_X58Y79         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     4.142 r  u_mut/gen_iterative.q_reg_reg[4]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     4.168    u_mut/gen_iterative.q_reg_reg[4]_i_2_n_0
+    SLICE_X58Y80         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     4.235 r  u_mut/gen_iterative.q_reg_reg[4]_i_1/CO[3]
+                         net (fo=162, routed)         0.279     4.514    u_mut/gen_iterative.q_reg_reg[4]_i_1_n_4
+    SLICE_X58Y75         LUT5 (Prop_F6LUT_SLICEL_I4_O)
+                                                      0.148     4.662 r  u_mut/gen_iterative.r_reg[28]_i_10/O
+                         net (fo=8, routed)           0.223     4.885    u_mut/gen_iterative.r_reg[28]_i_10_n_0
+    SLICE_X59Y75         LUT4 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.098     4.983 r  u_mut/gen_iterative.q_reg[3]_i_48/O
+                         net (fo=1, routed)           0.009     4.992    u_mut/gen_iterative.q_reg[3]_i_48_n_0
+    SLICE_X59Y75         CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     5.178 r  u_mut/gen_iterative.q_reg_reg[3]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     5.204    u_mut/gen_iterative.q_reg_reg[3]_i_10_n_0
+    SLICE_X59Y76         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     5.219 r  u_mut/gen_iterative.q_reg_reg[3]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     5.245    u_mut/gen_iterative.q_reg_reg[3]_i_2_n_0
+    SLICE_X59Y77         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     5.312 r  u_mut/gen_iterative.q_reg_reg[3]_i_1/CO[3]
+                         net (fo=266, routed)         0.309     5.621    u_mut/gen_iterative.q_reg_reg[3]_i_1_n_4
+    SLICE_X59Y72         LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.123     5.744 r  u_mut/gen_iterative.r_reg[24]_i_4/O
+                         net (fo=4, routed)           0.265     6.009    u_mut/gen_iterative.r_reg[24]_i_4_n_0
+    SLICE_X60Y80         LUT6 (Prop_H6LUT_SLICEL_I5_O)
+                                                      0.099     6.108 r  u_mut/gen_iterative.q_reg[2]_i_36/O
+                         net (fo=1, routed)           0.218     6.326    u_mut/gen_iterative.q_reg[2]_i_36_n_0
+    SLICE_X60Y74         CARRY8 (Prop_CARRY8_SLICEL_DI[2]_CO[7])
+                                                      0.105     6.431 r  u_mut/gen_iterative.q_reg_reg[2]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     6.457    u_mut/gen_iterative.q_reg_reg[2]_i_10_n_0
+    SLICE_X60Y75         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     6.472 r  u_mut/gen_iterative.q_reg_reg[2]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     6.498    u_mut/gen_iterative.q_reg_reg[2]_i_2_n_0
+    SLICE_X60Y76         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     6.565 r  u_mut/gen_iterative.q_reg_reg[2]_i_1/CO[3]
+                         net (fo=166, routed)         0.374     6.940    u_mut/gen_iterative.q_reg_reg[2]_i_1_n_4
+    SLICE_X60Y67         LUT5 (Prop_H6LUT_SLICEL_I4_O)
+                                                      0.099     7.039 r  u_mut/gen_iterative.r_reg[18]_i_8/O
+                         net (fo=6, routed)           0.534     7.573    u_mut/gen_iterative.r_reg[18]_i_8_n_0
+    SLICE_X63Y71         CARRY8 (Prop_CARRY8_SLICEM_DI[4]_CO[7])
+                                                      0.093     7.666 r  u_mut/gen_iterative.r_reg_reg[18]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.692    u_mut/gen_iterative.r_reg_reg[18]_i_4_n_0
+    SLICE_X63Y72         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     7.707 r  u_mut/gen_iterative.r_reg_reg[26]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.733    u_mut/gen_iterative.r_reg_reg[26]_i_4_n_0
+    SLICE_X63Y73         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     7.748 r  u_mut/gen_iterative.r_reg_reg[34]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.774    u_mut/gen_iterative.r_reg_reg[34]_i_4_n_0
+    SLICE_X63Y74         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     7.789 r  u_mut/gen_iterative.r_reg_reg[42]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.815    u_mut/gen_iterative.r_reg_reg[42]_i_4_n_0
+    SLICE_X63Y75         CARRY8 (Prop_CARRY8_SLICEM_CI_O[1])
+                                                      0.076     7.891 r  u_mut/gen_iterative.r_reg_reg[50]_i_4/O[1]
+                         net (fo=2, routed)           0.194     8.085    u_mut/gen_iterative.r_reg_reg[50]_i_4_n_14
+    SLICE_X62Y74         LUT5 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.124     8.209 r  u_mut/gen_iterative.r_reg[44]_i_3/O
+                         net (fo=4, routed)           0.128     8.337    u_mut/gen_iterative.r[42]
+    SLICE_X62Y72         LUT6 (Prop_H6LUT_SLICEL_I5_O)
+                                                      0.150     8.487 r  u_mut/gen_iterative.q_reg[0]_i_13/O
+                         net (fo=1, routed)           0.258     8.745    u_mut/gen_iterative.q_reg[0]_i_13_n_0
+    SLICE_X64Y72         CARRY8 (Prop_CARRY8_SLICEM_DI[5]_CO[7])
+                                                      0.088     8.833 r  u_mut/gen_iterative.q_reg_reg[0]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     8.859    u_mut/gen_iterative.q_reg_reg[0]_i_2_n_0
+    SLICE_X64Y73         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.067     8.926 r  u_mut/gen_iterative.q_reg_reg[0]_i_1/CO[3]
+                         net (fo=55, routed)          0.548     9.474    u_mut/gen_iterative.r1
+    SLICE_X59Y69         LUT5 (Prop_E6LUT_SLICEL_I3_O)
+                                                      0.123     9.597 r  u_mut/gen_iterative.r_reg[27]_i_1/O
+                         net (fo=1, routed)           0.046     9.643    u_mut/gen_iterative.r_reg[27]_i_1_n_0
+    SLICE_X59Y69         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[27]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.300     8.300 r  <hidden>
+                                                      0.000     8.300 r  clk
+                         net (fo=641, unset)          0.020     8.320    u_mut/clk
+    SLICE_X59Y69         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[27]/C
+                         clock pessimism              0.000     8.320    <hidden>
+                         clock uncertainty           -0.035     8.285    <hidden>
+    SLICE_X59Y69         FDRE (Setup_EFF_SLICEL_C_D)
+                                                      0.025     8.310    u_mut/gen_iterative.r_reg_reg[27]
+  -------------------------------------------------------------------
+                         required time                          8.310    <hidden>
+                         arrival time                          -9.643    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 -1.333    <hidden>
+
+Slack (VIOLATED) :        -1.331ns  (required time - arrival time)
+  Source:                 u_mut/gen_iterative.r_reg_reg[8]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.150ns period=8.300ns})
+  Destination:            u_mut/gen_iterative.r_reg_reg[32]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.150ns period=8.300ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.300ns  (clk rise@8.300ns - clk rise@0.000ns)
+  Data Path Delay:        9.612ns  (logic 3.337ns (34.717%)  route 6.275ns (65.283%))
+  Logic Levels:           42  (CARRY8=27 LUT3=2 LUT4=3 LUT5=5 LUT6=5)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 8.321 - 8.300 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=641, unset)          0.030     0.030    u_mut/clk
+    SLICE_X56Y65         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[8]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X56Y65         FDRE (Prop_EFF2_SLICEM_C_Q)
+                                                      0.079     0.109 r  u_mut/gen_iterative.r_reg_reg[8]/Q
+                         net (fo=11, routed)          0.264     0.373    u_mut/gen_iterative.r_reg[8]
+    SLICE_X57Y67         LUT4 (Prop_E6LUT_SLICEM_I0_O)
+                                                      0.124     0.497 r  u_mut/gen_iterative.q_reg[7]_i_55/O
+                         net (fo=1, routed)           0.014     0.511    u_mut/gen_iterative.q_reg[7]_i_55_n_0
+    SLICE_X57Y67         CARRY8 (Prop_CARRY8_SLICEM_S[4]_CO[7])
+                                                      0.156     0.667 r  u_mut/gen_iterative.q_reg_reg[7]_i_27/CO[7]
+                         net (fo=1, routed)           0.026     0.693    u_mut/gen_iterative.q_reg_reg[7]_i_27_n_0
+    SLICE_X57Y68         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     0.708 r  u_mut/gen_iterative.q_reg_reg[7]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     0.734    u_mut/gen_iterative.q_reg_reg[7]_i_10_n_0
+    SLICE_X57Y69         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     0.749 r  u_mut/gen_iterative.q_reg_reg[7]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     0.775    u_mut/gen_iterative.q_reg_reg[7]_i_2_n_0
+    SLICE_X57Y70         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.067     0.842 r  u_mut/gen_iterative.q_reg_reg[7]_i_1/CO[3]
+                         net (fo=337, routed)         0.352     1.194    u_mut/gen_iterative.q_reg_reg[7]_i_1_n_4
+    SLICE_X58Y65         LUT3 (Prop_A6LUT_SLICEL_I2_O)
+                                                      0.090     1.284 r  u_mut/gen_iterative.q_reg[6]_i_115/O
+                         net (fo=2, routed)           0.045     1.329    u_mut/gen_iterative.r2[9]
+    SLICE_X58Y65         LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.090     1.419 r  u_mut/gen_iterative.q_reg[6]_i_75/O
+                         net (fo=1, routed)           0.319     1.738    u_mut/gen_iterative.q_reg[6]_i_75_n_0
+    SLICE_X58Y68         CARRY8 (Prop_CARRY8_SLICEL_DI[4]_CO[7])
+                                                      0.091     1.829 r  u_mut/gen_iterative.q_reg_reg[6]_i_31/CO[7]
+                         net (fo=1, routed)           0.026     1.855    u_mut/gen_iterative.q_reg_reg[6]_i_31_n_0
+    SLICE_X58Y69         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.870 r  u_mut/gen_iterative.q_reg_reg[6]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     1.896    u_mut/gen_iterative.q_reg_reg[6]_i_10_n_0
+    SLICE_X58Y70         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.911 r  u_mut/gen_iterative.q_reg_reg[6]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     1.937    u_mut/gen_iterative.q_reg_reg[6]_i_2_n_0
+    SLICE_X58Y71         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     2.004 r  u_mut/gen_iterative.q_reg_reg[6]_i_1/CO[3]
+                         net (fo=160, routed)         0.360     2.364    u_mut/gen_iterative.q_reg_reg[6]_i_1_n_4
+    SLICE_X57Y71         LUT5 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.150     2.514 r  u_mut/gen_iterative.q_reg[5]_i_98/O
+                         net (fo=9, routed)           0.295     2.809    u_mut/gen_iterative.q_reg[5]_i_98_n_0
+    SLICE_X55Y77         LUT4 (Prop_E6LUT_SLICEL_I2_O)
+                                                      0.090     2.899 r  u_mut/gen_iterative.q_reg[5]_i_46/O
+                         net (fo=1, routed)           0.007     2.906    u_mut/gen_iterative.q_reg[5]_i_46_n_0
+    SLICE_X55Y77         CARRY8 (Prop_CARRY8_SLICEL_S[4]_CO[7])
+                                                      0.153     3.059 r  u_mut/gen_iterative.q_reg_reg[5]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     3.085    u_mut/gen_iterative.q_reg_reg[5]_i_10_n_0
+    SLICE_X55Y78         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.100 r  u_mut/gen_iterative.q_reg_reg[5]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.126    u_mut/gen_iterative.q_reg_reg[5]_i_2_n_0
+    SLICE_X55Y79         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     3.193 r  u_mut/gen_iterative.q_reg_reg[5]_i_1/CO[3]
+                         net (fo=385, routed)         0.292     3.485    u_mut/gen_iterative.q_reg_reg[5]_i_1_n_4
+    SLICE_X57Y79         LUT3 (Prop_C6LUT_SLICEM_I2_O)
+                                                      0.037     3.522 r  u_mut/gen_iterative.q_reg[4]_i_95/O
+                         net (fo=2, routed)           0.147     3.669    u_mut/gen_iterative.q_reg[4]_i_95_n_0
+    SLICE_X58Y81         LUT6 (Prop_D6LUT_SLICEL_I5_O)
+                                                      0.099     3.768 r  u_mut/gen_iterative.q_reg[4]_i_39/O
+                         net (fo=1, routed)           0.216     3.984    u_mut/gen_iterative.q_reg[4]_i_39_n_0
+    SLICE_X58Y78         CARRY8 (Prop_CARRY8_SLICEL_DI[1]_CO[7])
+                                                      0.117     4.101 r  u_mut/gen_iterative.q_reg_reg[4]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     4.127    u_mut/gen_iterative.q_reg_reg[4]_i_10_n_0
+    SLICE_X58Y79         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     4.142 r  u_mut/gen_iterative.q_reg_reg[4]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     4.168    u_mut/gen_iterative.q_reg_reg[4]_i_2_n_0
+    SLICE_X58Y80         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     4.235 r  u_mut/gen_iterative.q_reg_reg[4]_i_1/CO[3]
+                         net (fo=162, routed)         0.279     4.514    u_mut/gen_iterative.q_reg_reg[4]_i_1_n_4
+    SLICE_X58Y75         LUT5 (Prop_F6LUT_SLICEL_I4_O)
+                                                      0.148     4.662 r  u_mut/gen_iterative.r_reg[28]_i_10/O
+                         net (fo=8, routed)           0.223     4.885    u_mut/gen_iterative.r_reg[28]_i_10_n_0
+    SLICE_X59Y75         LUT4 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.098     4.983 r  u_mut/gen_iterative.q_reg[3]_i_48/O
+                         net (fo=1, routed)           0.009     4.992    u_mut/gen_iterative.q_reg[3]_i_48_n_0
+    SLICE_X59Y75         CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     5.178 r  u_mut/gen_iterative.q_reg_reg[3]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     5.204    u_mut/gen_iterative.q_reg_reg[3]_i_10_n_0
+    SLICE_X59Y76         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     5.219 r  u_mut/gen_iterative.q_reg_reg[3]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     5.245    u_mut/gen_iterative.q_reg_reg[3]_i_2_n_0
+    SLICE_X59Y77         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     5.312 r  u_mut/gen_iterative.q_reg_reg[3]_i_1/CO[3]
+                         net (fo=266, routed)         0.309     5.621    u_mut/gen_iterative.q_reg_reg[3]_i_1_n_4
+    SLICE_X59Y72         LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.123     5.744 r  u_mut/gen_iterative.r_reg[24]_i_4/O
+                         net (fo=4, routed)           0.265     6.009    u_mut/gen_iterative.r_reg[24]_i_4_n_0
+    SLICE_X60Y80         LUT6 (Prop_H6LUT_SLICEL_I5_O)
+                                                      0.099     6.108 r  u_mut/gen_iterative.q_reg[2]_i_36/O
+                         net (fo=1, routed)           0.218     6.326    u_mut/gen_iterative.q_reg[2]_i_36_n_0
+    SLICE_X60Y74         CARRY8 (Prop_CARRY8_SLICEL_DI[2]_CO[7])
+                                                      0.105     6.431 r  u_mut/gen_iterative.q_reg_reg[2]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     6.457    u_mut/gen_iterative.q_reg_reg[2]_i_10_n_0
+    SLICE_X60Y75         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     6.472 r  u_mut/gen_iterative.q_reg_reg[2]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     6.498    u_mut/gen_iterative.q_reg_reg[2]_i_2_n_0
+    SLICE_X60Y76         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     6.565 r  u_mut/gen_iterative.q_reg_reg[2]_i_1/CO[3]
+                         net (fo=166, routed)         0.374     6.940    u_mut/gen_iterative.q_reg_reg[2]_i_1_n_4
+    SLICE_X60Y67         LUT5 (Prop_H6LUT_SLICEL_I4_O)
+                                                      0.099     7.039 r  u_mut/gen_iterative.r_reg[18]_i_8/O
+                         net (fo=6, routed)           0.534     7.573    u_mut/gen_iterative.r_reg[18]_i_8_n_0
+    SLICE_X63Y71         CARRY8 (Prop_CARRY8_SLICEM_DI[4]_CO[7])
+                                                      0.093     7.666 r  u_mut/gen_iterative.r_reg_reg[18]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.692    u_mut/gen_iterative.r_reg_reg[18]_i_4_n_0
+    SLICE_X63Y72         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     7.707 r  u_mut/gen_iterative.r_reg_reg[26]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.733    u_mut/gen_iterative.r_reg_reg[26]_i_4_n_0
+    SLICE_X63Y73         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     7.748 r  u_mut/gen_iterative.r_reg_reg[34]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.774    u_mut/gen_iterative.r_reg_reg[34]_i_4_n_0
+    SLICE_X63Y74         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     7.789 r  u_mut/gen_iterative.r_reg_reg[42]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.815    u_mut/gen_iterative.r_reg_reg[42]_i_4_n_0
+    SLICE_X63Y75         CARRY8 (Prop_CARRY8_SLICEM_CI_O[1])
+                                                      0.076     7.891 r  u_mut/gen_iterative.r_reg_reg[50]_i_4/O[1]
+                         net (fo=2, routed)           0.194     8.085    u_mut/gen_iterative.r_reg_reg[50]_i_4_n_14
+    SLICE_X62Y74         LUT5 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.124     8.209 r  u_mut/gen_iterative.r_reg[44]_i_3/O
+                         net (fo=4, routed)           0.128     8.337    u_mut/gen_iterative.r[42]
+    SLICE_X62Y72         LUT6 (Prop_H6LUT_SLICEL_I5_O)
+                                                      0.150     8.487 r  u_mut/gen_iterative.q_reg[0]_i_13/O
+                         net (fo=1, routed)           0.258     8.745    u_mut/gen_iterative.q_reg[0]_i_13_n_0
+    SLICE_X64Y72         CARRY8 (Prop_CARRY8_SLICEM_DI[5]_CO[7])
+                                                      0.088     8.833 r  u_mut/gen_iterative.q_reg_reg[0]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     8.859    u_mut/gen_iterative.q_reg_reg[0]_i_2_n_0
+    SLICE_X64Y73         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.067     8.926 r  u_mut/gen_iterative.q_reg_reg[0]_i_1/CO[3]
+                         net (fo=55, routed)          0.625     9.551    u_mut/gen_iterative.r1
+    SLICE_X57Y64         LUT5 (Prop_A6LUT_SLICEM_I3_O)
+                                                      0.038     9.589 r  u_mut/gen_iterative.r_reg[32]_i_1/O
+                         net (fo=1, routed)           0.053     9.642    u_mut/gen_iterative.r_reg[32]_i_1_n_0
+    SLICE_X57Y64         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[32]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.300     8.300 r  <hidden>
+                                                      0.000     8.300 r  clk
+                         net (fo=641, unset)          0.021     8.321    u_mut/clk
+    SLICE_X57Y64         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[32]/C
+                         clock pessimism              0.000     8.321    <hidden>
+                         clock uncertainty           -0.035     8.286    <hidden>
+    SLICE_X57Y64         FDRE (Setup_AFF_SLICEM_C_D)
+                                                      0.025     8.311    u_mut/gen_iterative.r_reg_reg[32]
+  -------------------------------------------------------------------
+                         required time                          8.311    <hidden>
+                         arrival time                          -9.642    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 -1.331    <hidden>
+
+Slack (VIOLATED) :        -1.327ns  (required time - arrival time)
+  Source:                 u_mut/gen_iterative.r_reg_reg[8]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.150ns period=8.300ns})
+  Destination:            u_mut/gen_iterative.r_reg_reg[20]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.150ns period=8.300ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.300ns  (clk rise@8.300ns - clk rise@0.000ns)
+  Data Path Delay:        9.606ns  (logic 3.350ns (34.873%)  route 6.256ns (65.127%))
+  Logic Levels:           42  (CARRY8=27 LUT3=2 LUT4=3 LUT5=5 LUT6=5)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 8.320 - 8.300 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=641, unset)          0.030     0.030    u_mut/clk
+    SLICE_X56Y65         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[8]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X56Y65         FDRE (Prop_EFF2_SLICEM_C_Q)
+                                                      0.079     0.109 r  u_mut/gen_iterative.r_reg_reg[8]/Q
+                         net (fo=11, routed)          0.264     0.373    u_mut/gen_iterative.r_reg[8]
+    SLICE_X57Y67         LUT4 (Prop_E6LUT_SLICEM_I0_O)
+                                                      0.124     0.497 r  u_mut/gen_iterative.q_reg[7]_i_55/O
+                         net (fo=1, routed)           0.014     0.511    u_mut/gen_iterative.q_reg[7]_i_55_n_0
+    SLICE_X57Y67         CARRY8 (Prop_CARRY8_SLICEM_S[4]_CO[7])
+                                                      0.156     0.667 r  u_mut/gen_iterative.q_reg_reg[7]_i_27/CO[7]
+                         net (fo=1, routed)           0.026     0.693    u_mut/gen_iterative.q_reg_reg[7]_i_27_n_0
+    SLICE_X57Y68         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     0.708 r  u_mut/gen_iterative.q_reg_reg[7]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     0.734    u_mut/gen_iterative.q_reg_reg[7]_i_10_n_0
+    SLICE_X57Y69         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     0.749 r  u_mut/gen_iterative.q_reg_reg[7]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     0.775    u_mut/gen_iterative.q_reg_reg[7]_i_2_n_0
+    SLICE_X57Y70         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.067     0.842 r  u_mut/gen_iterative.q_reg_reg[7]_i_1/CO[3]
+                         net (fo=337, routed)         0.352     1.194    u_mut/gen_iterative.q_reg_reg[7]_i_1_n_4
+    SLICE_X58Y65         LUT3 (Prop_A6LUT_SLICEL_I2_O)
+                                                      0.090     1.284 r  u_mut/gen_iterative.q_reg[6]_i_115/O
+                         net (fo=2, routed)           0.045     1.329    u_mut/gen_iterative.r2[9]
+    SLICE_X58Y65         LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.090     1.419 r  u_mut/gen_iterative.q_reg[6]_i_75/O
+                         net (fo=1, routed)           0.319     1.738    u_mut/gen_iterative.q_reg[6]_i_75_n_0
+    SLICE_X58Y68         CARRY8 (Prop_CARRY8_SLICEL_DI[4]_CO[7])
+                                                      0.091     1.829 r  u_mut/gen_iterative.q_reg_reg[6]_i_31/CO[7]
+                         net (fo=1, routed)           0.026     1.855    u_mut/gen_iterative.q_reg_reg[6]_i_31_n_0
+    SLICE_X58Y69         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.870 r  u_mut/gen_iterative.q_reg_reg[6]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     1.896    u_mut/gen_iterative.q_reg_reg[6]_i_10_n_0
+    SLICE_X58Y70         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.911 r  u_mut/gen_iterative.q_reg_reg[6]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     1.937    u_mut/gen_iterative.q_reg_reg[6]_i_2_n_0
+    SLICE_X58Y71         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     2.004 r  u_mut/gen_iterative.q_reg_reg[6]_i_1/CO[3]
+                         net (fo=160, routed)         0.360     2.364    u_mut/gen_iterative.q_reg_reg[6]_i_1_n_4
+    SLICE_X57Y71         LUT5 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.150     2.514 r  u_mut/gen_iterative.q_reg[5]_i_98/O
+                         net (fo=9, routed)           0.295     2.809    u_mut/gen_iterative.q_reg[5]_i_98_n_0
+    SLICE_X55Y77         LUT4 (Prop_E6LUT_SLICEL_I2_O)
+                                                      0.090     2.899 r  u_mut/gen_iterative.q_reg[5]_i_46/O
+                         net (fo=1, routed)           0.007     2.906    u_mut/gen_iterative.q_reg[5]_i_46_n_0
+    SLICE_X55Y77         CARRY8 (Prop_CARRY8_SLICEL_S[4]_CO[7])
+                                                      0.153     3.059 r  u_mut/gen_iterative.q_reg_reg[5]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     3.085    u_mut/gen_iterative.q_reg_reg[5]_i_10_n_0
+    SLICE_X55Y78         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.100 r  u_mut/gen_iterative.q_reg_reg[5]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.126    u_mut/gen_iterative.q_reg_reg[5]_i_2_n_0
+    SLICE_X55Y79         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     3.193 r  u_mut/gen_iterative.q_reg_reg[5]_i_1/CO[3]
+                         net (fo=385, routed)         0.292     3.485    u_mut/gen_iterative.q_reg_reg[5]_i_1_n_4
+    SLICE_X57Y79         LUT3 (Prop_C6LUT_SLICEM_I2_O)
+                                                      0.037     3.522 r  u_mut/gen_iterative.q_reg[4]_i_95/O
+                         net (fo=2, routed)           0.147     3.669    u_mut/gen_iterative.q_reg[4]_i_95_n_0
+    SLICE_X58Y81         LUT6 (Prop_D6LUT_SLICEL_I5_O)
+                                                      0.099     3.768 r  u_mut/gen_iterative.q_reg[4]_i_39/O
+                         net (fo=1, routed)           0.216     3.984    u_mut/gen_iterative.q_reg[4]_i_39_n_0
+    SLICE_X58Y78         CARRY8 (Prop_CARRY8_SLICEL_DI[1]_CO[7])
+                                                      0.117     4.101 r  u_mut/gen_iterative.q_reg_reg[4]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     4.127    u_mut/gen_iterative.q_reg_reg[4]_i_10_n_0
+    SLICE_X58Y79         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     4.142 r  u_mut/gen_iterative.q_reg_reg[4]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     4.168    u_mut/gen_iterative.q_reg_reg[4]_i_2_n_0
+    SLICE_X58Y80         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     4.235 r  u_mut/gen_iterative.q_reg_reg[4]_i_1/CO[3]
+                         net (fo=162, routed)         0.279     4.514    u_mut/gen_iterative.q_reg_reg[4]_i_1_n_4
+    SLICE_X58Y75         LUT5 (Prop_F6LUT_SLICEL_I4_O)
+                                                      0.148     4.662 r  u_mut/gen_iterative.r_reg[28]_i_10/O
+                         net (fo=8, routed)           0.223     4.885    u_mut/gen_iterative.r_reg[28]_i_10_n_0
+    SLICE_X59Y75         LUT4 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.098     4.983 r  u_mut/gen_iterative.q_reg[3]_i_48/O
+                         net (fo=1, routed)           0.009     4.992    u_mut/gen_iterative.q_reg[3]_i_48_n_0
+    SLICE_X59Y75         CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     5.178 r  u_mut/gen_iterative.q_reg_reg[3]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     5.204    u_mut/gen_iterative.q_reg_reg[3]_i_10_n_0
+    SLICE_X59Y76         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     5.219 r  u_mut/gen_iterative.q_reg_reg[3]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     5.245    u_mut/gen_iterative.q_reg_reg[3]_i_2_n_0
+    SLICE_X59Y77         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     5.312 r  u_mut/gen_iterative.q_reg_reg[3]_i_1/CO[3]
+                         net (fo=266, routed)         0.309     5.621    u_mut/gen_iterative.q_reg_reg[3]_i_1_n_4
+    SLICE_X59Y72         LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.123     5.744 r  u_mut/gen_iterative.r_reg[24]_i_4/O
+                         net (fo=4, routed)           0.265     6.009    u_mut/gen_iterative.r_reg[24]_i_4_n_0
+    SLICE_X60Y80         LUT6 (Prop_H6LUT_SLICEL_I5_O)
+                                                      0.099     6.108 r  u_mut/gen_iterative.q_reg[2]_i_36/O
+                         net (fo=1, routed)           0.218     6.326    u_mut/gen_iterative.q_reg[2]_i_36_n_0
+    SLICE_X60Y74         CARRY8 (Prop_CARRY8_SLICEL_DI[2]_CO[7])
+                                                      0.105     6.431 r  u_mut/gen_iterative.q_reg_reg[2]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     6.457    u_mut/gen_iterative.q_reg_reg[2]_i_10_n_0
+    SLICE_X60Y75         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     6.472 r  u_mut/gen_iterative.q_reg_reg[2]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     6.498    u_mut/gen_iterative.q_reg_reg[2]_i_2_n_0
+    SLICE_X60Y76         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     6.565 r  u_mut/gen_iterative.q_reg_reg[2]_i_1/CO[3]
+                         net (fo=166, routed)         0.374     6.940    u_mut/gen_iterative.q_reg_reg[2]_i_1_n_4
+    SLICE_X60Y67         LUT5 (Prop_H6LUT_SLICEL_I4_O)
+                                                      0.099     7.039 r  u_mut/gen_iterative.r_reg[18]_i_8/O
+                         net (fo=6, routed)           0.534     7.573    u_mut/gen_iterative.r_reg[18]_i_8_n_0
+    SLICE_X63Y71         CARRY8 (Prop_CARRY8_SLICEM_DI[4]_CO[7])
+                                                      0.093     7.666 r  u_mut/gen_iterative.r_reg_reg[18]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.692    u_mut/gen_iterative.r_reg_reg[18]_i_4_n_0
+    SLICE_X63Y72         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     7.707 r  u_mut/gen_iterative.r_reg_reg[26]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.733    u_mut/gen_iterative.r_reg_reg[26]_i_4_n_0
+    SLICE_X63Y73         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     7.748 r  u_mut/gen_iterative.r_reg_reg[34]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.774    u_mut/gen_iterative.r_reg_reg[34]_i_4_n_0
+    SLICE_X63Y74         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     7.789 r  u_mut/gen_iterative.r_reg_reg[42]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.815    u_mut/gen_iterative.r_reg_reg[42]_i_4_n_0
+    SLICE_X63Y75         CARRY8 (Prop_CARRY8_SLICEM_CI_O[1])
+                                                      0.076     7.891 r  u_mut/gen_iterative.r_reg_reg[50]_i_4/O[1]
+                         net (fo=2, routed)           0.194     8.085    u_mut/gen_iterative.r_reg_reg[50]_i_4_n_14
+    SLICE_X62Y74         LUT5 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.124     8.209 r  u_mut/gen_iterative.r_reg[44]_i_3/O
+                         net (fo=4, routed)           0.128     8.337    u_mut/gen_iterative.r[42]
+    SLICE_X62Y72         LUT6 (Prop_H6LUT_SLICEL_I5_O)
+                                                      0.150     8.487 r  u_mut/gen_iterative.q_reg[0]_i_13/O
+                         net (fo=1, routed)           0.258     8.745    u_mut/gen_iterative.q_reg[0]_i_13_n_0
+    SLICE_X64Y72         CARRY8 (Prop_CARRY8_SLICEM_DI[5]_CO[7])
+                                                      0.088     8.833 r  u_mut/gen_iterative.q_reg_reg[0]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     8.859    u_mut/gen_iterative.q_reg_reg[0]_i_2_n_0
+    SLICE_X64Y73         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.067     8.926 r  u_mut/gen_iterative.q_reg_reg[0]_i_1/CO[3]
+                         net (fo=55, routed)          0.608     9.534    u_mut/gen_iterative.r1
+    SLICE_X59Y68         LUT5 (Prop_H6LUT_SLICEL_I3_O)
+                                                      0.051     9.585 r  u_mut/gen_iterative.r_reg[20]_i_1/O
+                         net (fo=1, routed)           0.051     9.636    u_mut/gen_iterative.r_reg[20]_i_1_n_0
+    SLICE_X59Y68         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[20]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.300     8.300 r  <hidden>
+                                                      0.000     8.300 r  clk
+                         net (fo=641, unset)          0.020     8.320    u_mut/clk
+    SLICE_X59Y68         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[20]/C
+                         clock pessimism              0.000     8.320    <hidden>
+                         clock uncertainty           -0.035     8.285    <hidden>
+    SLICE_X59Y68         FDRE (Setup_HFF_SLICEL_C_D)
+                                                      0.025     8.310    u_mut/gen_iterative.r_reg_reg[20]
+  -------------------------------------------------------------------
+                         required time                          8.310    <hidden>
+                         arrival time                          -9.636    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 -1.327    <hidden>
+
+Slack (VIOLATED) :        -1.319ns  (required time - arrival time)
+  Source:                 u_mut/gen_iterative.r_reg_reg[8]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.150ns period=8.300ns})
+  Destination:            u_mut/gen_iterative.r_reg_reg[39]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.150ns period=8.300ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.300ns  (clk rise@8.300ns - clk rise@0.000ns)
+  Data Path Delay:        9.598ns  (logic 3.348ns (34.881%)  route 6.250ns (65.119%))
+  Logic Levels:           42  (CARRY8=27 LUT3=2 LUT4=3 LUT5=5 LUT6=5)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 8.320 - 8.300 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=641, unset)          0.030     0.030    u_mut/clk
+    SLICE_X56Y65         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[8]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X56Y65         FDRE (Prop_EFF2_SLICEM_C_Q)
+                                                      0.079     0.109 r  u_mut/gen_iterative.r_reg_reg[8]/Q
+                         net (fo=11, routed)          0.264     0.373    u_mut/gen_iterative.r_reg[8]
+    SLICE_X57Y67         LUT4 (Prop_E6LUT_SLICEM_I0_O)
+                                                      0.124     0.497 r  u_mut/gen_iterative.q_reg[7]_i_55/O
+                         net (fo=1, routed)           0.014     0.511    u_mut/gen_iterative.q_reg[7]_i_55_n_0
+    SLICE_X57Y67         CARRY8 (Prop_CARRY8_SLICEM_S[4]_CO[7])
+                                                      0.156     0.667 r  u_mut/gen_iterative.q_reg_reg[7]_i_27/CO[7]
+                         net (fo=1, routed)           0.026     0.693    u_mut/gen_iterative.q_reg_reg[7]_i_27_n_0
+    SLICE_X57Y68         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     0.708 r  u_mut/gen_iterative.q_reg_reg[7]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     0.734    u_mut/gen_iterative.q_reg_reg[7]_i_10_n_0
+    SLICE_X57Y69         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     0.749 r  u_mut/gen_iterative.q_reg_reg[7]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     0.775    u_mut/gen_iterative.q_reg_reg[7]_i_2_n_0
+    SLICE_X57Y70         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.067     0.842 r  u_mut/gen_iterative.q_reg_reg[7]_i_1/CO[3]
+                         net (fo=337, routed)         0.352     1.194    u_mut/gen_iterative.q_reg_reg[7]_i_1_n_4
+    SLICE_X58Y65         LUT3 (Prop_A6LUT_SLICEL_I2_O)
+                                                      0.090     1.284 r  u_mut/gen_iterative.q_reg[6]_i_115/O
+                         net (fo=2, routed)           0.045     1.329    u_mut/gen_iterative.r2[9]
+    SLICE_X58Y65         LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.090     1.419 r  u_mut/gen_iterative.q_reg[6]_i_75/O
+                         net (fo=1, routed)           0.319     1.738    u_mut/gen_iterative.q_reg[6]_i_75_n_0
+    SLICE_X58Y68         CARRY8 (Prop_CARRY8_SLICEL_DI[4]_CO[7])
+                                                      0.091     1.829 r  u_mut/gen_iterative.q_reg_reg[6]_i_31/CO[7]
+                         net (fo=1, routed)           0.026     1.855    u_mut/gen_iterative.q_reg_reg[6]_i_31_n_0
+    SLICE_X58Y69         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.870 r  u_mut/gen_iterative.q_reg_reg[6]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     1.896    u_mut/gen_iterative.q_reg_reg[6]_i_10_n_0
+    SLICE_X58Y70         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.911 r  u_mut/gen_iterative.q_reg_reg[6]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     1.937    u_mut/gen_iterative.q_reg_reg[6]_i_2_n_0
+    SLICE_X58Y71         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     2.004 r  u_mut/gen_iterative.q_reg_reg[6]_i_1/CO[3]
+                         net (fo=160, routed)         0.360     2.364    u_mut/gen_iterative.q_reg_reg[6]_i_1_n_4
+    SLICE_X57Y71         LUT5 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.150     2.514 r  u_mut/gen_iterative.q_reg[5]_i_98/O
+                         net (fo=9, routed)           0.295     2.809    u_mut/gen_iterative.q_reg[5]_i_98_n_0
+    SLICE_X55Y77         LUT4 (Prop_E6LUT_SLICEL_I2_O)
+                                                      0.090     2.899 r  u_mut/gen_iterative.q_reg[5]_i_46/O
+                         net (fo=1, routed)           0.007     2.906    u_mut/gen_iterative.q_reg[5]_i_46_n_0
+    SLICE_X55Y77         CARRY8 (Prop_CARRY8_SLICEL_S[4]_CO[7])
+                                                      0.153     3.059 r  u_mut/gen_iterative.q_reg_reg[5]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     3.085    u_mut/gen_iterative.q_reg_reg[5]_i_10_n_0
+    SLICE_X55Y78         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.100 r  u_mut/gen_iterative.q_reg_reg[5]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.126    u_mut/gen_iterative.q_reg_reg[5]_i_2_n_0
+    SLICE_X55Y79         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     3.193 r  u_mut/gen_iterative.q_reg_reg[5]_i_1/CO[3]
+                         net (fo=385, routed)         0.292     3.485    u_mut/gen_iterative.q_reg_reg[5]_i_1_n_4
+    SLICE_X57Y79         LUT3 (Prop_C6LUT_SLICEM_I2_O)
+                                                      0.037     3.522 r  u_mut/gen_iterative.q_reg[4]_i_95/O
+                         net (fo=2, routed)           0.147     3.669    u_mut/gen_iterative.q_reg[4]_i_95_n_0
+    SLICE_X58Y81         LUT6 (Prop_D6LUT_SLICEL_I5_O)
+                                                      0.099     3.768 r  u_mut/gen_iterative.q_reg[4]_i_39/O
+                         net (fo=1, routed)           0.216     3.984    u_mut/gen_iterative.q_reg[4]_i_39_n_0
+    SLICE_X58Y78         CARRY8 (Prop_CARRY8_SLICEL_DI[1]_CO[7])
+                                                      0.117     4.101 r  u_mut/gen_iterative.q_reg_reg[4]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     4.127    u_mut/gen_iterative.q_reg_reg[4]_i_10_n_0
+    SLICE_X58Y79         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     4.142 r  u_mut/gen_iterative.q_reg_reg[4]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     4.168    u_mut/gen_iterative.q_reg_reg[4]_i_2_n_0
+    SLICE_X58Y80         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     4.235 r  u_mut/gen_iterative.q_reg_reg[4]_i_1/CO[3]
+                         net (fo=162, routed)         0.279     4.514    u_mut/gen_iterative.q_reg_reg[4]_i_1_n_4
+    SLICE_X58Y75         LUT5 (Prop_F6LUT_SLICEL_I4_O)
+                                                      0.148     4.662 r  u_mut/gen_iterative.r_reg[28]_i_10/O
+                         net (fo=8, routed)           0.223     4.885    u_mut/gen_iterative.r_reg[28]_i_10_n_0
+    SLICE_X59Y75         LUT4 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.098     4.983 r  u_mut/gen_iterative.q_reg[3]_i_48/O
+                         net (fo=1, routed)           0.009     4.992    u_mut/gen_iterative.q_reg[3]_i_48_n_0
+    SLICE_X59Y75         CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     5.178 r  u_mut/gen_iterative.q_reg_reg[3]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     5.204    u_mut/gen_iterative.q_reg_reg[3]_i_10_n_0
+    SLICE_X59Y76         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     5.219 r  u_mut/gen_iterative.q_reg_reg[3]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     5.245    u_mut/gen_iterative.q_reg_reg[3]_i_2_n_0
+    SLICE_X59Y77         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     5.312 r  u_mut/gen_iterative.q_reg_reg[3]_i_1/CO[3]
+                         net (fo=266, routed)         0.309     5.621    u_mut/gen_iterative.q_reg_reg[3]_i_1_n_4
+    SLICE_X59Y72         LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.123     5.744 r  u_mut/gen_iterative.r_reg[24]_i_4/O
+                         net (fo=4, routed)           0.265     6.009    u_mut/gen_iterative.r_reg[24]_i_4_n_0
+    SLICE_X60Y80         LUT6 (Prop_H6LUT_SLICEL_I5_O)
+                                                      0.099     6.108 r  u_mut/gen_iterative.q_reg[2]_i_36/O
+                         net (fo=1, routed)           0.218     6.326    u_mut/gen_iterative.q_reg[2]_i_36_n_0
+    SLICE_X60Y74         CARRY8 (Prop_CARRY8_SLICEL_DI[2]_CO[7])
+                                                      0.105     6.431 r  u_mut/gen_iterative.q_reg_reg[2]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     6.457    u_mut/gen_iterative.q_reg_reg[2]_i_10_n_0
+    SLICE_X60Y75         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     6.472 r  u_mut/gen_iterative.q_reg_reg[2]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     6.498    u_mut/gen_iterative.q_reg_reg[2]_i_2_n_0
+    SLICE_X60Y76         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     6.565 r  u_mut/gen_iterative.q_reg_reg[2]_i_1/CO[3]
+                         net (fo=166, routed)         0.374     6.940    u_mut/gen_iterative.q_reg_reg[2]_i_1_n_4
+    SLICE_X60Y67         LUT5 (Prop_H6LUT_SLICEL_I4_O)
+                                                      0.099     7.039 r  u_mut/gen_iterative.r_reg[18]_i_8/O
+                         net (fo=6, routed)           0.534     7.573    u_mut/gen_iterative.r_reg[18]_i_8_n_0
+    SLICE_X63Y71         CARRY8 (Prop_CARRY8_SLICEM_DI[4]_CO[7])
+                                                      0.093     7.666 r  u_mut/gen_iterative.r_reg_reg[18]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.692    u_mut/gen_iterative.r_reg_reg[18]_i_4_n_0
+    SLICE_X63Y72         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     7.707 r  u_mut/gen_iterative.r_reg_reg[26]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.733    u_mut/gen_iterative.r_reg_reg[26]_i_4_n_0
+    SLICE_X63Y73         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     7.748 r  u_mut/gen_iterative.r_reg_reg[34]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.774    u_mut/gen_iterative.r_reg_reg[34]_i_4_n_0
+    SLICE_X63Y74         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     7.789 r  u_mut/gen_iterative.r_reg_reg[42]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.815    u_mut/gen_iterative.r_reg_reg[42]_i_4_n_0
+    SLICE_X63Y75         CARRY8 (Prop_CARRY8_SLICEM_CI_O[1])
+                                                      0.076     7.891 r  u_mut/gen_iterative.r_reg_reg[50]_i_4/O[1]
+                         net (fo=2, routed)           0.194     8.085    u_mut/gen_iterative.r_reg_reg[50]_i_4_n_14
+    SLICE_X62Y74         LUT5 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.124     8.209 r  u_mut/gen_iterative.r_reg[44]_i_3/O
+                         net (fo=4, routed)           0.128     8.337    u_mut/gen_iterative.r[42]
+    SLICE_X62Y72         LUT6 (Prop_H6LUT_SLICEL_I5_O)
+                                                      0.150     8.487 r  u_mut/gen_iterative.q_reg[0]_i_13/O
+                         net (fo=1, routed)           0.258     8.745    u_mut/gen_iterative.q_reg[0]_i_13_n_0
+    SLICE_X64Y72         CARRY8 (Prop_CARRY8_SLICEM_DI[5]_CO[7])
+                                                      0.088     8.833 r  u_mut/gen_iterative.q_reg_reg[0]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     8.859    u_mut/gen_iterative.q_reg_reg[0]_i_2_n_0
+    SLICE_X64Y73         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.067     8.926 r  u_mut/gen_iterative.q_reg_reg[0]_i_1/CO[3]
+                         net (fo=55, routed)          0.602     9.528    u_mut/gen_iterative.r1
+    SLICE_X59Y68         LUT5 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.049     9.577 r  u_mut/gen_iterative.r_reg[39]_i_1/O
+                         net (fo=1, routed)           0.051     9.628    u_mut/gen_iterative.r_reg[39]_i_1_n_0
+    SLICE_X59Y68         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[39]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.300     8.300 r  <hidden>
+                                                      0.000     8.300 r  clk
+                         net (fo=641, unset)          0.020     8.320    u_mut/clk
+    SLICE_X59Y68         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[39]/C
+                         clock pessimism              0.000     8.320    <hidden>
+                         clock uncertainty           -0.035     8.285    <hidden>
+    SLICE_X59Y68         FDRE (Setup_FFF_SLICEL_C_D)
+                                                      0.025     8.310    u_mut/gen_iterative.r_reg_reg[39]
+  -------------------------------------------------------------------
+                         required time                          8.310    <hidden>
+                         arrival time                          -9.628    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 -1.319    <hidden>
+
+Slack (VIOLATED) :        -1.318ns  (required time - arrival time)
+  Source:                 u_mut/gen_iterative.r_reg_reg[8]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.150ns period=8.300ns})
+  Destination:            u_mut/gen_iterative.r_reg_reg[4]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.150ns period=8.300ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.300ns  (clk rise@8.300ns - clk rise@0.000ns)
+  Data Path Delay:        9.598ns  (logic 3.387ns (35.287%)  route 6.211ns (64.713%))
+  Logic Levels:           42  (CARRY8=27 LUT3=2 LUT4=3 LUT5=5 LUT6=5)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 8.321 - 8.300 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=641, unset)          0.030     0.030    u_mut/clk
+    SLICE_X56Y65         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[8]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X56Y65         FDRE (Prop_EFF2_SLICEM_C_Q)
+                                                      0.079     0.109 r  u_mut/gen_iterative.r_reg_reg[8]/Q
+                         net (fo=11, routed)          0.264     0.373    u_mut/gen_iterative.r_reg[8]
+    SLICE_X57Y67         LUT4 (Prop_E6LUT_SLICEM_I0_O)
+                                                      0.124     0.497 r  u_mut/gen_iterative.q_reg[7]_i_55/O
+                         net (fo=1, routed)           0.014     0.511    u_mut/gen_iterative.q_reg[7]_i_55_n_0
+    SLICE_X57Y67         CARRY8 (Prop_CARRY8_SLICEM_S[4]_CO[7])
+                                                      0.156     0.667 r  u_mut/gen_iterative.q_reg_reg[7]_i_27/CO[7]
+                         net (fo=1, routed)           0.026     0.693    u_mut/gen_iterative.q_reg_reg[7]_i_27_n_0
+    SLICE_X57Y68         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     0.708 r  u_mut/gen_iterative.q_reg_reg[7]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     0.734    u_mut/gen_iterative.q_reg_reg[7]_i_10_n_0
+    SLICE_X57Y69         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     0.749 r  u_mut/gen_iterative.q_reg_reg[7]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     0.775    u_mut/gen_iterative.q_reg_reg[7]_i_2_n_0
+    SLICE_X57Y70         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.067     0.842 r  u_mut/gen_iterative.q_reg_reg[7]_i_1/CO[3]
+                         net (fo=337, routed)         0.352     1.194    u_mut/gen_iterative.q_reg_reg[7]_i_1_n_4
+    SLICE_X58Y65         LUT3 (Prop_A6LUT_SLICEL_I2_O)
+                                                      0.090     1.284 r  u_mut/gen_iterative.q_reg[6]_i_115/O
+                         net (fo=2, routed)           0.045     1.329    u_mut/gen_iterative.r2[9]
+    SLICE_X58Y65         LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.090     1.419 r  u_mut/gen_iterative.q_reg[6]_i_75/O
+                         net (fo=1, routed)           0.319     1.738    u_mut/gen_iterative.q_reg[6]_i_75_n_0
+    SLICE_X58Y68         CARRY8 (Prop_CARRY8_SLICEL_DI[4]_CO[7])
+                                                      0.091     1.829 r  u_mut/gen_iterative.q_reg_reg[6]_i_31/CO[7]
+                         net (fo=1, routed)           0.026     1.855    u_mut/gen_iterative.q_reg_reg[6]_i_31_n_0
+    SLICE_X58Y69         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.870 r  u_mut/gen_iterative.q_reg_reg[6]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     1.896    u_mut/gen_iterative.q_reg_reg[6]_i_10_n_0
+    SLICE_X58Y70         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.911 r  u_mut/gen_iterative.q_reg_reg[6]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     1.937    u_mut/gen_iterative.q_reg_reg[6]_i_2_n_0
+    SLICE_X58Y71         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     2.004 r  u_mut/gen_iterative.q_reg_reg[6]_i_1/CO[3]
+                         net (fo=160, routed)         0.360     2.364    u_mut/gen_iterative.q_reg_reg[6]_i_1_n_4
+    SLICE_X57Y71         LUT5 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.150     2.514 r  u_mut/gen_iterative.q_reg[5]_i_98/O
+                         net (fo=9, routed)           0.295     2.809    u_mut/gen_iterative.q_reg[5]_i_98_n_0
+    SLICE_X55Y77         LUT4 (Prop_E6LUT_SLICEL_I2_O)
+                                                      0.090     2.899 r  u_mut/gen_iterative.q_reg[5]_i_46/O
+                         net (fo=1, routed)           0.007     2.906    u_mut/gen_iterative.q_reg[5]_i_46_n_0
+    SLICE_X55Y77         CARRY8 (Prop_CARRY8_SLICEL_S[4]_CO[7])
+                                                      0.153     3.059 r  u_mut/gen_iterative.q_reg_reg[5]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     3.085    u_mut/gen_iterative.q_reg_reg[5]_i_10_n_0
+    SLICE_X55Y78         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.100 r  u_mut/gen_iterative.q_reg_reg[5]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.126    u_mut/gen_iterative.q_reg_reg[5]_i_2_n_0
+    SLICE_X55Y79         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     3.193 r  u_mut/gen_iterative.q_reg_reg[5]_i_1/CO[3]
+                         net (fo=385, routed)         0.292     3.485    u_mut/gen_iterative.q_reg_reg[5]_i_1_n_4
+    SLICE_X57Y79         LUT3 (Prop_C6LUT_SLICEM_I2_O)
+                                                      0.037     3.522 r  u_mut/gen_iterative.q_reg[4]_i_95/O
+                         net (fo=2, routed)           0.147     3.669    u_mut/gen_iterative.q_reg[4]_i_95_n_0
+    SLICE_X58Y81         LUT6 (Prop_D6LUT_SLICEL_I5_O)
+                                                      0.099     3.768 r  u_mut/gen_iterative.q_reg[4]_i_39/O
+                         net (fo=1, routed)           0.216     3.984    u_mut/gen_iterative.q_reg[4]_i_39_n_0
+    SLICE_X58Y78         CARRY8 (Prop_CARRY8_SLICEL_DI[1]_CO[7])
+                                                      0.117     4.101 r  u_mut/gen_iterative.q_reg_reg[4]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     4.127    u_mut/gen_iterative.q_reg_reg[4]_i_10_n_0
+    SLICE_X58Y79         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     4.142 r  u_mut/gen_iterative.q_reg_reg[4]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     4.168    u_mut/gen_iterative.q_reg_reg[4]_i_2_n_0
+    SLICE_X58Y80         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     4.235 r  u_mut/gen_iterative.q_reg_reg[4]_i_1/CO[3]
+                         net (fo=162, routed)         0.279     4.514    u_mut/gen_iterative.q_reg_reg[4]_i_1_n_4
+    SLICE_X58Y75         LUT5 (Prop_F6LUT_SLICEL_I4_O)
+                                                      0.148     4.662 r  u_mut/gen_iterative.r_reg[28]_i_10/O
+                         net (fo=8, routed)           0.223     4.885    u_mut/gen_iterative.r_reg[28]_i_10_n_0
+    SLICE_X59Y75         LUT4 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.098     4.983 r  u_mut/gen_iterative.q_reg[3]_i_48/O
+                         net (fo=1, routed)           0.009     4.992    u_mut/gen_iterative.q_reg[3]_i_48_n_0
+    SLICE_X59Y75         CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     5.178 r  u_mut/gen_iterative.q_reg_reg[3]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     5.204    u_mut/gen_iterative.q_reg_reg[3]_i_10_n_0
+    SLICE_X59Y76         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     5.219 r  u_mut/gen_iterative.q_reg_reg[3]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     5.245    u_mut/gen_iterative.q_reg_reg[3]_i_2_n_0
+    SLICE_X59Y77         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     5.312 r  u_mut/gen_iterative.q_reg_reg[3]_i_1/CO[3]
+                         net (fo=266, routed)         0.309     5.621    u_mut/gen_iterative.q_reg_reg[3]_i_1_n_4
+    SLICE_X59Y72         LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.123     5.744 r  u_mut/gen_iterative.r_reg[24]_i_4/O
+                         net (fo=4, routed)           0.265     6.009    u_mut/gen_iterative.r_reg[24]_i_4_n_0
+    SLICE_X60Y80         LUT6 (Prop_H6LUT_SLICEL_I5_O)
+                                                      0.099     6.108 r  u_mut/gen_iterative.q_reg[2]_i_36/O
+                         net (fo=1, routed)           0.218     6.326    u_mut/gen_iterative.q_reg[2]_i_36_n_0
+    SLICE_X60Y74         CARRY8 (Prop_CARRY8_SLICEL_DI[2]_CO[7])
+                                                      0.105     6.431 r  u_mut/gen_iterative.q_reg_reg[2]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     6.457    u_mut/gen_iterative.q_reg_reg[2]_i_10_n_0
+    SLICE_X60Y75         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     6.472 r  u_mut/gen_iterative.q_reg_reg[2]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     6.498    u_mut/gen_iterative.q_reg_reg[2]_i_2_n_0
+    SLICE_X60Y76         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     6.565 r  u_mut/gen_iterative.q_reg_reg[2]_i_1/CO[3]
+                         net (fo=166, routed)         0.374     6.940    u_mut/gen_iterative.q_reg_reg[2]_i_1_n_4
+    SLICE_X60Y67         LUT5 (Prop_H6LUT_SLICEL_I4_O)
+                                                      0.099     7.039 r  u_mut/gen_iterative.r_reg[18]_i_8/O
+                         net (fo=6, routed)           0.534     7.573    u_mut/gen_iterative.r_reg[18]_i_8_n_0
+    SLICE_X63Y71         CARRY8 (Prop_CARRY8_SLICEM_DI[4]_CO[7])
+                                                      0.093     7.666 r  u_mut/gen_iterative.r_reg_reg[18]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.692    u_mut/gen_iterative.r_reg_reg[18]_i_4_n_0
+    SLICE_X63Y72         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     7.707 r  u_mut/gen_iterative.r_reg_reg[26]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.733    u_mut/gen_iterative.r_reg_reg[26]_i_4_n_0
+    SLICE_X63Y73         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     7.748 r  u_mut/gen_iterative.r_reg_reg[34]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.774    u_mut/gen_iterative.r_reg_reg[34]_i_4_n_0
+    SLICE_X63Y74         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     7.789 r  u_mut/gen_iterative.r_reg_reg[42]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.815    u_mut/gen_iterative.r_reg_reg[42]_i_4_n_0
+    SLICE_X63Y75         CARRY8 (Prop_CARRY8_SLICEM_CI_O[1])
+                                                      0.076     7.891 r  u_mut/gen_iterative.r_reg_reg[50]_i_4/O[1]
+                         net (fo=2, routed)           0.194     8.085    u_mut/gen_iterative.r_reg_reg[50]_i_4_n_14
+    SLICE_X62Y74         LUT5 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.124     8.209 r  u_mut/gen_iterative.r_reg[44]_i_3/O
+                         net (fo=4, routed)           0.128     8.337    u_mut/gen_iterative.r[42]
+    SLICE_X62Y72         LUT6 (Prop_H6LUT_SLICEL_I5_O)
+                                                      0.150     8.487 r  u_mut/gen_iterative.q_reg[0]_i_13/O
+                         net (fo=1, routed)           0.258     8.745    u_mut/gen_iterative.q_reg[0]_i_13_n_0
+    SLICE_X64Y72         CARRY8 (Prop_CARRY8_SLICEM_DI[5]_CO[7])
+                                                      0.088     8.833 r  u_mut/gen_iterative.q_reg_reg[0]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     8.859    u_mut/gen_iterative.q_reg_reg[0]_i_2_n_0
+    SLICE_X64Y73         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.067     8.926 r  u_mut/gen_iterative.q_reg_reg[0]_i_1/CO[3]
+                         net (fo=55, routed)          0.547     9.473    u_mut/gen_iterative.r1
+    SLICE_X57Y66         LUT5 (Prop_F6LUT_SLICEM_I3_O)
+                                                      0.088     9.561 r  u_mut/gen_iterative.r_reg[4]_i_1/O
+                         net (fo=1, routed)           0.067     9.628    u_mut/gen_iterative.r_reg[4]_i_1_n_0
+    SLICE_X57Y66         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.300     8.300 r  <hidden>
+                                                      0.000     8.300 r  clk
+                         net (fo=641, unset)          0.021     8.321    u_mut/clk
+    SLICE_X57Y66         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[4]/C
+                         clock pessimism              0.000     8.321    <hidden>
+                         clock uncertainty           -0.035     8.286    <hidden>
+    SLICE_X57Y66         FDRE (Setup_FFF_SLICEM_C_D)
+                                                      0.025     8.311    u_mut/gen_iterative.r_reg_reg[4]
+  -------------------------------------------------------------------
+                         required time                          8.311    <hidden>
+                         arrival time                          -9.628    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 -1.318    <hidden>
+
+Slack (VIOLATED) :        -1.315ns  (required time - arrival time)
+  Source:                 u_mut/gen_iterative.r_reg_reg[8]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.150ns period=8.300ns})
+  Destination:            u_mut/gen_iterative.r_reg_reg[30]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.150ns period=8.300ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.300ns  (clk rise@8.300ns - clk rise@0.000ns)
+  Data Path Delay:        9.595ns  (logic 3.349ns (34.905%)  route 6.246ns (65.095%))
+  Logic Levels:           42  (CARRY8=27 LUT3=2 LUT4=3 LUT5=5 LUT6=5)
+  Clock Path Skew:        -0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 8.320 - 8.300 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=641, unset)          0.030     0.030    u_mut/clk
+    SLICE_X56Y65         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[8]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X56Y65         FDRE (Prop_EFF2_SLICEM_C_Q)
+                                                      0.079     0.109 r  u_mut/gen_iterative.r_reg_reg[8]/Q
+                         net (fo=11, routed)          0.264     0.373    u_mut/gen_iterative.r_reg[8]
+    SLICE_X57Y67         LUT4 (Prop_E6LUT_SLICEM_I0_O)
+                                                      0.124     0.497 r  u_mut/gen_iterative.q_reg[7]_i_55/O
+                         net (fo=1, routed)           0.014     0.511    u_mut/gen_iterative.q_reg[7]_i_55_n_0
+    SLICE_X57Y67         CARRY8 (Prop_CARRY8_SLICEM_S[4]_CO[7])
+                                                      0.156     0.667 r  u_mut/gen_iterative.q_reg_reg[7]_i_27/CO[7]
+                         net (fo=1, routed)           0.026     0.693    u_mut/gen_iterative.q_reg_reg[7]_i_27_n_0
+    SLICE_X57Y68         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     0.708 r  u_mut/gen_iterative.q_reg_reg[7]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     0.734    u_mut/gen_iterative.q_reg_reg[7]_i_10_n_0
+    SLICE_X57Y69         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     0.749 r  u_mut/gen_iterative.q_reg_reg[7]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     0.775    u_mut/gen_iterative.q_reg_reg[7]_i_2_n_0
+    SLICE_X57Y70         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.067     0.842 r  u_mut/gen_iterative.q_reg_reg[7]_i_1/CO[3]
+                         net (fo=337, routed)         0.352     1.194    u_mut/gen_iterative.q_reg_reg[7]_i_1_n_4
+    SLICE_X58Y65         LUT3 (Prop_A6LUT_SLICEL_I2_O)
+                                                      0.090     1.284 r  u_mut/gen_iterative.q_reg[6]_i_115/O
+                         net (fo=2, routed)           0.045     1.329    u_mut/gen_iterative.r2[9]
+    SLICE_X58Y65         LUT6 (Prop_B6LUT_SLICEL_I5_O)
+                                                      0.090     1.419 r  u_mut/gen_iterative.q_reg[6]_i_75/O
+                         net (fo=1, routed)           0.319     1.738    u_mut/gen_iterative.q_reg[6]_i_75_n_0
+    SLICE_X58Y68         CARRY8 (Prop_CARRY8_SLICEL_DI[4]_CO[7])
+                                                      0.091     1.829 r  u_mut/gen_iterative.q_reg_reg[6]_i_31/CO[7]
+                         net (fo=1, routed)           0.026     1.855    u_mut/gen_iterative.q_reg_reg[6]_i_31_n_0
+    SLICE_X58Y69         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.870 r  u_mut/gen_iterative.q_reg_reg[6]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     1.896    u_mut/gen_iterative.q_reg_reg[6]_i_10_n_0
+    SLICE_X58Y70         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     1.911 r  u_mut/gen_iterative.q_reg_reg[6]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     1.937    u_mut/gen_iterative.q_reg_reg[6]_i_2_n_0
+    SLICE_X58Y71         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     2.004 r  u_mut/gen_iterative.q_reg_reg[6]_i_1/CO[3]
+                         net (fo=160, routed)         0.360     2.364    u_mut/gen_iterative.q_reg_reg[6]_i_1_n_4
+    SLICE_X57Y71         LUT5 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.150     2.514 r  u_mut/gen_iterative.q_reg[5]_i_98/O
+                         net (fo=9, routed)           0.295     2.809    u_mut/gen_iterative.q_reg[5]_i_98_n_0
+    SLICE_X55Y77         LUT4 (Prop_E6LUT_SLICEL_I2_O)
+                                                      0.090     2.899 r  u_mut/gen_iterative.q_reg[5]_i_46/O
+                         net (fo=1, routed)           0.007     2.906    u_mut/gen_iterative.q_reg[5]_i_46_n_0
+    SLICE_X55Y77         CARRY8 (Prop_CARRY8_SLICEL_S[4]_CO[7])
+                                                      0.153     3.059 r  u_mut/gen_iterative.q_reg_reg[5]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     3.085    u_mut/gen_iterative.q_reg_reg[5]_i_10_n_0
+    SLICE_X55Y78         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.100 r  u_mut/gen_iterative.q_reg_reg[5]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.126    u_mut/gen_iterative.q_reg_reg[5]_i_2_n_0
+    SLICE_X55Y79         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     3.193 r  u_mut/gen_iterative.q_reg_reg[5]_i_1/CO[3]
+                         net (fo=385, routed)         0.292     3.485    u_mut/gen_iterative.q_reg_reg[5]_i_1_n_4
+    SLICE_X57Y79         LUT3 (Prop_C6LUT_SLICEM_I2_O)
+                                                      0.037     3.522 r  u_mut/gen_iterative.q_reg[4]_i_95/O
+                         net (fo=2, routed)           0.147     3.669    u_mut/gen_iterative.q_reg[4]_i_95_n_0
+    SLICE_X58Y81         LUT6 (Prop_D6LUT_SLICEL_I5_O)
+                                                      0.099     3.768 r  u_mut/gen_iterative.q_reg[4]_i_39/O
+                         net (fo=1, routed)           0.216     3.984    u_mut/gen_iterative.q_reg[4]_i_39_n_0
+    SLICE_X58Y78         CARRY8 (Prop_CARRY8_SLICEL_DI[1]_CO[7])
+                                                      0.117     4.101 r  u_mut/gen_iterative.q_reg_reg[4]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     4.127    u_mut/gen_iterative.q_reg_reg[4]_i_10_n_0
+    SLICE_X58Y79         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     4.142 r  u_mut/gen_iterative.q_reg_reg[4]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     4.168    u_mut/gen_iterative.q_reg_reg[4]_i_2_n_0
+    SLICE_X58Y80         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     4.235 r  u_mut/gen_iterative.q_reg_reg[4]_i_1/CO[3]
+                         net (fo=162, routed)         0.279     4.514    u_mut/gen_iterative.q_reg_reg[4]_i_1_n_4
+    SLICE_X58Y75         LUT5 (Prop_F6LUT_SLICEL_I4_O)
+                                                      0.148     4.662 r  u_mut/gen_iterative.r_reg[28]_i_10/O
+                         net (fo=8, routed)           0.223     4.885    u_mut/gen_iterative.r_reg[28]_i_10_n_0
+    SLICE_X59Y75         LUT4 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.098     4.983 r  u_mut/gen_iterative.q_reg[3]_i_48/O
+                         net (fo=1, routed)           0.009     4.992    u_mut/gen_iterative.q_reg[3]_i_48_n_0
+    SLICE_X59Y75         CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     5.178 r  u_mut/gen_iterative.q_reg_reg[3]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     5.204    u_mut/gen_iterative.q_reg_reg[3]_i_10_n_0
+    SLICE_X59Y76         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     5.219 r  u_mut/gen_iterative.q_reg_reg[3]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     5.245    u_mut/gen_iterative.q_reg_reg[3]_i_2_n_0
+    SLICE_X59Y77         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     5.312 r  u_mut/gen_iterative.q_reg_reg[3]_i_1/CO[3]
+                         net (fo=266, routed)         0.309     5.621    u_mut/gen_iterative.q_reg_reg[3]_i_1_n_4
+    SLICE_X59Y72         LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.123     5.744 r  u_mut/gen_iterative.r_reg[24]_i_4/O
+                         net (fo=4, routed)           0.265     6.009    u_mut/gen_iterative.r_reg[24]_i_4_n_0
+    SLICE_X60Y80         LUT6 (Prop_H6LUT_SLICEL_I5_O)
+                                                      0.099     6.108 r  u_mut/gen_iterative.q_reg[2]_i_36/O
+                         net (fo=1, routed)           0.218     6.326    u_mut/gen_iterative.q_reg[2]_i_36_n_0
+    SLICE_X60Y74         CARRY8 (Prop_CARRY8_SLICEL_DI[2]_CO[7])
+                                                      0.105     6.431 r  u_mut/gen_iterative.q_reg_reg[2]_i_10/CO[7]
+                         net (fo=1, routed)           0.026     6.457    u_mut/gen_iterative.q_reg_reg[2]_i_10_n_0
+    SLICE_X60Y75         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     6.472 r  u_mut/gen_iterative.q_reg_reg[2]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     6.498    u_mut/gen_iterative.q_reg_reg[2]_i_2_n_0
+    SLICE_X60Y76         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     6.565 r  u_mut/gen_iterative.q_reg_reg[2]_i_1/CO[3]
+                         net (fo=166, routed)         0.374     6.940    u_mut/gen_iterative.q_reg_reg[2]_i_1_n_4
+    SLICE_X60Y67         LUT5 (Prop_H6LUT_SLICEL_I4_O)
+                                                      0.099     7.039 r  u_mut/gen_iterative.r_reg[18]_i_8/O
+                         net (fo=6, routed)           0.534     7.573    u_mut/gen_iterative.r_reg[18]_i_8_n_0
+    SLICE_X63Y71         CARRY8 (Prop_CARRY8_SLICEM_DI[4]_CO[7])
+                                                      0.093     7.666 r  u_mut/gen_iterative.r_reg_reg[18]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.692    u_mut/gen_iterative.r_reg_reg[18]_i_4_n_0
+    SLICE_X63Y72         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     7.707 r  u_mut/gen_iterative.r_reg_reg[26]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.733    u_mut/gen_iterative.r_reg_reg[26]_i_4_n_0
+    SLICE_X63Y73         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     7.748 r  u_mut/gen_iterative.r_reg_reg[34]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.774    u_mut/gen_iterative.r_reg_reg[34]_i_4_n_0
+    SLICE_X63Y74         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     7.789 r  u_mut/gen_iterative.r_reg_reg[42]_i_4/CO[7]
+                         net (fo=1, routed)           0.026     7.815    u_mut/gen_iterative.r_reg_reg[42]_i_4_n_0
+    SLICE_X63Y75         CARRY8 (Prop_CARRY8_SLICEM_CI_O[1])
+                                                      0.076     7.891 r  u_mut/gen_iterative.r_reg_reg[50]_i_4/O[1]
+                         net (fo=2, routed)           0.194     8.085    u_mut/gen_iterative.r_reg_reg[50]_i_4_n_14
+    SLICE_X62Y74         LUT5 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.124     8.209 r  u_mut/gen_iterative.r_reg[44]_i_3/O
+                         net (fo=4, routed)           0.128     8.337    u_mut/gen_iterative.r[42]
+    SLICE_X62Y72         LUT6 (Prop_H6LUT_SLICEL_I5_O)
+                                                      0.150     8.487 r  u_mut/gen_iterative.q_reg[0]_i_13/O
+                         net (fo=1, routed)           0.258     8.745    u_mut/gen_iterative.q_reg[0]_i_13_n_0
+    SLICE_X64Y72         CARRY8 (Prop_CARRY8_SLICEM_DI[5]_CO[7])
+                                                      0.088     8.833 r  u_mut/gen_iterative.q_reg_reg[0]_i_2/CO[7]
+                         net (fo=1, routed)           0.026     8.859    u_mut/gen_iterative.q_reg_reg[0]_i_2_n_0
+    SLICE_X64Y73         CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.067     8.926 r  u_mut/gen_iterative.q_reg_reg[0]_i_1/CO[3]
+                         net (fo=55, routed)          0.601     9.527    u_mut/gen_iterative.r1
+    SLICE_X59Y69         LUT5 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.050     9.577 r  u_mut/gen_iterative.r_reg[30]_i_1/O
+                         net (fo=1, routed)           0.048     9.625    u_mut/gen_iterative.r_reg[30]_i_1_n_0
+    SLICE_X59Y69         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[30]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.300     8.300 r  <hidden>
+                                                      0.000     8.300 r  clk
+                         net (fo=641, unset)          0.020     8.320    u_mut/clk
+    SLICE_X59Y69         FDRE                                         r  u_mut/gen_iterative.r_reg_reg[30]/C
+                         clock pessimism              0.000     8.320    <hidden>
+                         clock uncertainty           -0.035     8.285    <hidden>
+    SLICE_X59Y69         FDRE (Setup_AFF_SLICEL_C_D)
+                                                      0.025     8.310    u_mut/gen_iterative.r_reg_reg[30]
+  -------------------------------------------------------------------
+                         required time                          8.310    <hidden>
+                         arrival time                          -9.625    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 -1.315    <hidden>
+
+
+
+

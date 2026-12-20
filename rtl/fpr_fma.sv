@@ -34,16 +34,33 @@ Designer: Sharath Pendyala
 // normal. With FUSED = 0 the rounded product must also be zero or normal.
 // An exponent of 0 on an input is treated as zero. Output data only updates on a
 // valid input.
+//
+// Multicycle options (MODULE_INTERFACES.md, constraints/falconfloat_mcp.tcl). Each count is the number of
+// clock cycles given to one register stage through set_multicycle_path; 1 = a normal 1-cycle path:
+//   REG_STAGES = 1: FMA_CYCLES = F for the whole multiply-add. Latency F, one input every F cycles.
+//   REG_STAGES = 2: MUL_CYCLES = D for the multiply stage, ADD_CYCLES = E for the add stage.
+//                   Latency D + E, one input every max(D, E) cycles.
+// With a count above 1, in_tready is 0 until the input has been presented for F (or D) cycles: the source must
+// hold its data while in_tvalid & ~in_tready (AXI-stream), which gives the paths from it their F (or D) cycles.
+// The registers that end a multicycle path carry the attribute ff_mcp = their count, which the Tcl helper reads.
+// With INTERNAL_MULT = 0 the external multiplier must not change its inputs during the multiply window.
+// EXT_LOAD = 1 (used by fpr_butterfly): no handshake; in_tvalid loads stage A (the output when REG_STAGES = 1)
+// and ext_ld_b loads the output (REG_STAGES = 2); the counts only set the ff_mcp attributes.
 module fpr_fma #(
   parameter DEBUG         = 0,
   parameter FUSED         = 1,
   parameter REG_STAGES    = 1,
-  parameter INTERNAL_MULT = 0
+  parameter INTERNAL_MULT = 0,
+  parameter FMA_CYCLES    = 1, // REG_STAGES = 1: cycles for the whole multiply-add (multicycle path)
+  parameter MUL_CYCLES    = 1, // REG_STAGES = 2: cycles for the multiply stage
+  parameter ADD_CYCLES    = 1, // REG_STAGES = 2: cycles for the add stage
+  parameter EXT_LOAD      = 0  // 1: register loads driven from outside (fpr_butterfly)
 ) (
   input  wire         clk,
   input  wire         rst_n,
 
   input  wire         fpr_fma_in_tvalid,
+  output wire         fpr_fma_in_tready, // 1, unless FMA_CYCLES, MUL_CYCLES or ADD_CYCLES > 1
   input  wire [63:0]  fpr_fma_in1_tdata, // a
   input  wire [63:0]  fpr_fma_in2_tdata, // b
   input  wire [63:0]  fpr_fma_in3_tdata, // c
@@ -53,6 +70,8 @@ module fpr_fma #(
   output wire [63:0]  uint64_mult_in1,
   output wire [63:0]  uint64_mult_in2,
   input  wire [127:0] uint64_mult_result,
+
+  input  wire         fpr_fma_ext_ld_b,  // EXT_LOAD = 1, REG_STAGES = 2 only: load the output. Tie to 0 otherwise.
 
   output wire         fpr_fma_out_tvalid,
   output wire [63:0]  fpr_fma_out_tdata
@@ -155,41 +174,103 @@ module fpr_fma #(
   assign sa_prod_sign_d    = a_sign ^ b_sign ^ fpr_fma_op[1];
   assign sa_c_sign_d       = c_sign ^ fpr_fma_op[0];
 
+  // ---------------------------------------------------------------------------
+  // Register loads: a_load = stage A registers (REG_STAGES = 2), b_load = output registers
+  // ---------------------------------------------------------------------------
+  localparam MCP   = (EXT_LOAD == 0) &&
+                     ((REG_STAGES == 2) ? ((MUL_CYCLES > 1) || (ADD_CYCLES > 1)) : (FMA_CYCLES > 1));
+  localparam MCP_A = (REG_STAGES == 2) ? MUL_CYCLES : 1;          // ff_mcp of the stage A registers
+  localparam MCP_B = (REG_STAGES == 2) ? ADD_CYCLES : FMA_CYCLES; // ff_mcp of the output data register
+  // A multicycle register (count > 1) is pure data: no reset, its load on the clock enable (direct_enable on the
+  // load signal, extract_enable) and all data logic on D (extract_reset = "no"), so the multicycle constraint on
+  // D covers exactly the data paths and the load keeps 1-cycle timing. constraints/falconfloat_mcp.tcl checks
+  // this in the netlist and leaves any register that does not match at 1 cycle.
+  localparam XR_A = (MCP_A > 1) ? "no" : "yes";
+  localparam XR_B = (MCP_B > 1) ? "no" : "yes";
+  localparam XE_A = "yes";
+  localparam XE_B = "yes";
+  localparam DE_A = (MCP_A > 1) ? "yes" : "no";
+  localparam DE_B = (MCP_B > 1) ? "yes" : "no";
+  localparam RST_A = (MCP_A == 1);  // data registers reset only without a multicycle window
+  localparam RST_B = (MCP_B == 1);
+
+  (* direct_enable = DE_A *) wire a_load;   // loads the stage A registers
+  (* direct_enable = DE_B *) wire b_load;   // loads the output register
+
+  generate
+    if (MCP) begin : gen_mcp
+      wire [REG_STAGES-1:0] ld;
+      fpr_mcp_ctrl #(
+        .N_STAGES (REG_STAGES),
+        .C1       ((REG_STAGES == 2) ? MUL_CYCLES : FMA_CYCLES),
+        .C2       (ADD_CYCLES)
+      ) fpr_mcp_ctrl_inst (
+        .clk       (clk),
+        .rst_n     (rst_n),
+        .in_tvalid (fpr_fma_in_tvalid),
+        .in_allow  (1'b1),
+        .in_tready (fpr_fma_in_tready),
+        .accept    (),
+        .ld        (ld),
+        .busy      ()
+      );
+      assign a_load = ld[0];
+      assign b_load = ld[REG_STAGES-1];
+    end else begin : gen_no_mcp
+      assign fpr_fma_in_tready = 1'b1;
+      assign a_load            = fpr_fma_in_tvalid;
+      assign b_load            = ((REG_STAGES == 2) && EXT_LOAD) ? fpr_fma_ext_ld_b : sa_valid;
+    end
+  endgenerate
+
+  `ifndef SYNTHESIS
+    initial begin
+      if (((REG_STAGES == 1) && ((MUL_CYCLES != 1) || (ADD_CYCLES != 1))) ||
+          ((REG_STAGES == 2) && (FMA_CYCLES != 1)))
+        $error("fpr_fma: REG_STAGES = 1 uses FMA_CYCLES, REG_STAGES = 2 uses MUL_CYCLES and ADD_CYCLES; leave the others at 1");
+    end
+  `endif
+
   generate
     if (REG_STAGES == 2) begin : gen_stage_a_reg
       `ifdef FPGA_DESIGN
         (* dont_touch = "true" *) reg         sa_valid_reg = 0;
-        (* dont_touch = "true" *) reg [105:0] sa_prod_sig_reg = 0;
-        (* dont_touch = "true" *) reg [12:0]  sa_prod_exp_reg = 0;
-        (* dont_touch = "true" *) reg         sa_prod_sign_reg = 0;
-        (* dont_touch = "true" *) reg         sa_prod_is_zero_reg = 0;
-        (* dont_touch = "true" *) reg [63:0]  sa_c_reg = 0;
+        (* dont_touch = "true", ff_mcp = MCP_A, extract_reset = XR_A, extract_enable = XE_A *) reg [105:0] sa_prod_sig_reg = 0;
+        (* dont_touch = "true", ff_mcp = MCP_A, extract_reset = XR_A, extract_enable = XE_A *) reg [12:0]  sa_prod_exp_reg = 0;
+        (* dont_touch = "true", ff_mcp = MCP_A, extract_reset = XR_A, extract_enable = XE_A *) reg         sa_prod_sign_reg = 0;
+        (* dont_touch = "true", ff_mcp = MCP_A, extract_reset = XR_A, extract_enable = XE_A *) reg         sa_prod_is_zero_reg = 0;
+        (* dont_touch = "true", ff_mcp = MCP_A, extract_reset = XR_A, extract_enable = XE_A *) reg [63:0]  sa_c_reg = 0;
       `else
         (* dont_touch = "true" *) reg         sa_valid_reg;
-        (* dont_touch = "true" *) reg [105:0] sa_prod_sig_reg;
-        (* dont_touch = "true" *) reg [12:0]  sa_prod_exp_reg;
-        (* dont_touch = "true" *) reg         sa_prod_sign_reg;
-        (* dont_touch = "true" *) reg         sa_prod_is_zero_reg;
-        (* dont_touch = "true" *) reg [63:0]  sa_c_reg;
+        (* dont_touch = "true", ff_mcp = MCP_A, extract_reset = XR_A, extract_enable = XE_A *) reg [105:0] sa_prod_sig_reg;
+        (* dont_touch = "true", ff_mcp = MCP_A, extract_reset = XR_A, extract_enable = XE_A *) reg [12:0]  sa_prod_exp_reg;
+        (* dont_touch = "true", ff_mcp = MCP_A, extract_reset = XR_A, extract_enable = XE_A *) reg         sa_prod_sign_reg;
+        (* dont_touch = "true", ff_mcp = MCP_A, extract_reset = XR_A, extract_enable = XE_A *) reg         sa_prod_is_zero_reg;
+        (* dont_touch = "true", ff_mcp = MCP_A, extract_reset = XR_A, extract_enable = XE_A *) reg [63:0]  sa_c_reg;
       `endif
 
       always@ (posedge clk) begin
         if (~rst_n) begin
           sa_valid_reg        <= 1'b0;
+        end else begin
+          sa_valid_reg <= a_load;
+        end
+      end
+
+      // Data: reset only without a multicycle window (a multicycle register is pure data: load on CE, data on D)
+      always@ (posedge clk) begin
+        if (RST_A && ~rst_n) begin
           sa_prod_sig_reg     <= 106'd0;
           sa_prod_exp_reg     <= 13'd0;
           sa_prod_sign_reg    <= 1'b0;
           sa_prod_is_zero_reg <= 1'b0;
           sa_c_reg            <= 64'd0;
-        end else begin
-          sa_valid_reg <= fpr_fma_in_tvalid;
-          if (fpr_fma_in_tvalid) begin
-            sa_prod_sig_reg     <= sa_prod_sig_d;
-            sa_prod_exp_reg     <= sa_prod_exp_d;
-            sa_prod_sign_reg    <= sa_prod_sign_d;
-            sa_prod_is_zero_reg <= sa_prod_is_zero_d;
-            sa_c_reg            <= {sa_c_sign_d, c_exp, c_mant};
-          end
+        end else if (a_load) begin
+          sa_prod_sig_reg     <= sa_prod_sig_d;
+          sa_prod_exp_reg     <= sa_prod_exp_d;
+          sa_prod_sign_reg    <= sa_prod_sign_d;
+          sa_prod_is_zero_reg <= sa_prod_is_zero_d;
+          sa_c_reg            <= {sa_c_sign_d, c_exp, c_mant};
         end
       end
 
@@ -306,19 +387,26 @@ module fpr_fma #(
 
   `ifdef FPGA_DESIGN
     (* dont_touch = "true" *) reg         fpr_fma_out_tvalid_reg = 0;
-    (* dont_touch = "true" *) reg  [63:0] fpr_fma_out_tdata_reg = 0;
+    (* dont_touch = "true", ff_mcp = MCP_B, extract_reset = XR_B, extract_enable = XE_B *) reg  [63:0] fpr_fma_out_tdata_reg = 0;
   `else
     (* dont_touch = "true" *) reg         fpr_fma_out_tvalid_reg;
-    (* dont_touch = "true" *) reg  [63:0] fpr_fma_out_tdata_reg;
+    (* dont_touch = "true", ff_mcp = MCP_B, extract_reset = XR_B, extract_enable = XE_B *) reg  [63:0] fpr_fma_out_tdata_reg;
   `endif
 
   always@ (posedge clk) begin
     if (~rst_n) begin
       fpr_fma_out_tvalid_reg <= 1'b0;
-      fpr_fma_out_tdata_reg  <= 64'd0;
     end else begin
-      fpr_fma_out_tvalid_reg <= sa_valid;
-      if (sa_valid) fpr_fma_out_tdata_reg <= out_tdata;
+      fpr_fma_out_tvalid_reg <= b_load;
+    end
+  end
+
+  // Data: reset only without a multicycle window (a multicycle register is pure data: load on CE, data on D)
+  always@ (posedge clk) begin
+    if (RST_B && ~rst_n) begin
+      fpr_fma_out_tdata_reg  <= 64'd0;
+    end else if (b_load) begin
+      fpr_fma_out_tdata_reg <= out_tdata;
     end
   end
 

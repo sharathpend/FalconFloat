@@ -1,0 +1,1448 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date              : Fri Dec 18 02:18:58 2026
+| Host              : build-host running 64-bit Red Hat Enterprise Linux 9.8 (Plow)
+| Command           : report_timing -max_paths 10 -nworst 1 -setup -file timing_paths_p1.rpt
+| Design            : impl_top
+| Device            : xczu7ev-ffvc1156
+| Speed File        : -2  PRODUCTION 1.31 12-08-2025
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.044ns  (required time - arrival time)
+  Source:                 fpr_div_in1_tdata_r2_reg[14]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.725ns period=5.450ns})
+  Destination:            u_mut/gen_pipelined.st_r_reg[0][48]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.725ns period=5.450ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.450ns  (clk rise@5.450ns - clk rise@0.000ns)
+  Data Path Delay:        5.387ns  (logic 2.180ns (40.471%)  route 3.207ns (59.529%))
+  Logic Levels:           32  (CARRY8=23 LUT3=1 LUT4=3 LUT5=2 LUT6=3)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 5.470 - 5.450 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=2077, unset)         0.029     0.029    clk
+    SLICE_X28Y276        FDRE                                         r  fpr_div_in1_tdata_r2_reg[14]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X28Y276        FDRE (Prop_GFF_SLICEL_C_Q)
+                                                      0.079     0.108 r  fpr_div_in1_tdata_r2_reg[14]/Q
+                         net (fo=9, routed)           0.269     0.377    u_mut/fpr_div_in1_tdata[14]
+    SLICE_X27Y276        LUT4 (Prop_H6LUT_SLICEL_I2_O)
+                                                      0.090     0.467 r  u_mut/gen_pipelined.st_exp[0][7]_i_65/O
+                         net (fo=1, routed)           0.010     0.477    u_mut/gen_pipelined.st_exp[0][7]_i_65_n_0
+    SLICE_X27Y276        CARRY8 (Prop_CARRY8_SLICEL_S[7]_CO[7])
+                                                      0.115     0.592 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_40/CO[7]
+                         net (fo=1, routed)           0.026     0.618    u_mut/gen_pipelined.st_exp_reg[0][7]_i_40_n_0
+    SLICE_X27Y277        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     0.633 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_23/CO[7]
+                         net (fo=1, routed)           0.026     0.659    u_mut/gen_pipelined.st_exp_reg[0][7]_i_23_n_0
+    SLICE_X27Y278        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     0.674 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_18/CO[7]
+                         net (fo=1, routed)           0.026     0.700    u_mut/gen_pipelined.st_exp_reg[0][7]_i_18_n_0
+    SLICE_X27Y279        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[1])
+                                                      0.042     0.742 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_17/CO[1]
+                         net (fo=163, routed)         0.217     0.960    u_mut/p_1_out0
+    SLICE_X27Y279        LUT6 (Prop_G6LUT_SLICEL_I4_O)
+                                                      0.097     1.057 r  u_mut/gen_pipelined.st_r[0][10]_i_80/O
+                         net (fo=1, routed)           0.251     1.308    u_mut/gen_pipelined.st_r[0][10]_i_80_n_0
+    SLICE_X25Y275        CARRY8 (Prop_CARRY8_SLICEM_DI[4]_CO[7])
+                                                      0.093     1.401 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_60/CO[7]
+                         net (fo=1, routed)           0.026     1.427    u_mut/gen_pipelined.st_r_reg[0][10]_i_60_n_0
+    SLICE_X25Y276        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     1.442 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_43/CO[7]
+                         net (fo=1, routed)           0.026     1.468    u_mut/gen_pipelined.st_r_reg[0][10]_i_43_n_0
+    SLICE_X25Y277        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     1.483 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_37/CO[7]
+                         net (fo=1, routed)           0.026     1.509    u_mut/gen_pipelined.st_r_reg[0][10]_i_37_n_0
+    SLICE_X25Y278        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[2])
+                                                      0.057     1.566 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_22/CO[2]
+                         net (fo=54, routed)          0.331     1.897    u_mut/gen_pipelined.st_r_reg[0][10]_i_22_n_5
+    SLICE_X24Y275        LUT4 (Prop_B6LUT_SLICEL_I3_O)
+                                                      0.051     1.948 r  u_mut/gen_pipelined.st_r[0][10]_i_36/O
+                         net (fo=1, routed)           0.009     1.957    u_mut/gen_pipelined.st_r[0][10]_i_36_n_0
+    SLICE_X24Y275        CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     2.143 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_21/CO[7]
+                         net (fo=1, routed)           0.026     2.169    u_mut/gen_pipelined.st_r_reg[0][10]_i_21_n_0
+    SLICE_X24Y276        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.184 r  u_mut/gen_pipelined.st_r_reg[0][18]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     2.210    u_mut/gen_pipelined.st_r_reg[0][18]_i_20_n_0
+    SLICE_X24Y277        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.225 r  u_mut/gen_pipelined.st_r_reg[0][26]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     2.251    u_mut/gen_pipelined.st_r_reg[0][26]_i_20_n_0
+    SLICE_X24Y278        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.266 r  u_mut/gen_pipelined.st_r_reg[0][34]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     2.292    u_mut/gen_pipelined.st_r_reg[0][34]_i_20_n_0
+    SLICE_X24Y279        CARRY8 (Prop_CARRY8_SLICEL_CI_O[7])
+                                                      0.116     2.408 r  u_mut/gen_pipelined.st_r_reg[0][42]_i_20/O[7]
+                         net (fo=9, routed)           0.242     2.650    u_mut/p_1_in[39]
+    SLICE_X23Y280        LUT4 (Prop_D6LUT_SLICEM_I1_O)
+                                                      0.099     2.749 r  u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_23/O
+                         net (fo=1, routed)           0.025     2.774    u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_23_n_0
+    SLICE_X23Y280        CARRY8 (Prop_CARRY8_SLICEM_S[3]_CO[7])
+                                                      0.163     2.937 r  u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_2/CO[7]
+                         net (fo=1, routed)           0.026     2.963    u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_2_n_0
+    SLICE_X23Y281        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.060     3.023 r  u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_1/CO[3]
+                         net (fo=292, routed)         0.251     3.274    u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_1_n_4
+    SLICE_X21Y282        LUT3 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.123     3.397 r  u_mut/gen_pipelined.st_r[0][14]_i_2/O
+                         net (fo=5, routed)           0.055     3.452    u_mut/gen_pipelined.st_r[0][14]_i_2_n_0
+    SLICE_X21Y282        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.125     3.577 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_45/O
+                         net (fo=1, routed)           0.195     3.772    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_45_n_0
+    SLICE_X22Y282        CARRY8 (Prop_CARRY8_SLICEL_DI[6]_CO[7])
+                                                      0.055     3.827 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_27/CO[7]
+                         net (fo=1, routed)           0.026     3.853    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_27_n_0
+    SLICE_X22Y283        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.868 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_10/CO[7]
+                         net (fo=1, routed)           0.026     3.894    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_10_n_0
+    SLICE_X22Y284        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.909 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.935    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_2_n_0
+    SLICE_X22Y285        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.060     3.995 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_1/CO[3]
+                         net (fo=188, routed)         0.228     4.224    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_1_n_4
+    SLICE_X20Y283        LUT5 (Prop_A6LUT_SLICEL_I1_O)
+                                                      0.050     4.274 r  u_mut/gen_pipelined.st_r[0][5]_i_2/O
+                         net (fo=4, routed)           0.333     4.607    u_mut/gen_pipelined.st_r[0][5]_i_2_n_0
+    SLICE_X26Y284        LUT6 (Prop_C6LUT_SLICEL_I4_O)
+                                                      0.096     4.703 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_56/O
+                         net (fo=1, routed)           0.010     4.713    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_56_n_0
+    SLICE_X26Y284        CARRY8 (Prop_CARRY8_SLICEL_S[2]_CO[7])
+                                                      0.155     4.868 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_26/CO[7]
+                         net (fo=1, routed)           0.026     4.894    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_26_n_0
+    SLICE_X26Y285        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     4.909 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_9/CO[7]
+                         net (fo=1, routed)           0.026     4.935    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_9_n_0
+    SLICE_X26Y286        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     4.950 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_2/CO[7]
+                         net (fo=1, routed)           0.026     4.976    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_2_n_0
+    SLICE_X26Y287        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     5.043 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_1/CO[3]
+                         net (fo=55, routed)          0.288     5.331    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_1_n_4
+    SLICE_X27Y288        LUT5 (Prop_B6LUT_SLICEL_I1_O)
+                                                      0.036     5.367 r  u_mut/gen_pipelined.st_r[0][48]_i_1/O
+                         net (fo=1, routed)           0.049     5.416    u_mut/p_13_in[48]
+    SLICE_X27Y288        FDRE                                         r  u_mut/gen_pipelined.st_r_reg[0][48]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.450     5.450 r  <hidden>
+                                                      0.000     5.450 r  clk
+                         net (fo=2077, unset)         0.020     5.470    u_mut/clk
+    SLICE_X27Y288        FDRE                                         r  u_mut/gen_pipelined.st_r_reg[0][48]/C
+                         clock pessimism              0.000     5.470    <hidden>
+                         clock uncertainty           -0.035     5.435    <hidden>
+    SLICE_X27Y288        FDRE (Setup_BFF_SLICEL_C_D)
+                                                      0.025     5.460    u_mut/gen_pipelined.st_r_reg[0][48]
+  -------------------------------------------------------------------
+                         required time                          5.460    <hidden>
+                         arrival time                          -5.416    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.044    <hidden>
+
+Slack (MET) :             0.044ns  (required time - arrival time)
+  Source:                 fpr_div_in1_tdata_r2_reg[14]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.725ns period=5.450ns})
+  Destination:            u_mut/gen_pipelined.st_r_reg[0][2]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.725ns period=5.450ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.450ns  (clk rise@5.450ns - clk rise@0.000ns)
+  Data Path Delay:        5.387ns  (logic 2.179ns (40.453%)  route 3.208ns (59.547%))
+  Logic Levels:           32  (CARRY8=23 LUT3=1 LUT4=4 LUT5=1 LUT6=3)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 5.470 - 5.450 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=2077, unset)         0.029     0.029    clk
+    SLICE_X28Y276        FDRE                                         r  fpr_div_in1_tdata_r2_reg[14]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X28Y276        FDRE (Prop_GFF_SLICEL_C_Q)
+                                                      0.079     0.108 r  fpr_div_in1_tdata_r2_reg[14]/Q
+                         net (fo=9, routed)           0.269     0.377    u_mut/fpr_div_in1_tdata[14]
+    SLICE_X27Y276        LUT4 (Prop_H6LUT_SLICEL_I2_O)
+                                                      0.090     0.467 r  u_mut/gen_pipelined.st_exp[0][7]_i_65/O
+                         net (fo=1, routed)           0.010     0.477    u_mut/gen_pipelined.st_exp[0][7]_i_65_n_0
+    SLICE_X27Y276        CARRY8 (Prop_CARRY8_SLICEL_S[7]_CO[7])
+                                                      0.115     0.592 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_40/CO[7]
+                         net (fo=1, routed)           0.026     0.618    u_mut/gen_pipelined.st_exp_reg[0][7]_i_40_n_0
+    SLICE_X27Y277        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     0.633 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_23/CO[7]
+                         net (fo=1, routed)           0.026     0.659    u_mut/gen_pipelined.st_exp_reg[0][7]_i_23_n_0
+    SLICE_X27Y278        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     0.674 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_18/CO[7]
+                         net (fo=1, routed)           0.026     0.700    u_mut/gen_pipelined.st_exp_reg[0][7]_i_18_n_0
+    SLICE_X27Y279        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[1])
+                                                      0.042     0.742 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_17/CO[1]
+                         net (fo=163, routed)         0.217     0.960    u_mut/p_1_out0
+    SLICE_X27Y279        LUT6 (Prop_G6LUT_SLICEL_I4_O)
+                                                      0.097     1.057 r  u_mut/gen_pipelined.st_r[0][10]_i_80/O
+                         net (fo=1, routed)           0.251     1.308    u_mut/gen_pipelined.st_r[0][10]_i_80_n_0
+    SLICE_X25Y275        CARRY8 (Prop_CARRY8_SLICEM_DI[4]_CO[7])
+                                                      0.093     1.401 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_60/CO[7]
+                         net (fo=1, routed)           0.026     1.427    u_mut/gen_pipelined.st_r_reg[0][10]_i_60_n_0
+    SLICE_X25Y276        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     1.442 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_43/CO[7]
+                         net (fo=1, routed)           0.026     1.468    u_mut/gen_pipelined.st_r_reg[0][10]_i_43_n_0
+    SLICE_X25Y277        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     1.483 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_37/CO[7]
+                         net (fo=1, routed)           0.026     1.509    u_mut/gen_pipelined.st_r_reg[0][10]_i_37_n_0
+    SLICE_X25Y278        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[2])
+                                                      0.057     1.566 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_22/CO[2]
+                         net (fo=54, routed)          0.331     1.897    u_mut/gen_pipelined.st_r_reg[0][10]_i_22_n_5
+    SLICE_X24Y275        LUT4 (Prop_B6LUT_SLICEL_I3_O)
+                                                      0.051     1.948 r  u_mut/gen_pipelined.st_r[0][10]_i_36/O
+                         net (fo=1, routed)           0.009     1.957    u_mut/gen_pipelined.st_r[0][10]_i_36_n_0
+    SLICE_X24Y275        CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     2.143 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_21/CO[7]
+                         net (fo=1, routed)           0.026     2.169    u_mut/gen_pipelined.st_r_reg[0][10]_i_21_n_0
+    SLICE_X24Y276        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.184 r  u_mut/gen_pipelined.st_r_reg[0][18]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     2.210    u_mut/gen_pipelined.st_r_reg[0][18]_i_20_n_0
+    SLICE_X24Y277        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.225 r  u_mut/gen_pipelined.st_r_reg[0][26]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     2.251    u_mut/gen_pipelined.st_r_reg[0][26]_i_20_n_0
+    SLICE_X24Y278        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.266 r  u_mut/gen_pipelined.st_r_reg[0][34]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     2.292    u_mut/gen_pipelined.st_r_reg[0][34]_i_20_n_0
+    SLICE_X24Y279        CARRY8 (Prop_CARRY8_SLICEL_CI_O[7])
+                                                      0.116     2.408 r  u_mut/gen_pipelined.st_r_reg[0][42]_i_20/O[7]
+                         net (fo=9, routed)           0.242     2.650    u_mut/p_1_in[39]
+    SLICE_X23Y280        LUT4 (Prop_D6LUT_SLICEM_I1_O)
+                                                      0.099     2.749 r  u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_23/O
+                         net (fo=1, routed)           0.025     2.774    u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_23_n_0
+    SLICE_X23Y280        CARRY8 (Prop_CARRY8_SLICEM_S[3]_CO[7])
+                                                      0.163     2.937 r  u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_2/CO[7]
+                         net (fo=1, routed)           0.026     2.963    u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_2_n_0
+    SLICE_X23Y281        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.060     3.023 r  u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_1/CO[3]
+                         net (fo=292, routed)         0.251     3.274    u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_1_n_4
+    SLICE_X21Y282        LUT3 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.123     3.397 r  u_mut/gen_pipelined.st_r[0][14]_i_2/O
+                         net (fo=5, routed)           0.055     3.452    u_mut/gen_pipelined.st_r[0][14]_i_2_n_0
+    SLICE_X21Y282        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.125     3.577 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_45/O
+                         net (fo=1, routed)           0.195     3.772    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_45_n_0
+    SLICE_X22Y282        CARRY8 (Prop_CARRY8_SLICEL_DI[6]_CO[7])
+                                                      0.055     3.827 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_27/CO[7]
+                         net (fo=1, routed)           0.026     3.853    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_27_n_0
+    SLICE_X22Y283        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.868 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_10/CO[7]
+                         net (fo=1, routed)           0.026     3.894    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_10_n_0
+    SLICE_X22Y284        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.909 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.935    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_2_n_0
+    SLICE_X22Y285        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.060     3.995 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_1/CO[3]
+                         net (fo=188, routed)         0.228     4.224    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_1_n_4
+    SLICE_X20Y283        LUT5 (Prop_A6LUT_SLICEL_I1_O)
+                                                      0.050     4.274 r  u_mut/gen_pipelined.st_r[0][5]_i_2/O
+                         net (fo=4, routed)           0.333     4.607    u_mut/gen_pipelined.st_r[0][5]_i_2_n_0
+    SLICE_X26Y284        LUT6 (Prop_C6LUT_SLICEL_I4_O)
+                                                      0.096     4.703 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_56/O
+                         net (fo=1, routed)           0.010     4.713    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_56_n_0
+    SLICE_X26Y284        CARRY8 (Prop_CARRY8_SLICEL_S[2]_CO[7])
+                                                      0.155     4.868 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_26/CO[7]
+                         net (fo=1, routed)           0.026     4.894    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_26_n_0
+    SLICE_X26Y285        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     4.909 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_9/CO[7]
+                         net (fo=1, routed)           0.026     4.935    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_9_n_0
+    SLICE_X26Y286        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     4.950 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_2/CO[7]
+                         net (fo=1, routed)           0.026     4.976    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_2_n_0
+    SLICE_X26Y287        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     5.043 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_1/CO[3]
+                         net (fo=55, routed)          0.290     5.333    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_1_n_4
+    SLICE_X27Y288        LUT4 (Prop_A6LUT_SLICEL_I1_O)
+                                                      0.035     5.368 r  u_mut/gen_pipelined.st_r[0][2]_i_1/O
+                         net (fo=1, routed)           0.048     5.416    u_mut/p_13_in[2]
+    SLICE_X27Y288        FDRE                                         r  u_mut/gen_pipelined.st_r_reg[0][2]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.450     5.450 r  <hidden>
+                                                      0.000     5.450 r  clk
+                         net (fo=2077, unset)         0.020     5.470    u_mut/clk
+    SLICE_X27Y288        FDRE                                         r  u_mut/gen_pipelined.st_r_reg[0][2]/C
+                         clock pessimism              0.000     5.470    <hidden>
+                         clock uncertainty           -0.035     5.435    <hidden>
+    SLICE_X27Y288        FDRE (Setup_AFF_SLICEL_C_D)
+                                                      0.025     5.460    u_mut/gen_pipelined.st_r_reg[0][2]
+  -------------------------------------------------------------------
+                         required time                          5.460    <hidden>
+                         arrival time                          -5.416    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.044    <hidden>
+
+Slack (MET) :             0.048ns  (required time - arrival time)
+  Source:                 fpr_div_in1_tdata_r2_reg[14]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.725ns period=5.450ns})
+  Destination:            u_mut/gen_pipelined.st_r_reg[0][17]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.725ns period=5.450ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.450ns  (clk rise@5.450ns - clk rise@0.000ns)
+  Data Path Delay:        5.383ns  (logic 2.194ns (40.758%)  route 3.189ns (59.242%))
+  Logic Levels:           32  (CARRY8=23 LUT3=2 LUT4=3 LUT5=1 LUT6=3)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 5.470 - 5.450 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=2077, unset)         0.029     0.029    clk
+    SLICE_X28Y276        FDRE                                         r  fpr_div_in1_tdata_r2_reg[14]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X28Y276        FDRE (Prop_GFF_SLICEL_C_Q)
+                                                      0.079     0.108 r  fpr_div_in1_tdata_r2_reg[14]/Q
+                         net (fo=9, routed)           0.269     0.377    u_mut/fpr_div_in1_tdata[14]
+    SLICE_X27Y276        LUT4 (Prop_H6LUT_SLICEL_I2_O)
+                                                      0.090     0.467 r  u_mut/gen_pipelined.st_exp[0][7]_i_65/O
+                         net (fo=1, routed)           0.010     0.477    u_mut/gen_pipelined.st_exp[0][7]_i_65_n_0
+    SLICE_X27Y276        CARRY8 (Prop_CARRY8_SLICEL_S[7]_CO[7])
+                                                      0.115     0.592 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_40/CO[7]
+                         net (fo=1, routed)           0.026     0.618    u_mut/gen_pipelined.st_exp_reg[0][7]_i_40_n_0
+    SLICE_X27Y277        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     0.633 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_23/CO[7]
+                         net (fo=1, routed)           0.026     0.659    u_mut/gen_pipelined.st_exp_reg[0][7]_i_23_n_0
+    SLICE_X27Y278        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     0.674 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_18/CO[7]
+                         net (fo=1, routed)           0.026     0.700    u_mut/gen_pipelined.st_exp_reg[0][7]_i_18_n_0
+    SLICE_X27Y279        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[1])
+                                                      0.042     0.742 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_17/CO[1]
+                         net (fo=163, routed)         0.217     0.960    u_mut/p_1_out0
+    SLICE_X27Y279        LUT6 (Prop_G6LUT_SLICEL_I4_O)
+                                                      0.097     1.057 r  u_mut/gen_pipelined.st_r[0][10]_i_80/O
+                         net (fo=1, routed)           0.251     1.308    u_mut/gen_pipelined.st_r[0][10]_i_80_n_0
+    SLICE_X25Y275        CARRY8 (Prop_CARRY8_SLICEM_DI[4]_CO[7])
+                                                      0.093     1.401 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_60/CO[7]
+                         net (fo=1, routed)           0.026     1.427    u_mut/gen_pipelined.st_r_reg[0][10]_i_60_n_0
+    SLICE_X25Y276        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     1.442 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_43/CO[7]
+                         net (fo=1, routed)           0.026     1.468    u_mut/gen_pipelined.st_r_reg[0][10]_i_43_n_0
+    SLICE_X25Y277        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     1.483 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_37/CO[7]
+                         net (fo=1, routed)           0.026     1.509    u_mut/gen_pipelined.st_r_reg[0][10]_i_37_n_0
+    SLICE_X25Y278        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[2])
+                                                      0.057     1.566 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_22/CO[2]
+                         net (fo=54, routed)          0.331     1.897    u_mut/gen_pipelined.st_r_reg[0][10]_i_22_n_5
+    SLICE_X24Y275        LUT4 (Prop_B6LUT_SLICEL_I3_O)
+                                                      0.051     1.948 r  u_mut/gen_pipelined.st_r[0][10]_i_36/O
+                         net (fo=1, routed)           0.009     1.957    u_mut/gen_pipelined.st_r[0][10]_i_36_n_0
+    SLICE_X24Y275        CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     2.143 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_21/CO[7]
+                         net (fo=1, routed)           0.026     2.169    u_mut/gen_pipelined.st_r_reg[0][10]_i_21_n_0
+    SLICE_X24Y276        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.184 r  u_mut/gen_pipelined.st_r_reg[0][18]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     2.210    u_mut/gen_pipelined.st_r_reg[0][18]_i_20_n_0
+    SLICE_X24Y277        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.225 r  u_mut/gen_pipelined.st_r_reg[0][26]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     2.251    u_mut/gen_pipelined.st_r_reg[0][26]_i_20_n_0
+    SLICE_X24Y278        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.266 r  u_mut/gen_pipelined.st_r_reg[0][34]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     2.292    u_mut/gen_pipelined.st_r_reg[0][34]_i_20_n_0
+    SLICE_X24Y279        CARRY8 (Prop_CARRY8_SLICEL_CI_O[7])
+                                                      0.116     2.408 r  u_mut/gen_pipelined.st_r_reg[0][42]_i_20/O[7]
+                         net (fo=9, routed)           0.242     2.650    u_mut/p_1_in[39]
+    SLICE_X23Y280        LUT4 (Prop_D6LUT_SLICEM_I1_O)
+                                                      0.099     2.749 r  u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_23/O
+                         net (fo=1, routed)           0.025     2.774    u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_23_n_0
+    SLICE_X23Y280        CARRY8 (Prop_CARRY8_SLICEM_S[3]_CO[7])
+                                                      0.163     2.937 r  u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_2/CO[7]
+                         net (fo=1, routed)           0.026     2.963    u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_2_n_0
+    SLICE_X23Y281        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.060     3.023 r  u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_1/CO[3]
+                         net (fo=292, routed)         0.251     3.274    u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_1_n_4
+    SLICE_X21Y282        LUT3 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.123     3.397 r  u_mut/gen_pipelined.st_r[0][14]_i_2/O
+                         net (fo=5, routed)           0.055     3.452    u_mut/gen_pipelined.st_r[0][14]_i_2_n_0
+    SLICE_X21Y282        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.125     3.577 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_45/O
+                         net (fo=1, routed)           0.195     3.772    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_45_n_0
+    SLICE_X22Y282        CARRY8 (Prop_CARRY8_SLICEL_DI[6]_CO[7])
+                                                      0.055     3.827 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_27/CO[7]
+                         net (fo=1, routed)           0.026     3.853    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_27_n_0
+    SLICE_X22Y283        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.868 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_10/CO[7]
+                         net (fo=1, routed)           0.026     3.894    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_10_n_0
+    SLICE_X22Y284        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.909 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.935    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_2_n_0
+    SLICE_X22Y285        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.060     3.995 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_1/CO[3]
+                         net (fo=188, routed)         0.228     4.224    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_1_n_4
+    SLICE_X20Y283        LUT5 (Prop_A6LUT_SLICEL_I1_O)
+                                                      0.050     4.274 r  u_mut/gen_pipelined.st_r[0][5]_i_2/O
+                         net (fo=4, routed)           0.333     4.607    u_mut/gen_pipelined.st_r[0][5]_i_2_n_0
+    SLICE_X26Y284        LUT6 (Prop_C6LUT_SLICEL_I4_O)
+                                                      0.096     4.703 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_56/O
+                         net (fo=1, routed)           0.010     4.713    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_56_n_0
+    SLICE_X26Y284        CARRY8 (Prop_CARRY8_SLICEL_S[2]_CO[7])
+                                                      0.155     4.868 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_26/CO[7]
+                         net (fo=1, routed)           0.026     4.894    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_26_n_0
+    SLICE_X26Y285        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     4.909 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_9/CO[7]
+                         net (fo=1, routed)           0.026     4.935    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_9_n_0
+    SLICE_X26Y286        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     4.950 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_2/CO[7]
+                         net (fo=1, routed)           0.026     4.976    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_2_n_0
+    SLICE_X26Y287        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     5.043 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_1/CO[3]
+                         net (fo=55, routed)          0.270     5.313    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_1_n_4
+    SLICE_X27Y286        LUT3 (Prop_D6LUT_SLICEL_I1_O)
+                                                      0.050     5.363 r  u_mut/gen_pipelined.st_r[0][17]_i_1/O
+                         net (fo=1, routed)           0.049     5.412    u_mut/p_13_in[17]
+    SLICE_X27Y286        FDRE                                         r  u_mut/gen_pipelined.st_r_reg[0][17]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.450     5.450 r  <hidden>
+                                                      0.000     5.450 r  clk
+                         net (fo=2077, unset)         0.020     5.470    u_mut/clk
+    SLICE_X27Y286        FDRE                                         r  u_mut/gen_pipelined.st_r_reg[0][17]/C
+                         clock pessimism              0.000     5.470    <hidden>
+                         clock uncertainty           -0.035     5.435    <hidden>
+    SLICE_X27Y286        FDRE (Setup_DFF_SLICEL_C_D)
+                                                      0.025     5.460    u_mut/gen_pipelined.st_r_reg[0][17]
+  -------------------------------------------------------------------
+                         required time                          5.460    <hidden>
+                         arrival time                          -5.412    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.048    <hidden>
+
+Slack (MET) :             0.049ns  (required time - arrival time)
+  Source:                 fpr_div_in1_tdata_r2_reg[14]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.725ns period=5.450ns})
+  Destination:            u_mut/gen_pipelined.st_r_reg[0][36]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.725ns period=5.450ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.450ns  (clk rise@5.450ns - clk rise@0.000ns)
+  Data Path Delay:        5.382ns  (logic 2.243ns (41.678%)  route 3.139ns (58.322%))
+  Logic Levels:           32  (CARRY8=23 LUT3=1 LUT4=3 LUT5=2 LUT6=3)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 5.470 - 5.450 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=2077, unset)         0.029     0.029    clk
+    SLICE_X28Y276        FDRE                                         r  fpr_div_in1_tdata_r2_reg[14]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X28Y276        FDRE (Prop_GFF_SLICEL_C_Q)
+                                                      0.079     0.108 r  fpr_div_in1_tdata_r2_reg[14]/Q
+                         net (fo=9, routed)           0.269     0.377    u_mut/fpr_div_in1_tdata[14]
+    SLICE_X27Y276        LUT4 (Prop_H6LUT_SLICEL_I2_O)
+                                                      0.090     0.467 r  u_mut/gen_pipelined.st_exp[0][7]_i_65/O
+                         net (fo=1, routed)           0.010     0.477    u_mut/gen_pipelined.st_exp[0][7]_i_65_n_0
+    SLICE_X27Y276        CARRY8 (Prop_CARRY8_SLICEL_S[7]_CO[7])
+                                                      0.115     0.592 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_40/CO[7]
+                         net (fo=1, routed)           0.026     0.618    u_mut/gen_pipelined.st_exp_reg[0][7]_i_40_n_0
+    SLICE_X27Y277        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     0.633 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_23/CO[7]
+                         net (fo=1, routed)           0.026     0.659    u_mut/gen_pipelined.st_exp_reg[0][7]_i_23_n_0
+    SLICE_X27Y278        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     0.674 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_18/CO[7]
+                         net (fo=1, routed)           0.026     0.700    u_mut/gen_pipelined.st_exp_reg[0][7]_i_18_n_0
+    SLICE_X27Y279        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[1])
+                                                      0.042     0.742 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_17/CO[1]
+                         net (fo=163, routed)         0.217     0.960    u_mut/p_1_out0
+    SLICE_X27Y279        LUT6 (Prop_G6LUT_SLICEL_I4_O)
+                                                      0.097     1.057 r  u_mut/gen_pipelined.st_r[0][10]_i_80/O
+                         net (fo=1, routed)           0.251     1.308    u_mut/gen_pipelined.st_r[0][10]_i_80_n_0
+    SLICE_X25Y275        CARRY8 (Prop_CARRY8_SLICEM_DI[4]_CO[7])
+                                                      0.093     1.401 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_60/CO[7]
+                         net (fo=1, routed)           0.026     1.427    u_mut/gen_pipelined.st_r_reg[0][10]_i_60_n_0
+    SLICE_X25Y276        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     1.442 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_43/CO[7]
+                         net (fo=1, routed)           0.026     1.468    u_mut/gen_pipelined.st_r_reg[0][10]_i_43_n_0
+    SLICE_X25Y277        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     1.483 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_37/CO[7]
+                         net (fo=1, routed)           0.026     1.509    u_mut/gen_pipelined.st_r_reg[0][10]_i_37_n_0
+    SLICE_X25Y278        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[2])
+                                                      0.057     1.566 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_22/CO[2]
+                         net (fo=54, routed)          0.331     1.897    u_mut/gen_pipelined.st_r_reg[0][10]_i_22_n_5
+    SLICE_X24Y275        LUT4 (Prop_B6LUT_SLICEL_I3_O)
+                                                      0.051     1.948 r  u_mut/gen_pipelined.st_r[0][10]_i_36/O
+                         net (fo=1, routed)           0.009     1.957    u_mut/gen_pipelined.st_r[0][10]_i_36_n_0
+    SLICE_X24Y275        CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     2.143 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_21/CO[7]
+                         net (fo=1, routed)           0.026     2.169    u_mut/gen_pipelined.st_r_reg[0][10]_i_21_n_0
+    SLICE_X24Y276        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.184 r  u_mut/gen_pipelined.st_r_reg[0][18]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     2.210    u_mut/gen_pipelined.st_r_reg[0][18]_i_20_n_0
+    SLICE_X24Y277        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.225 r  u_mut/gen_pipelined.st_r_reg[0][26]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     2.251    u_mut/gen_pipelined.st_r_reg[0][26]_i_20_n_0
+    SLICE_X24Y278        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.266 r  u_mut/gen_pipelined.st_r_reg[0][34]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     2.292    u_mut/gen_pipelined.st_r_reg[0][34]_i_20_n_0
+    SLICE_X24Y279        CARRY8 (Prop_CARRY8_SLICEL_CI_O[7])
+                                                      0.116     2.408 r  u_mut/gen_pipelined.st_r_reg[0][42]_i_20/O[7]
+                         net (fo=9, routed)           0.242     2.650    u_mut/p_1_in[39]
+    SLICE_X23Y280        LUT4 (Prop_D6LUT_SLICEM_I1_O)
+                                                      0.099     2.749 r  u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_23/O
+                         net (fo=1, routed)           0.025     2.774    u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_23_n_0
+    SLICE_X23Y280        CARRY8 (Prop_CARRY8_SLICEM_S[3]_CO[7])
+                                                      0.163     2.937 r  u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_2/CO[7]
+                         net (fo=1, routed)           0.026     2.963    u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_2_n_0
+    SLICE_X23Y281        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.060     3.023 r  u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_1/CO[3]
+                         net (fo=292, routed)         0.251     3.274    u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_1_n_4
+    SLICE_X21Y282        LUT3 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.123     3.397 r  u_mut/gen_pipelined.st_r[0][14]_i_2/O
+                         net (fo=5, routed)           0.055     3.452    u_mut/gen_pipelined.st_r[0][14]_i_2_n_0
+    SLICE_X21Y282        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.125     3.577 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_45/O
+                         net (fo=1, routed)           0.195     3.772    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_45_n_0
+    SLICE_X22Y282        CARRY8 (Prop_CARRY8_SLICEL_DI[6]_CO[7])
+                                                      0.055     3.827 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_27/CO[7]
+                         net (fo=1, routed)           0.026     3.853    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_27_n_0
+    SLICE_X22Y283        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.868 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_10/CO[7]
+                         net (fo=1, routed)           0.026     3.894    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_10_n_0
+    SLICE_X22Y284        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.909 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.935    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_2_n_0
+    SLICE_X22Y285        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.060     3.995 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_1/CO[3]
+                         net (fo=188, routed)         0.228     4.224    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_1_n_4
+    SLICE_X20Y283        LUT5 (Prop_A6LUT_SLICEL_I1_O)
+                                                      0.050     4.274 r  u_mut/gen_pipelined.st_r[0][5]_i_2/O
+                         net (fo=4, routed)           0.333     4.607    u_mut/gen_pipelined.st_r[0][5]_i_2_n_0
+    SLICE_X26Y284        LUT6 (Prop_C6LUT_SLICEL_I4_O)
+                                                      0.096     4.703 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_56/O
+                         net (fo=1, routed)           0.010     4.713    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_56_n_0
+    SLICE_X26Y284        CARRY8 (Prop_CARRY8_SLICEL_S[2]_CO[7])
+                                                      0.155     4.868 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_26/CO[7]
+                         net (fo=1, routed)           0.026     4.894    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_26_n_0
+    SLICE_X26Y285        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     4.909 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_9/CO[7]
+                         net (fo=1, routed)           0.026     4.935    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_9_n_0
+    SLICE_X26Y286        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     4.950 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_2/CO[7]
+                         net (fo=1, routed)           0.026     4.976    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_2_n_0
+    SLICE_X26Y287        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     5.043 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_1/CO[3]
+                         net (fo=55, routed)          0.220     5.263    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_1_n_4
+    SLICE_X26Y289        LUT5 (Prop_D6LUT_SLICEL_I1_O)
+                                                      0.099     5.362 r  u_mut/gen_pipelined.st_r[0][36]_i_1/O
+                         net (fo=1, routed)           0.049     5.411    u_mut/p_13_in[36]
+    SLICE_X26Y289        FDRE                                         r  u_mut/gen_pipelined.st_r_reg[0][36]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.450     5.450 r  <hidden>
+                                                      0.000     5.450 r  clk
+                         net (fo=2077, unset)         0.020     5.470    u_mut/clk
+    SLICE_X26Y289        FDRE                                         r  u_mut/gen_pipelined.st_r_reg[0][36]/C
+                         clock pessimism              0.000     5.470    <hidden>
+                         clock uncertainty           -0.035     5.435    <hidden>
+    SLICE_X26Y289        FDRE (Setup_DFF_SLICEL_C_D)
+                                                      0.025     5.460    u_mut/gen_pipelined.st_r_reg[0][36]
+  -------------------------------------------------------------------
+                         required time                          5.460    <hidden>
+                         arrival time                          -5.411    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.049    <hidden>
+
+Slack (MET) :             0.049ns  (required time - arrival time)
+  Source:                 fpr_div_in1_tdata_r2_reg[14]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.725ns period=5.450ns})
+  Destination:            u_mut/gen_pipelined.st_r_reg[0][5]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.725ns period=5.450ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.450ns  (clk rise@5.450ns - clk rise@0.000ns)
+  Data Path Delay:        5.381ns  (logic 2.240ns (41.626%)  route 3.141ns (58.374%))
+  Logic Levels:           32  (CARRY8=23 LUT3=2 LUT4=3 LUT5=1 LUT6=3)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 5.470 - 5.450 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=2077, unset)         0.029     0.029    clk
+    SLICE_X28Y276        FDRE                                         r  fpr_div_in1_tdata_r2_reg[14]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X28Y276        FDRE (Prop_GFF_SLICEL_C_Q)
+                                                      0.079     0.108 r  fpr_div_in1_tdata_r2_reg[14]/Q
+                         net (fo=9, routed)           0.269     0.377    u_mut/fpr_div_in1_tdata[14]
+    SLICE_X27Y276        LUT4 (Prop_H6LUT_SLICEL_I2_O)
+                                                      0.090     0.467 r  u_mut/gen_pipelined.st_exp[0][7]_i_65/O
+                         net (fo=1, routed)           0.010     0.477    u_mut/gen_pipelined.st_exp[0][7]_i_65_n_0
+    SLICE_X27Y276        CARRY8 (Prop_CARRY8_SLICEL_S[7]_CO[7])
+                                                      0.115     0.592 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_40/CO[7]
+                         net (fo=1, routed)           0.026     0.618    u_mut/gen_pipelined.st_exp_reg[0][7]_i_40_n_0
+    SLICE_X27Y277        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     0.633 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_23/CO[7]
+                         net (fo=1, routed)           0.026     0.659    u_mut/gen_pipelined.st_exp_reg[0][7]_i_23_n_0
+    SLICE_X27Y278        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     0.674 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_18/CO[7]
+                         net (fo=1, routed)           0.026     0.700    u_mut/gen_pipelined.st_exp_reg[0][7]_i_18_n_0
+    SLICE_X27Y279        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[1])
+                                                      0.042     0.742 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_17/CO[1]
+                         net (fo=163, routed)         0.217     0.960    u_mut/p_1_out0
+    SLICE_X27Y279        LUT6 (Prop_G6LUT_SLICEL_I4_O)
+                                                      0.097     1.057 r  u_mut/gen_pipelined.st_r[0][10]_i_80/O
+                         net (fo=1, routed)           0.251     1.308    u_mut/gen_pipelined.st_r[0][10]_i_80_n_0
+    SLICE_X25Y275        CARRY8 (Prop_CARRY8_SLICEM_DI[4]_CO[7])
+                                                      0.093     1.401 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_60/CO[7]
+                         net (fo=1, routed)           0.026     1.427    u_mut/gen_pipelined.st_r_reg[0][10]_i_60_n_0
+    SLICE_X25Y276        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     1.442 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_43/CO[7]
+                         net (fo=1, routed)           0.026     1.468    u_mut/gen_pipelined.st_r_reg[0][10]_i_43_n_0
+    SLICE_X25Y277        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     1.483 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_37/CO[7]
+                         net (fo=1, routed)           0.026     1.509    u_mut/gen_pipelined.st_r_reg[0][10]_i_37_n_0
+    SLICE_X25Y278        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[2])
+                                                      0.057     1.566 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_22/CO[2]
+                         net (fo=54, routed)          0.331     1.897    u_mut/gen_pipelined.st_r_reg[0][10]_i_22_n_5
+    SLICE_X24Y275        LUT4 (Prop_B6LUT_SLICEL_I3_O)
+                                                      0.051     1.948 r  u_mut/gen_pipelined.st_r[0][10]_i_36/O
+                         net (fo=1, routed)           0.009     1.957    u_mut/gen_pipelined.st_r[0][10]_i_36_n_0
+    SLICE_X24Y275        CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     2.143 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_21/CO[7]
+                         net (fo=1, routed)           0.026     2.169    u_mut/gen_pipelined.st_r_reg[0][10]_i_21_n_0
+    SLICE_X24Y276        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.184 r  u_mut/gen_pipelined.st_r_reg[0][18]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     2.210    u_mut/gen_pipelined.st_r_reg[0][18]_i_20_n_0
+    SLICE_X24Y277        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.225 r  u_mut/gen_pipelined.st_r_reg[0][26]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     2.251    u_mut/gen_pipelined.st_r_reg[0][26]_i_20_n_0
+    SLICE_X24Y278        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.266 r  u_mut/gen_pipelined.st_r_reg[0][34]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     2.292    u_mut/gen_pipelined.st_r_reg[0][34]_i_20_n_0
+    SLICE_X24Y279        CARRY8 (Prop_CARRY8_SLICEL_CI_O[7])
+                                                      0.116     2.408 r  u_mut/gen_pipelined.st_r_reg[0][42]_i_20/O[7]
+                         net (fo=9, routed)           0.242     2.650    u_mut/p_1_in[39]
+    SLICE_X23Y280        LUT4 (Prop_D6LUT_SLICEM_I1_O)
+                                                      0.099     2.749 r  u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_23/O
+                         net (fo=1, routed)           0.025     2.774    u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_23_n_0
+    SLICE_X23Y280        CARRY8 (Prop_CARRY8_SLICEM_S[3]_CO[7])
+                                                      0.163     2.937 r  u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_2/CO[7]
+                         net (fo=1, routed)           0.026     2.963    u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_2_n_0
+    SLICE_X23Y281        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.060     3.023 r  u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_1/CO[3]
+                         net (fo=292, routed)         0.251     3.274    u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_1_n_4
+    SLICE_X21Y282        LUT3 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.123     3.397 r  u_mut/gen_pipelined.st_r[0][14]_i_2/O
+                         net (fo=5, routed)           0.055     3.452    u_mut/gen_pipelined.st_r[0][14]_i_2_n_0
+    SLICE_X21Y282        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.125     3.577 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_45/O
+                         net (fo=1, routed)           0.195     3.772    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_45_n_0
+    SLICE_X22Y282        CARRY8 (Prop_CARRY8_SLICEL_DI[6]_CO[7])
+                                                      0.055     3.827 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_27/CO[7]
+                         net (fo=1, routed)           0.026     3.853    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_27_n_0
+    SLICE_X22Y283        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.868 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_10/CO[7]
+                         net (fo=1, routed)           0.026     3.894    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_10_n_0
+    SLICE_X22Y284        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.909 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.935    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_2_n_0
+    SLICE_X22Y285        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.060     3.995 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_1/CO[3]
+                         net (fo=188, routed)         0.228     4.224    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_1_n_4
+    SLICE_X20Y283        LUT5 (Prop_A6LUT_SLICEL_I1_O)
+                                                      0.050     4.274 r  u_mut/gen_pipelined.st_r[0][5]_i_2/O
+                         net (fo=4, routed)           0.333     4.607    u_mut/gen_pipelined.st_r[0][5]_i_2_n_0
+    SLICE_X26Y284        LUT6 (Prop_C6LUT_SLICEL_I4_O)
+                                                      0.096     4.703 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_56/O
+                         net (fo=1, routed)           0.010     4.713    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_56_n_0
+    SLICE_X26Y284        CARRY8 (Prop_CARRY8_SLICEL_S[2]_CO[7])
+                                                      0.155     4.868 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_26/CO[7]
+                         net (fo=1, routed)           0.026     4.894    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_26_n_0
+    SLICE_X26Y285        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     4.909 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_9/CO[7]
+                         net (fo=1, routed)           0.026     4.935    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_9_n_0
+    SLICE_X26Y286        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     4.950 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_2/CO[7]
+                         net (fo=1, routed)           0.026     4.976    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_2_n_0
+    SLICE_X26Y287        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     5.043 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_1/CO[3]
+                         net (fo=55, routed)          0.221     5.264    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_1_n_4
+    SLICE_X28Y288        LUT3 (Prop_C6LUT_SLICEL_I1_O)
+                                                      0.096     5.360 r  u_mut/gen_pipelined.st_r[0][5]_i_1/O
+                         net (fo=1, routed)           0.050     5.410    u_mut/p_13_in[5]
+    SLICE_X28Y288        FDRE                                         r  u_mut/gen_pipelined.st_r_reg[0][5]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.450     5.450 r  <hidden>
+                                                      0.000     5.450 r  clk
+                         net (fo=2077, unset)         0.020     5.470    u_mut/clk
+    SLICE_X28Y288        FDRE                                         r  u_mut/gen_pipelined.st_r_reg[0][5]/C
+                         clock pessimism              0.000     5.470    <hidden>
+                         clock uncertainty           -0.035     5.435    <hidden>
+    SLICE_X28Y288        FDRE (Setup_CFF_SLICEL_C_D)
+                                                      0.025     5.460    u_mut/gen_pipelined.st_r_reg[0][5]
+  -------------------------------------------------------------------
+                         required time                          5.460    <hidden>
+                         arrival time                          -5.410    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.049    <hidden>
+
+Slack (MET) :             0.055ns  (required time - arrival time)
+  Source:                 fpr_div_in1_tdata_r2_reg[14]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.725ns period=5.450ns})
+  Destination:            u_mut/gen_pipelined.st_r_reg[0][19]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.725ns period=5.450ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.450ns  (clk rise@5.450ns - clk rise@0.000ns)
+  Data Path Delay:        5.376ns  (logic 2.240ns (41.669%)  route 3.136ns (58.331%))
+  Logic Levels:           32  (CARRY8=23 LUT3=2 LUT4=3 LUT5=1 LUT6=3)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 5.470 - 5.450 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=2077, unset)         0.029     0.029    clk
+    SLICE_X28Y276        FDRE                                         r  fpr_div_in1_tdata_r2_reg[14]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X28Y276        FDRE (Prop_GFF_SLICEL_C_Q)
+                                                      0.079     0.108 r  fpr_div_in1_tdata_r2_reg[14]/Q
+                         net (fo=9, routed)           0.269     0.377    u_mut/fpr_div_in1_tdata[14]
+    SLICE_X27Y276        LUT4 (Prop_H6LUT_SLICEL_I2_O)
+                                                      0.090     0.467 r  u_mut/gen_pipelined.st_exp[0][7]_i_65/O
+                         net (fo=1, routed)           0.010     0.477    u_mut/gen_pipelined.st_exp[0][7]_i_65_n_0
+    SLICE_X27Y276        CARRY8 (Prop_CARRY8_SLICEL_S[7]_CO[7])
+                                                      0.115     0.592 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_40/CO[7]
+                         net (fo=1, routed)           0.026     0.618    u_mut/gen_pipelined.st_exp_reg[0][7]_i_40_n_0
+    SLICE_X27Y277        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     0.633 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_23/CO[7]
+                         net (fo=1, routed)           0.026     0.659    u_mut/gen_pipelined.st_exp_reg[0][7]_i_23_n_0
+    SLICE_X27Y278        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     0.674 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_18/CO[7]
+                         net (fo=1, routed)           0.026     0.700    u_mut/gen_pipelined.st_exp_reg[0][7]_i_18_n_0
+    SLICE_X27Y279        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[1])
+                                                      0.042     0.742 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_17/CO[1]
+                         net (fo=163, routed)         0.217     0.960    u_mut/p_1_out0
+    SLICE_X27Y279        LUT6 (Prop_G6LUT_SLICEL_I4_O)
+                                                      0.097     1.057 r  u_mut/gen_pipelined.st_r[0][10]_i_80/O
+                         net (fo=1, routed)           0.251     1.308    u_mut/gen_pipelined.st_r[0][10]_i_80_n_0
+    SLICE_X25Y275        CARRY8 (Prop_CARRY8_SLICEM_DI[4]_CO[7])
+                                                      0.093     1.401 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_60/CO[7]
+                         net (fo=1, routed)           0.026     1.427    u_mut/gen_pipelined.st_r_reg[0][10]_i_60_n_0
+    SLICE_X25Y276        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     1.442 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_43/CO[7]
+                         net (fo=1, routed)           0.026     1.468    u_mut/gen_pipelined.st_r_reg[0][10]_i_43_n_0
+    SLICE_X25Y277        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     1.483 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_37/CO[7]
+                         net (fo=1, routed)           0.026     1.509    u_mut/gen_pipelined.st_r_reg[0][10]_i_37_n_0
+    SLICE_X25Y278        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[2])
+                                                      0.057     1.566 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_22/CO[2]
+                         net (fo=54, routed)          0.331     1.897    u_mut/gen_pipelined.st_r_reg[0][10]_i_22_n_5
+    SLICE_X24Y275        LUT4 (Prop_B6LUT_SLICEL_I3_O)
+                                                      0.051     1.948 r  u_mut/gen_pipelined.st_r[0][10]_i_36/O
+                         net (fo=1, routed)           0.009     1.957    u_mut/gen_pipelined.st_r[0][10]_i_36_n_0
+    SLICE_X24Y275        CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     2.143 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_21/CO[7]
+                         net (fo=1, routed)           0.026     2.169    u_mut/gen_pipelined.st_r_reg[0][10]_i_21_n_0
+    SLICE_X24Y276        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.184 r  u_mut/gen_pipelined.st_r_reg[0][18]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     2.210    u_mut/gen_pipelined.st_r_reg[0][18]_i_20_n_0
+    SLICE_X24Y277        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.225 r  u_mut/gen_pipelined.st_r_reg[0][26]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     2.251    u_mut/gen_pipelined.st_r_reg[0][26]_i_20_n_0
+    SLICE_X24Y278        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.266 r  u_mut/gen_pipelined.st_r_reg[0][34]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     2.292    u_mut/gen_pipelined.st_r_reg[0][34]_i_20_n_0
+    SLICE_X24Y279        CARRY8 (Prop_CARRY8_SLICEL_CI_O[7])
+                                                      0.116     2.408 r  u_mut/gen_pipelined.st_r_reg[0][42]_i_20/O[7]
+                         net (fo=9, routed)           0.242     2.650    u_mut/p_1_in[39]
+    SLICE_X23Y280        LUT4 (Prop_D6LUT_SLICEM_I1_O)
+                                                      0.099     2.749 r  u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_23/O
+                         net (fo=1, routed)           0.025     2.774    u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_23_n_0
+    SLICE_X23Y280        CARRY8 (Prop_CARRY8_SLICEM_S[3]_CO[7])
+                                                      0.163     2.937 r  u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_2/CO[7]
+                         net (fo=1, routed)           0.026     2.963    u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_2_n_0
+    SLICE_X23Y281        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.060     3.023 r  u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_1/CO[3]
+                         net (fo=292, routed)         0.251     3.274    u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_1_n_4
+    SLICE_X21Y282        LUT3 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.123     3.397 r  u_mut/gen_pipelined.st_r[0][14]_i_2/O
+                         net (fo=5, routed)           0.055     3.452    u_mut/gen_pipelined.st_r[0][14]_i_2_n_0
+    SLICE_X21Y282        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.125     3.577 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_45/O
+                         net (fo=1, routed)           0.195     3.772    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_45_n_0
+    SLICE_X22Y282        CARRY8 (Prop_CARRY8_SLICEL_DI[6]_CO[7])
+                                                      0.055     3.827 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_27/CO[7]
+                         net (fo=1, routed)           0.026     3.853    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_27_n_0
+    SLICE_X22Y283        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.868 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_10/CO[7]
+                         net (fo=1, routed)           0.026     3.894    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_10_n_0
+    SLICE_X22Y284        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.909 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.935    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_2_n_0
+    SLICE_X22Y285        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.060     3.995 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_1/CO[3]
+                         net (fo=188, routed)         0.228     4.224    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_1_n_4
+    SLICE_X20Y283        LUT5 (Prop_A6LUT_SLICEL_I1_O)
+                                                      0.050     4.274 r  u_mut/gen_pipelined.st_r[0][5]_i_2/O
+                         net (fo=4, routed)           0.333     4.607    u_mut/gen_pipelined.st_r[0][5]_i_2_n_0
+    SLICE_X26Y284        LUT6 (Prop_C6LUT_SLICEL_I4_O)
+                                                      0.096     4.703 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_56/O
+                         net (fo=1, routed)           0.010     4.713    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_56_n_0
+    SLICE_X26Y284        CARRY8 (Prop_CARRY8_SLICEL_S[2]_CO[7])
+                                                      0.155     4.868 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_26/CO[7]
+                         net (fo=1, routed)           0.026     4.894    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_26_n_0
+    SLICE_X26Y285        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     4.909 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_9/CO[7]
+                         net (fo=1, routed)           0.026     4.935    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_9_n_0
+    SLICE_X26Y286        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     4.950 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_2/CO[7]
+                         net (fo=1, routed)           0.026     4.976    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_2_n_0
+    SLICE_X26Y287        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     5.043 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_1/CO[3]
+                         net (fo=55, routed)          0.216     5.259    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_1_n_4
+    SLICE_X26Y289        LUT3 (Prop_C6LUT_SLICEL_I1_O)
+                                                      0.096     5.355 r  u_mut/gen_pipelined.st_r[0][19]_i_1/O
+                         net (fo=1, routed)           0.050     5.405    u_mut/p_13_in[19]
+    SLICE_X26Y289        FDRE                                         r  u_mut/gen_pipelined.st_r_reg[0][19]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.450     5.450 r  <hidden>
+                                                      0.000     5.450 r  clk
+                         net (fo=2077, unset)         0.020     5.470    u_mut/clk
+    SLICE_X26Y289        FDRE                                         r  u_mut/gen_pipelined.st_r_reg[0][19]/C
+                         clock pessimism              0.000     5.470    <hidden>
+                         clock uncertainty           -0.035     5.435    <hidden>
+    SLICE_X26Y289        FDRE (Setup_CFF_SLICEL_C_D)
+                                                      0.025     5.460    u_mut/gen_pipelined.st_r_reg[0][19]
+  -------------------------------------------------------------------
+                         required time                          5.460    <hidden>
+                         arrival time                          -5.405    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.055    <hidden>
+
+Slack (MET) :             0.057ns  (required time - arrival time)
+  Source:                 fpr_div_in1_tdata_r2_reg[14]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.725ns period=5.450ns})
+  Destination:            u_mut/gen_pipelined.st_r_reg[0][51]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.725ns period=5.450ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.450ns  (clk rise@5.450ns - clk rise@0.000ns)
+  Data Path Delay:        5.373ns  (logic 2.194ns (40.831%)  route 3.179ns (59.169%))
+  Logic Levels:           32  (CARRY8=23 LUT3=2 LUT4=3 LUT5=1 LUT6=3)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 5.470 - 5.450 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=2077, unset)         0.029     0.029    clk
+    SLICE_X28Y276        FDRE                                         r  fpr_div_in1_tdata_r2_reg[14]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X28Y276        FDRE (Prop_GFF_SLICEL_C_Q)
+                                                      0.079     0.108 r  fpr_div_in1_tdata_r2_reg[14]/Q
+                         net (fo=9, routed)           0.269     0.377    u_mut/fpr_div_in1_tdata[14]
+    SLICE_X27Y276        LUT4 (Prop_H6LUT_SLICEL_I2_O)
+                                                      0.090     0.467 r  u_mut/gen_pipelined.st_exp[0][7]_i_65/O
+                         net (fo=1, routed)           0.010     0.477    u_mut/gen_pipelined.st_exp[0][7]_i_65_n_0
+    SLICE_X27Y276        CARRY8 (Prop_CARRY8_SLICEL_S[7]_CO[7])
+                                                      0.115     0.592 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_40/CO[7]
+                         net (fo=1, routed)           0.026     0.618    u_mut/gen_pipelined.st_exp_reg[0][7]_i_40_n_0
+    SLICE_X27Y277        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     0.633 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_23/CO[7]
+                         net (fo=1, routed)           0.026     0.659    u_mut/gen_pipelined.st_exp_reg[0][7]_i_23_n_0
+    SLICE_X27Y278        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     0.674 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_18/CO[7]
+                         net (fo=1, routed)           0.026     0.700    u_mut/gen_pipelined.st_exp_reg[0][7]_i_18_n_0
+    SLICE_X27Y279        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[1])
+                                                      0.042     0.742 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_17/CO[1]
+                         net (fo=163, routed)         0.217     0.960    u_mut/p_1_out0
+    SLICE_X27Y279        LUT6 (Prop_G6LUT_SLICEL_I4_O)
+                                                      0.097     1.057 r  u_mut/gen_pipelined.st_r[0][10]_i_80/O
+                         net (fo=1, routed)           0.251     1.308    u_mut/gen_pipelined.st_r[0][10]_i_80_n_0
+    SLICE_X25Y275        CARRY8 (Prop_CARRY8_SLICEM_DI[4]_CO[7])
+                                                      0.093     1.401 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_60/CO[7]
+                         net (fo=1, routed)           0.026     1.427    u_mut/gen_pipelined.st_r_reg[0][10]_i_60_n_0
+    SLICE_X25Y276        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     1.442 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_43/CO[7]
+                         net (fo=1, routed)           0.026     1.468    u_mut/gen_pipelined.st_r_reg[0][10]_i_43_n_0
+    SLICE_X25Y277        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     1.483 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_37/CO[7]
+                         net (fo=1, routed)           0.026     1.509    u_mut/gen_pipelined.st_r_reg[0][10]_i_37_n_0
+    SLICE_X25Y278        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[2])
+                                                      0.057     1.566 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_22/CO[2]
+                         net (fo=54, routed)          0.331     1.897    u_mut/gen_pipelined.st_r_reg[0][10]_i_22_n_5
+    SLICE_X24Y275        LUT4 (Prop_B6LUT_SLICEL_I3_O)
+                                                      0.051     1.948 r  u_mut/gen_pipelined.st_r[0][10]_i_36/O
+                         net (fo=1, routed)           0.009     1.957    u_mut/gen_pipelined.st_r[0][10]_i_36_n_0
+    SLICE_X24Y275        CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     2.143 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_21/CO[7]
+                         net (fo=1, routed)           0.026     2.169    u_mut/gen_pipelined.st_r_reg[0][10]_i_21_n_0
+    SLICE_X24Y276        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.184 r  u_mut/gen_pipelined.st_r_reg[0][18]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     2.210    u_mut/gen_pipelined.st_r_reg[0][18]_i_20_n_0
+    SLICE_X24Y277        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.225 r  u_mut/gen_pipelined.st_r_reg[0][26]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     2.251    u_mut/gen_pipelined.st_r_reg[0][26]_i_20_n_0
+    SLICE_X24Y278        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.266 r  u_mut/gen_pipelined.st_r_reg[0][34]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     2.292    u_mut/gen_pipelined.st_r_reg[0][34]_i_20_n_0
+    SLICE_X24Y279        CARRY8 (Prop_CARRY8_SLICEL_CI_O[7])
+                                                      0.116     2.408 r  u_mut/gen_pipelined.st_r_reg[0][42]_i_20/O[7]
+                         net (fo=9, routed)           0.242     2.650    u_mut/p_1_in[39]
+    SLICE_X23Y280        LUT4 (Prop_D6LUT_SLICEM_I1_O)
+                                                      0.099     2.749 r  u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_23/O
+                         net (fo=1, routed)           0.025     2.774    u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_23_n_0
+    SLICE_X23Y280        CARRY8 (Prop_CARRY8_SLICEM_S[3]_CO[7])
+                                                      0.163     2.937 r  u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_2/CO[7]
+                         net (fo=1, routed)           0.026     2.963    u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_2_n_0
+    SLICE_X23Y281        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.060     3.023 r  u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_1/CO[3]
+                         net (fo=292, routed)         0.251     3.274    u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_1_n_4
+    SLICE_X21Y282        LUT3 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.123     3.397 r  u_mut/gen_pipelined.st_r[0][14]_i_2/O
+                         net (fo=5, routed)           0.055     3.452    u_mut/gen_pipelined.st_r[0][14]_i_2_n_0
+    SLICE_X21Y282        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.125     3.577 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_45/O
+                         net (fo=1, routed)           0.195     3.772    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_45_n_0
+    SLICE_X22Y282        CARRY8 (Prop_CARRY8_SLICEL_DI[6]_CO[7])
+                                                      0.055     3.827 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_27/CO[7]
+                         net (fo=1, routed)           0.026     3.853    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_27_n_0
+    SLICE_X22Y283        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.868 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_10/CO[7]
+                         net (fo=1, routed)           0.026     3.894    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_10_n_0
+    SLICE_X22Y284        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.909 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.935    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_2_n_0
+    SLICE_X22Y285        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.060     3.995 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_1/CO[3]
+                         net (fo=188, routed)         0.228     4.224    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_1_n_4
+    SLICE_X20Y283        LUT5 (Prop_A6LUT_SLICEL_I1_O)
+                                                      0.050     4.274 r  u_mut/gen_pipelined.st_r[0][5]_i_2/O
+                         net (fo=4, routed)           0.333     4.607    u_mut/gen_pipelined.st_r[0][5]_i_2_n_0
+    SLICE_X26Y284        LUT6 (Prop_C6LUT_SLICEL_I4_O)
+                                                      0.096     4.703 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_56/O
+                         net (fo=1, routed)           0.010     4.713    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_56_n_0
+    SLICE_X26Y284        CARRY8 (Prop_CARRY8_SLICEL_S[2]_CO[7])
+                                                      0.155     4.868 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_26/CO[7]
+                         net (fo=1, routed)           0.026     4.894    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_26_n_0
+    SLICE_X26Y285        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     4.909 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_9/CO[7]
+                         net (fo=1, routed)           0.026     4.935    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_9_n_0
+    SLICE_X26Y286        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     4.950 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_2/CO[7]
+                         net (fo=1, routed)           0.026     4.976    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_2_n_0
+    SLICE_X26Y287        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     5.043 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_1/CO[3]
+                         net (fo=55, routed)          0.262     5.304    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_1_n_4
+    SLICE_X26Y289        LUT3 (Prop_G6LUT_SLICEL_I1_O)
+                                                      0.050     5.354 r  u_mut/gen_pipelined.st_r[0][51]_i_1/O
+                         net (fo=1, routed)           0.048     5.402    u_mut/p_13_in[51]
+    SLICE_X26Y289        FDRE                                         r  u_mut/gen_pipelined.st_r_reg[0][51]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.450     5.450 r  <hidden>
+                                                      0.000     5.450 r  clk
+                         net (fo=2077, unset)         0.020     5.470    u_mut/clk
+    SLICE_X26Y289        FDRE                                         r  u_mut/gen_pipelined.st_r_reg[0][51]/C
+                         clock pessimism              0.000     5.470    <hidden>
+                         clock uncertainty           -0.035     5.435    <hidden>
+    SLICE_X26Y289        FDRE (Setup_GFF_SLICEL_C_D)
+                                                      0.025     5.460    u_mut/gen_pipelined.st_r_reg[0][51]
+  -------------------------------------------------------------------
+                         required time                          5.460    <hidden>
+                         arrival time                          -5.402    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.057    <hidden>
+
+Slack (MET) :             0.058ns  (required time - arrival time)
+  Source:                 fpr_div_in1_tdata_r2_reg[14]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.725ns period=5.450ns})
+  Destination:            u_mut/gen_pipelined.st_r_reg[0][8]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.725ns period=5.450ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.450ns  (clk rise@5.450ns - clk rise@0.000ns)
+  Data Path Delay:        5.373ns  (logic 2.234ns (41.579%)  route 3.139ns (58.421%))
+  Logic Levels:           32  (CARRY8=23 LUT3=1 LUT4=3 LUT5=2 LUT6=3)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 5.470 - 5.450 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=2077, unset)         0.029     0.029    clk
+    SLICE_X28Y276        FDRE                                         r  fpr_div_in1_tdata_r2_reg[14]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X28Y276        FDRE (Prop_GFF_SLICEL_C_Q)
+                                                      0.079     0.108 r  fpr_div_in1_tdata_r2_reg[14]/Q
+                         net (fo=9, routed)           0.269     0.377    u_mut/fpr_div_in1_tdata[14]
+    SLICE_X27Y276        LUT4 (Prop_H6LUT_SLICEL_I2_O)
+                                                      0.090     0.467 r  u_mut/gen_pipelined.st_exp[0][7]_i_65/O
+                         net (fo=1, routed)           0.010     0.477    u_mut/gen_pipelined.st_exp[0][7]_i_65_n_0
+    SLICE_X27Y276        CARRY8 (Prop_CARRY8_SLICEL_S[7]_CO[7])
+                                                      0.115     0.592 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_40/CO[7]
+                         net (fo=1, routed)           0.026     0.618    u_mut/gen_pipelined.st_exp_reg[0][7]_i_40_n_0
+    SLICE_X27Y277        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     0.633 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_23/CO[7]
+                         net (fo=1, routed)           0.026     0.659    u_mut/gen_pipelined.st_exp_reg[0][7]_i_23_n_0
+    SLICE_X27Y278        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     0.674 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_18/CO[7]
+                         net (fo=1, routed)           0.026     0.700    u_mut/gen_pipelined.st_exp_reg[0][7]_i_18_n_0
+    SLICE_X27Y279        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[1])
+                                                      0.042     0.742 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_17/CO[1]
+                         net (fo=163, routed)         0.217     0.960    u_mut/p_1_out0
+    SLICE_X27Y279        LUT6 (Prop_G6LUT_SLICEL_I4_O)
+                                                      0.097     1.057 r  u_mut/gen_pipelined.st_r[0][10]_i_80/O
+                         net (fo=1, routed)           0.251     1.308    u_mut/gen_pipelined.st_r[0][10]_i_80_n_0
+    SLICE_X25Y275        CARRY8 (Prop_CARRY8_SLICEM_DI[4]_CO[7])
+                                                      0.093     1.401 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_60/CO[7]
+                         net (fo=1, routed)           0.026     1.427    u_mut/gen_pipelined.st_r_reg[0][10]_i_60_n_0
+    SLICE_X25Y276        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     1.442 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_43/CO[7]
+                         net (fo=1, routed)           0.026     1.468    u_mut/gen_pipelined.st_r_reg[0][10]_i_43_n_0
+    SLICE_X25Y277        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     1.483 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_37/CO[7]
+                         net (fo=1, routed)           0.026     1.509    u_mut/gen_pipelined.st_r_reg[0][10]_i_37_n_0
+    SLICE_X25Y278        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[2])
+                                                      0.057     1.566 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_22/CO[2]
+                         net (fo=54, routed)          0.331     1.897    u_mut/gen_pipelined.st_r_reg[0][10]_i_22_n_5
+    SLICE_X24Y275        LUT4 (Prop_B6LUT_SLICEL_I3_O)
+                                                      0.051     1.948 r  u_mut/gen_pipelined.st_r[0][10]_i_36/O
+                         net (fo=1, routed)           0.009     1.957    u_mut/gen_pipelined.st_r[0][10]_i_36_n_0
+    SLICE_X24Y275        CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     2.143 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_21/CO[7]
+                         net (fo=1, routed)           0.026     2.169    u_mut/gen_pipelined.st_r_reg[0][10]_i_21_n_0
+    SLICE_X24Y276        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.184 r  u_mut/gen_pipelined.st_r_reg[0][18]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     2.210    u_mut/gen_pipelined.st_r_reg[0][18]_i_20_n_0
+    SLICE_X24Y277        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.225 r  u_mut/gen_pipelined.st_r_reg[0][26]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     2.251    u_mut/gen_pipelined.st_r_reg[0][26]_i_20_n_0
+    SLICE_X24Y278        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.266 r  u_mut/gen_pipelined.st_r_reg[0][34]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     2.292    u_mut/gen_pipelined.st_r_reg[0][34]_i_20_n_0
+    SLICE_X24Y279        CARRY8 (Prop_CARRY8_SLICEL_CI_O[7])
+                                                      0.116     2.408 r  u_mut/gen_pipelined.st_r_reg[0][42]_i_20/O[7]
+                         net (fo=9, routed)           0.242     2.650    u_mut/p_1_in[39]
+    SLICE_X23Y280        LUT4 (Prop_D6LUT_SLICEM_I1_O)
+                                                      0.099     2.749 r  u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_23/O
+                         net (fo=1, routed)           0.025     2.774    u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_23_n_0
+    SLICE_X23Y280        CARRY8 (Prop_CARRY8_SLICEM_S[3]_CO[7])
+                                                      0.163     2.937 r  u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_2/CO[7]
+                         net (fo=1, routed)           0.026     2.963    u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_2_n_0
+    SLICE_X23Y281        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.060     3.023 r  u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_1/CO[3]
+                         net (fo=292, routed)         0.251     3.274    u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_1_n_4
+    SLICE_X21Y282        LUT3 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.123     3.397 r  u_mut/gen_pipelined.st_r[0][14]_i_2/O
+                         net (fo=5, routed)           0.055     3.452    u_mut/gen_pipelined.st_r[0][14]_i_2_n_0
+    SLICE_X21Y282        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.125     3.577 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_45/O
+                         net (fo=1, routed)           0.195     3.772    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_45_n_0
+    SLICE_X22Y282        CARRY8 (Prop_CARRY8_SLICEL_DI[6]_CO[7])
+                                                      0.055     3.827 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_27/CO[7]
+                         net (fo=1, routed)           0.026     3.853    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_27_n_0
+    SLICE_X22Y283        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.868 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_10/CO[7]
+                         net (fo=1, routed)           0.026     3.894    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_10_n_0
+    SLICE_X22Y284        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.909 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.935    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_2_n_0
+    SLICE_X22Y285        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.060     3.995 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_1/CO[3]
+                         net (fo=188, routed)         0.228     4.224    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_1_n_4
+    SLICE_X20Y283        LUT5 (Prop_A6LUT_SLICEL_I1_O)
+                                                      0.050     4.274 r  u_mut/gen_pipelined.st_r[0][5]_i_2/O
+                         net (fo=4, routed)           0.333     4.607    u_mut/gen_pipelined.st_r[0][5]_i_2_n_0
+    SLICE_X26Y284        LUT6 (Prop_C6LUT_SLICEL_I4_O)
+                                                      0.096     4.703 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_56/O
+                         net (fo=1, routed)           0.010     4.713    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_56_n_0
+    SLICE_X26Y284        CARRY8 (Prop_CARRY8_SLICEL_S[2]_CO[7])
+                                                      0.155     4.868 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_26/CO[7]
+                         net (fo=1, routed)           0.026     4.894    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_26_n_0
+    SLICE_X26Y285        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     4.909 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_9/CO[7]
+                         net (fo=1, routed)           0.026     4.935    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_9_n_0
+    SLICE_X26Y286        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     4.950 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_2/CO[7]
+                         net (fo=1, routed)           0.026     4.976    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_2_n_0
+    SLICE_X26Y287        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     5.043 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_1/CO[3]
+                         net (fo=55, routed)          0.220     5.263    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_1_n_4
+    SLICE_X27Y289        LUT5 (Prop_B6LUT_SLICEL_I1_O)
+                                                      0.090     5.353 r  u_mut/gen_pipelined.st_r[0][8]_i_1/O
+                         net (fo=1, routed)           0.049     5.402    u_mut/p_13_in[8]
+    SLICE_X27Y289        FDRE                                         r  u_mut/gen_pipelined.st_r_reg[0][8]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.450     5.450 r  <hidden>
+                                                      0.000     5.450 r  clk
+                         net (fo=2077, unset)         0.020     5.470    u_mut/clk
+    SLICE_X27Y289        FDRE                                         r  u_mut/gen_pipelined.st_r_reg[0][8]/C
+                         clock pessimism              0.000     5.470    <hidden>
+                         clock uncertainty           -0.035     5.435    <hidden>
+    SLICE_X27Y289        FDRE (Setup_BFF_SLICEL_C_D)
+                                                      0.025     5.460    u_mut/gen_pipelined.st_r_reg[0][8]
+  -------------------------------------------------------------------
+                         required time                          5.460    <hidden>
+                         arrival time                          -5.402    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.058    <hidden>
+
+Slack (MET) :             0.058ns  (required time - arrival time)
+  Source:                 fpr_div_in1_tdata_r2_reg[14]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.725ns period=5.450ns})
+  Destination:            u_mut/gen_pipelined.st_r_reg[0][43]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.725ns period=5.450ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.450ns  (clk rise@5.450ns - clk rise@0.000ns)
+  Data Path Delay:        5.372ns  (logic 2.242ns (41.732%)  route 3.130ns (58.268%))
+  Logic Levels:           32  (CARRY8=23 LUT3=2 LUT4=3 LUT5=1 LUT6=3)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 5.470 - 5.450 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=2077, unset)         0.029     0.029    clk
+    SLICE_X28Y276        FDRE                                         r  fpr_div_in1_tdata_r2_reg[14]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X28Y276        FDRE (Prop_GFF_SLICEL_C_Q)
+                                                      0.079     0.108 r  fpr_div_in1_tdata_r2_reg[14]/Q
+                         net (fo=9, routed)           0.269     0.377    u_mut/fpr_div_in1_tdata[14]
+    SLICE_X27Y276        LUT4 (Prop_H6LUT_SLICEL_I2_O)
+                                                      0.090     0.467 r  u_mut/gen_pipelined.st_exp[0][7]_i_65/O
+                         net (fo=1, routed)           0.010     0.477    u_mut/gen_pipelined.st_exp[0][7]_i_65_n_0
+    SLICE_X27Y276        CARRY8 (Prop_CARRY8_SLICEL_S[7]_CO[7])
+                                                      0.115     0.592 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_40/CO[7]
+                         net (fo=1, routed)           0.026     0.618    u_mut/gen_pipelined.st_exp_reg[0][7]_i_40_n_0
+    SLICE_X27Y277        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     0.633 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_23/CO[7]
+                         net (fo=1, routed)           0.026     0.659    u_mut/gen_pipelined.st_exp_reg[0][7]_i_23_n_0
+    SLICE_X27Y278        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     0.674 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_18/CO[7]
+                         net (fo=1, routed)           0.026     0.700    u_mut/gen_pipelined.st_exp_reg[0][7]_i_18_n_0
+    SLICE_X27Y279        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[1])
+                                                      0.042     0.742 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_17/CO[1]
+                         net (fo=163, routed)         0.217     0.960    u_mut/p_1_out0
+    SLICE_X27Y279        LUT6 (Prop_G6LUT_SLICEL_I4_O)
+                                                      0.097     1.057 r  u_mut/gen_pipelined.st_r[0][10]_i_80/O
+                         net (fo=1, routed)           0.251     1.308    u_mut/gen_pipelined.st_r[0][10]_i_80_n_0
+    SLICE_X25Y275        CARRY8 (Prop_CARRY8_SLICEM_DI[4]_CO[7])
+                                                      0.093     1.401 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_60/CO[7]
+                         net (fo=1, routed)           0.026     1.427    u_mut/gen_pipelined.st_r_reg[0][10]_i_60_n_0
+    SLICE_X25Y276        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     1.442 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_43/CO[7]
+                         net (fo=1, routed)           0.026     1.468    u_mut/gen_pipelined.st_r_reg[0][10]_i_43_n_0
+    SLICE_X25Y277        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     1.483 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_37/CO[7]
+                         net (fo=1, routed)           0.026     1.509    u_mut/gen_pipelined.st_r_reg[0][10]_i_37_n_0
+    SLICE_X25Y278        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[2])
+                                                      0.057     1.566 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_22/CO[2]
+                         net (fo=54, routed)          0.331     1.897    u_mut/gen_pipelined.st_r_reg[0][10]_i_22_n_5
+    SLICE_X24Y275        LUT4 (Prop_B6LUT_SLICEL_I3_O)
+                                                      0.051     1.948 r  u_mut/gen_pipelined.st_r[0][10]_i_36/O
+                         net (fo=1, routed)           0.009     1.957    u_mut/gen_pipelined.st_r[0][10]_i_36_n_0
+    SLICE_X24Y275        CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     2.143 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_21/CO[7]
+                         net (fo=1, routed)           0.026     2.169    u_mut/gen_pipelined.st_r_reg[0][10]_i_21_n_0
+    SLICE_X24Y276        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.184 r  u_mut/gen_pipelined.st_r_reg[0][18]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     2.210    u_mut/gen_pipelined.st_r_reg[0][18]_i_20_n_0
+    SLICE_X24Y277        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.225 r  u_mut/gen_pipelined.st_r_reg[0][26]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     2.251    u_mut/gen_pipelined.st_r_reg[0][26]_i_20_n_0
+    SLICE_X24Y278        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.266 r  u_mut/gen_pipelined.st_r_reg[0][34]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     2.292    u_mut/gen_pipelined.st_r_reg[0][34]_i_20_n_0
+    SLICE_X24Y279        CARRY8 (Prop_CARRY8_SLICEL_CI_O[7])
+                                                      0.116     2.408 r  u_mut/gen_pipelined.st_r_reg[0][42]_i_20/O[7]
+                         net (fo=9, routed)           0.242     2.650    u_mut/p_1_in[39]
+    SLICE_X23Y280        LUT4 (Prop_D6LUT_SLICEM_I1_O)
+                                                      0.099     2.749 r  u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_23/O
+                         net (fo=1, routed)           0.025     2.774    u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_23_n_0
+    SLICE_X23Y280        CARRY8 (Prop_CARRY8_SLICEM_S[3]_CO[7])
+                                                      0.163     2.937 r  u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_2/CO[7]
+                         net (fo=1, routed)           0.026     2.963    u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_2_n_0
+    SLICE_X23Y281        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.060     3.023 r  u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_1/CO[3]
+                         net (fo=292, routed)         0.251     3.274    u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_1_n_4
+    SLICE_X21Y282        LUT3 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.123     3.397 r  u_mut/gen_pipelined.st_r[0][14]_i_2/O
+                         net (fo=5, routed)           0.055     3.452    u_mut/gen_pipelined.st_r[0][14]_i_2_n_0
+    SLICE_X21Y282        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.125     3.577 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_45/O
+                         net (fo=1, routed)           0.195     3.772    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_45_n_0
+    SLICE_X22Y282        CARRY8 (Prop_CARRY8_SLICEL_DI[6]_CO[7])
+                                                      0.055     3.827 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_27/CO[7]
+                         net (fo=1, routed)           0.026     3.853    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_27_n_0
+    SLICE_X22Y283        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.868 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_10/CO[7]
+                         net (fo=1, routed)           0.026     3.894    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_10_n_0
+    SLICE_X22Y284        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.909 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.935    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_2_n_0
+    SLICE_X22Y285        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.060     3.995 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_1/CO[3]
+                         net (fo=188, routed)         0.228     4.224    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_1_n_4
+    SLICE_X20Y283        LUT5 (Prop_A6LUT_SLICEL_I1_O)
+                                                      0.050     4.274 r  u_mut/gen_pipelined.st_r[0][5]_i_2/O
+                         net (fo=4, routed)           0.333     4.607    u_mut/gen_pipelined.st_r[0][5]_i_2_n_0
+    SLICE_X26Y284        LUT6 (Prop_C6LUT_SLICEL_I4_O)
+                                                      0.096     4.703 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_56/O
+                         net (fo=1, routed)           0.010     4.713    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_56_n_0
+    SLICE_X26Y284        CARRY8 (Prop_CARRY8_SLICEL_S[2]_CO[7])
+                                                      0.155     4.868 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_26/CO[7]
+                         net (fo=1, routed)           0.026     4.894    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_26_n_0
+    SLICE_X26Y285        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     4.909 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_9/CO[7]
+                         net (fo=1, routed)           0.026     4.935    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_9_n_0
+    SLICE_X26Y286        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     4.950 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_2/CO[7]
+                         net (fo=1, routed)           0.026     4.976    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_2_n_0
+    SLICE_X26Y287        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     5.043 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_1/CO[3]
+                         net (fo=55, routed)          0.213     5.255    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_1_n_4
+    SLICE_X26Y289        LUT3 (Prop_A6LUT_SLICEL_I1_O)
+                                                      0.098     5.353 r  u_mut/gen_pipelined.st_r[0][43]_i_1/O
+                         net (fo=1, routed)           0.048     5.401    u_mut/p_13_in[43]
+    SLICE_X26Y289        FDRE                                         r  u_mut/gen_pipelined.st_r_reg[0][43]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.450     5.450 r  <hidden>
+                                                      0.000     5.450 r  clk
+                         net (fo=2077, unset)         0.020     5.470    u_mut/clk
+    SLICE_X26Y289        FDRE                                         r  u_mut/gen_pipelined.st_r_reg[0][43]/C
+                         clock pessimism              0.000     5.470    <hidden>
+                         clock uncertainty           -0.035     5.435    <hidden>
+    SLICE_X26Y289        FDRE (Setup_AFF_SLICEL_C_D)
+                                                      0.025     5.460    u_mut/gen_pipelined.st_r_reg[0][43]
+  -------------------------------------------------------------------
+                         required time                          5.460    <hidden>
+                         arrival time                          -5.401    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.058    <hidden>
+
+Slack (MET) :             0.059ns  (required time - arrival time)
+  Source:                 fpr_div_in1_tdata_r2_reg[14]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.725ns period=5.450ns})
+  Destination:            u_mut/gen_pipelined.st_r_reg[0][9]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.725ns period=5.450ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.450ns  (clk rise@5.450ns - clk rise@0.000ns)
+  Data Path Delay:        5.372ns  (logic 2.243ns (41.753%)  route 3.129ns (58.247%))
+  Logic Levels:           32  (CARRY8=23 LUT3=2 LUT4=3 LUT5=1 LUT6=3)
+  Clock Path Skew:        -0.009ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.020ns = ( 5.470 - 5.450 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=2077, unset)         0.029     0.029    clk
+    SLICE_X28Y276        FDRE                                         r  fpr_div_in1_tdata_r2_reg[14]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X28Y276        FDRE (Prop_GFF_SLICEL_C_Q)
+                                                      0.079     0.108 r  fpr_div_in1_tdata_r2_reg[14]/Q
+                         net (fo=9, routed)           0.269     0.377    u_mut/fpr_div_in1_tdata[14]
+    SLICE_X27Y276        LUT4 (Prop_H6LUT_SLICEL_I2_O)
+                                                      0.090     0.467 r  u_mut/gen_pipelined.st_exp[0][7]_i_65/O
+                         net (fo=1, routed)           0.010     0.477    u_mut/gen_pipelined.st_exp[0][7]_i_65_n_0
+    SLICE_X27Y276        CARRY8 (Prop_CARRY8_SLICEL_S[7]_CO[7])
+                                                      0.115     0.592 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_40/CO[7]
+                         net (fo=1, routed)           0.026     0.618    u_mut/gen_pipelined.st_exp_reg[0][7]_i_40_n_0
+    SLICE_X27Y277        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     0.633 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_23/CO[7]
+                         net (fo=1, routed)           0.026     0.659    u_mut/gen_pipelined.st_exp_reg[0][7]_i_23_n_0
+    SLICE_X27Y278        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     0.674 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_18/CO[7]
+                         net (fo=1, routed)           0.026     0.700    u_mut/gen_pipelined.st_exp_reg[0][7]_i_18_n_0
+    SLICE_X27Y279        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[1])
+                                                      0.042     0.742 r  u_mut/gen_pipelined.st_exp_reg[0][7]_i_17/CO[1]
+                         net (fo=163, routed)         0.217     0.960    u_mut/p_1_out0
+    SLICE_X27Y279        LUT6 (Prop_G6LUT_SLICEL_I4_O)
+                                                      0.097     1.057 r  u_mut/gen_pipelined.st_r[0][10]_i_80/O
+                         net (fo=1, routed)           0.251     1.308    u_mut/gen_pipelined.st_r[0][10]_i_80_n_0
+    SLICE_X25Y275        CARRY8 (Prop_CARRY8_SLICEM_DI[4]_CO[7])
+                                                      0.093     1.401 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_60/CO[7]
+                         net (fo=1, routed)           0.026     1.427    u_mut/gen_pipelined.st_r_reg[0][10]_i_60_n_0
+    SLICE_X25Y276        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     1.442 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_43/CO[7]
+                         net (fo=1, routed)           0.026     1.468    u_mut/gen_pipelined.st_r_reg[0][10]_i_43_n_0
+    SLICE_X25Y277        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[7])
+                                                      0.015     1.483 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_37/CO[7]
+                         net (fo=1, routed)           0.026     1.509    u_mut/gen_pipelined.st_r_reg[0][10]_i_37_n_0
+    SLICE_X25Y278        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[2])
+                                                      0.057     1.566 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_22/CO[2]
+                         net (fo=54, routed)          0.331     1.897    u_mut/gen_pipelined.st_r_reg[0][10]_i_22_n_5
+    SLICE_X24Y275        LUT4 (Prop_B6LUT_SLICEL_I3_O)
+                                                      0.051     1.948 r  u_mut/gen_pipelined.st_r[0][10]_i_36/O
+                         net (fo=1, routed)           0.009     1.957    u_mut/gen_pipelined.st_r[0][10]_i_36_n_0
+    SLICE_X24Y275        CARRY8 (Prop_CARRY8_SLICEL_S[1]_CO[7])
+                                                      0.186     2.143 r  u_mut/gen_pipelined.st_r_reg[0][10]_i_21/CO[7]
+                         net (fo=1, routed)           0.026     2.169    u_mut/gen_pipelined.st_r_reg[0][10]_i_21_n_0
+    SLICE_X24Y276        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.184 r  u_mut/gen_pipelined.st_r_reg[0][18]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     2.210    u_mut/gen_pipelined.st_r_reg[0][18]_i_20_n_0
+    SLICE_X24Y277        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.225 r  u_mut/gen_pipelined.st_r_reg[0][26]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     2.251    u_mut/gen_pipelined.st_r_reg[0][26]_i_20_n_0
+    SLICE_X24Y278        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     2.266 r  u_mut/gen_pipelined.st_r_reg[0][34]_i_20/CO[7]
+                         net (fo=1, routed)           0.026     2.292    u_mut/gen_pipelined.st_r_reg[0][34]_i_20_n_0
+    SLICE_X24Y279        CARRY8 (Prop_CARRY8_SLICEL_CI_O[7])
+                                                      0.116     2.408 r  u_mut/gen_pipelined.st_r_reg[0][42]_i_20/O[7]
+                         net (fo=9, routed)           0.242     2.650    u_mut/p_1_in[39]
+    SLICE_X23Y280        LUT4 (Prop_D6LUT_SLICEM_I1_O)
+                                                      0.099     2.749 r  u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_23/O
+                         net (fo=1, routed)           0.025     2.774    u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_23_n_0
+    SLICE_X23Y280        CARRY8 (Prop_CARRY8_SLICEM_S[3]_CO[7])
+                                                      0.163     2.937 r  u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_2/CO[7]
+                         net (fo=1, routed)           0.026     2.963    u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_2_n_0
+    SLICE_X23Y281        CARRY8 (Prop_CARRY8_SLICEM_CI_CO[3])
+                                                      0.060     3.023 r  u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_1/CO[3]
+                         net (fo=292, routed)         0.251     3.274    u_mut/gen_pipelined.st_q_reg[12][50]_srl13_i_1_n_4
+    SLICE_X21Y282        LUT3 (Prop_F6LUT_SLICEM_I1_O)
+                                                      0.123     3.397 r  u_mut/gen_pipelined.st_r[0][14]_i_2/O
+                         net (fo=5, routed)           0.055     3.452    u_mut/gen_pipelined.st_r[0][14]_i_2_n_0
+    SLICE_X21Y282        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.125     3.577 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_45/O
+                         net (fo=1, routed)           0.195     3.772    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_45_n_0
+    SLICE_X22Y282        CARRY8 (Prop_CARRY8_SLICEL_DI[6]_CO[7])
+                                                      0.055     3.827 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_27/CO[7]
+                         net (fo=1, routed)           0.026     3.853    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_27_n_0
+    SLICE_X22Y283        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.868 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_10/CO[7]
+                         net (fo=1, routed)           0.026     3.894    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_10_n_0
+    SLICE_X22Y284        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     3.909 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_2/CO[7]
+                         net (fo=1, routed)           0.026     3.935    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_2_n_0
+    SLICE_X22Y285        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.060     3.995 r  u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_1/CO[3]
+                         net (fo=188, routed)         0.228     4.224    u_mut/gen_pipelined.st_q_reg[12][49]_srl13_i_1_n_4
+    SLICE_X20Y283        LUT5 (Prop_A6LUT_SLICEL_I1_O)
+                                                      0.050     4.274 r  u_mut/gen_pipelined.st_r[0][5]_i_2/O
+                         net (fo=4, routed)           0.333     4.607    u_mut/gen_pipelined.st_r[0][5]_i_2_n_0
+    SLICE_X26Y284        LUT6 (Prop_C6LUT_SLICEL_I4_O)
+                                                      0.096     4.703 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_56/O
+                         net (fo=1, routed)           0.010     4.713    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_56_n_0
+    SLICE_X26Y284        CARRY8 (Prop_CARRY8_SLICEL_S[2]_CO[7])
+                                                      0.155     4.868 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_26/CO[7]
+                         net (fo=1, routed)           0.026     4.894    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_26_n_0
+    SLICE_X26Y285        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     4.909 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_9/CO[7]
+                         net (fo=1, routed)           0.026     4.935    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_9_n_0
+    SLICE_X26Y286        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.015     4.950 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_2/CO[7]
+                         net (fo=1, routed)           0.026     4.976    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_2_n_0
+    SLICE_X26Y287        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[3])
+                                                      0.067     5.043 r  u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_1/CO[3]
+                         net (fo=55, routed)          0.213     5.256    u_mut/gen_pipelined.st_q_reg[12][48]_srl13_i_1_n_4
+    SLICE_X27Y287        LUT3 (Prop_E6LUT_SLICEL_I1_O)
+                                                      0.099     5.355 r  u_mut/gen_pipelined.st_r[0][9]_i_1/O
+                         net (fo=1, routed)           0.046     5.401    u_mut/p_13_in[9]
+    SLICE_X27Y287        FDRE                                         r  u_mut/gen_pipelined.st_r_reg[0][9]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.450     5.450 r  <hidden>
+                                                      0.000     5.450 r  clk
+                         net (fo=2077, unset)         0.020     5.470    u_mut/clk
+    SLICE_X27Y287        FDRE                                         r  u_mut/gen_pipelined.st_r_reg[0][9]/C
+                         clock pessimism              0.000     5.470    <hidden>
+                         clock uncertainty           -0.035     5.435    <hidden>
+    SLICE_X27Y287        FDRE (Setup_EFF_SLICEL_C_D)
+                                                      0.025     5.460    u_mut/gen_pipelined.st_r_reg[0][9]
+  -------------------------------------------------------------------
+                         required time                          5.460    <hidden>
+                         arrival time                          -5.401    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.059    <hidden>
+
+
+
+

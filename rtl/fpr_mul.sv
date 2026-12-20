@@ -17,6 +17,8 @@ Designer: Sharath Pendyala
 //                    N = 53). uint64_mult_result is ignored and can be tied to 0.
 module fpr_mul #(
   parameter DEBUG = 0,
+  parameter OUT_LOAD_EN = 0, // 1: the output data register only loads when in_tvalid = 1 (fpr_butterfly)
+  parameter FF_MCP = 1,      // ff_mcp attribute of the output data register (fpr_butterfly multicycle)
   parameter INTERNAL_MULT = 0
 ) (
   input  wire         clk,
@@ -57,6 +59,17 @@ module fpr_mul #(
   wire [51:0] out_mant;
   wire [63:0] out_tdata;
 
+  // A multicycle register (count > 1) is pure data: no reset, its load on the clock enable (direct_enable on the
+  // load signal, extract_enable) and all data logic on D (extract_reset = "no"), so the multicycle constraint on
+  // D covers exactly the data paths and the load keeps 1-cycle timing. constraints/falconfloat_mcp.tcl checks
+  // this in the netlist and leaves any register that does not match at 1 cycle.
+  localparam XR_OUT = (FF_MCP > 1) ? "no" : "yes";
+  localparam XE_OUT = "yes";
+  localparam DE_OUT = (FF_MCP > 1) ? "yes" : "no";
+  (* direct_enable = DE_OUT *) wire out_load;
+  assign out_load = !OUT_LOAD_EN || fpr_mul_in_tvalid;
+  localparam RST_OUT = (FF_MCP == 1);  // the data register is reset only without a multicycle window
+
   wire [105:0] temp_mant;
   wire         temp_mant_msb;
   wire [9:0]   temp_exp_adjust;
@@ -73,10 +86,10 @@ module fpr_mul #(
   
   `ifdef FPGA_DESIGN
     (* dont_touch = "true" *) reg         fpr_mul_out_tvalid_reg = 0;
-    (* dont_touch = "true" *) reg  [63:0] fpr_mul_out_tdata_reg = 0;
+    (* dont_touch = "true", ff_mcp = FF_MCP, extract_reset = XR_OUT, extract_enable = XE_OUT *) reg  [63:0] fpr_mul_out_tdata_reg = 0;
   `else
     (* dont_touch = "true" *) reg         fpr_mul_out_tvalid_reg;
-    (* dont_touch = "true" *) reg  [63:0] fpr_mul_out_tdata_reg;
+    (* dont_touch = "true", ff_mcp = FF_MCP, extract_reset = XR_OUT, extract_enable = XE_OUT *) reg  [63:0] fpr_mul_out_tdata_reg;
   `endif
 
   
@@ -150,9 +163,16 @@ module fpr_mul #(
   always@ (posedge clk) begin
     if (~rst_n) begin
       fpr_mul_out_tvalid_reg <= 1'b0;
-      fpr_mul_out_tdata_reg <= 64'b0;
     end else begin
       fpr_mul_out_tvalid_reg <= fpr_mul_in_tvalid;
+    end
+  end
+
+  // Data: reset only without a multicycle window (a multicycle register is pure data: load on CE, data on D)
+  always@ (posedge clk) begin
+    if (RST_OUT && ~rst_n) begin
+      fpr_mul_out_tdata_reg <= 64'b0;
+    end else if (out_load) begin
       fpr_mul_out_tdata_reg <= out_tdata;
     end
   end

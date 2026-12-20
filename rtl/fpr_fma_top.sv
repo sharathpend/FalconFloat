@@ -16,12 +16,16 @@ Designer: Sharath Pendyala
 module fpr_fma_top #(
   parameter DEBUG      = 0,
   parameter FUSED      = 1,
-  parameter REG_STAGES = 1
+  parameter REG_STAGES = 1,
+  parameter FMA_CYCLES = 1, // multicycle options, passed to fpr_fma (see there)
+  parameter MUL_CYCLES = 1,
+  parameter ADD_CYCLES = 1
 ) (
   input  wire         clk,
   input  wire         rst_n,
 
   input  wire         fpr_fma_in_tvalid,
+  output wire         fpr_fma_in_tready, // 1, unless a multicycle option is used
   input  wire [63:0]  fpr_fma_in1_tdata,
   input  wire [63:0]  fpr_fma_in2_tdata,
   input  wire [63:0]  fpr_fma_in3_tdata,
@@ -39,12 +43,16 @@ module fpr_fma_top #(
     .DEBUG         (DEBUG),
     .FUSED         (FUSED),
     .REG_STAGES    (REG_STAGES),
-    .INTERNAL_MULT (0)
+    .INTERNAL_MULT (0),
+    .FMA_CYCLES    (FMA_CYCLES),
+    .MUL_CYCLES    (MUL_CYCLES),
+    .ADD_CYCLES    (ADD_CYCLES)
   ) fpr_fma_inst (
     .clk                (clk),
     .rst_n              (rst_n),
 
     .fpr_fma_in_tvalid  (fpr_fma_in_tvalid),
+    .fpr_fma_in_tready  (fpr_fma_in_tready),
     .fpr_fma_in1_tdata  (fpr_fma_in1_tdata),
     .fpr_fma_in2_tdata  (fpr_fma_in2_tdata),
     .fpr_fma_in3_tdata  (fpr_fma_in3_tdata),
@@ -53,6 +61,7 @@ module fpr_fma_top #(
     .uint64_mult_in1    (uint64_mult_in1),
     .uint64_mult_in2    (uint64_mult_in2),
     .uint64_mult_result (uint64_mult_result),
+    .fpr_fma_ext_ld_b   (1'b0),
 
     .fpr_fma_out_tvalid (fpr_fma_out_tvalid),
     .fpr_fma_out_tdata  (fpr_fma_out_tdata)

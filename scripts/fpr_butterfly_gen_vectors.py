@@ -79,15 +79,19 @@ def one():
             x_re, x_im = d2b(-t[0]) ^ random.getrandbits(2), d2b(-t[1]) ^ random.getrandbits(2)
     return x_re, x_im, y_re, y_im, s_re, s_im
 
-lines = []
-while len(lines) < 120000:
-    mode = random.getrandbits(1)
-    for _ in range(random.randint(1, 64)):
-        conj = random.getrandbits(1)
-        v = one()
-        e0, e1 = ref(mode, conj, *v, False), ref(mode, conj, *v, True)
-        if e0[0] == INVALID and e1[0] == INVALID: continue
-        lines.append(f"{mode:01x}{conj:01x}" + "".join(f"{b:016x}" for b in list(v) + e0 + e1) + "\n")
+def main():
+    lines = []
+    while len(lines) < 120000:
+        mode = random.getrandbits(1)
+        for _ in range(random.randint(1, 64)):
+            conj = random.getrandbits(1)
+            v = one()
+            e0, e1 = ref(mode, conj, *v, False), ref(mode, conj, *v, True)
+            if e0[0] == INVALID and e1[0] == INVALID: continue
+            lines.append(f"{mode:01x}{conj:01x}" + "".join(f"{b:016x}" for b in list(v) + e0 + e1) + "\n")
 
-with open('fpr_butterfly_vectors.hex', 'w') as f: f.writelines(lines)
-print(f"Wrote {len(lines)} vectors to fpr_butterfly_vectors.hex")
+    with open('fpr_butterfly_vectors.hex', 'w') as f: f.writelines(lines)
+    print(f"Wrote {len(lines)} vectors to fpr_butterfly_vectors.hex")
+
+if __name__ == '__main__':
+    main()

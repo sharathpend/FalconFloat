@@ -1,1 +1,61 @@
 .DS_Store
+__pycache__/
+*.pyc
+
+# setup.sh: the python3 link it puts first on PATH
+.tools/
+
+# Simulation outputs (Icarus executables, waveforms, scratch runs)
+*.vvp
+*.vcd
+*.fst
+*.lxt
+*.lxt2
+sim/work/
+sim/work_mcp/
+sim/work_fft/
+sim_ieee/work/
+
+# Vivado: build folders, projects and the files it drops in the folder it runs from.
+# Results worth keeping are copied into results/ by scripts/vivado/collect.py.
+/vivado_*/
+/build/
+.Xil/
+*.jou
+*.log
+*.str
+*.backup.jou
+*.backup.log
+vivado_pid*.str
+vivado_pid*.zip
+*.dcp
+*.bit
+*.ltx
+*.wdb
+*.pb
+*.xpr
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.gen/
+*.srcs/
+usage_statistics_webtalk.*
+webtalk*.jou
+webtalk*.log
+xsim.dir/
+xelab.*
+xvlog.*
+hs_err_pid*.log
+clockInfo.txt
+tight_setup_hold_pins.txt
+
+# Console output of screen jobs; summaries worth keeping go to results/
+/*.out
+
+# Local editor and assistant settings
+CLAUDE.md
+.claude/
+.vscode/
+.idea/
