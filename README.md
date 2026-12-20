@@ -9,7 +9,7 @@
 FP64 (IEEE-754 double) units for FALCON in `rtl/`, bit-exact with FALCON's reference floating-point code in their default settings. The IEEE
 column says whether `rtl_ieee/` has a version with NaN, +/-Inf, overflow and underflow (same ports and timing).
 
-| Module | What it does | IEEE |
+| Module<br>(FP64 for FALCON) | What it does | Optional&nbsp;IEEE&nbsp;support<br>(separate&nbsp;module) |
 |---|---|---|
 | `fpr_add` | addition and subtraction | yes |
 | `fpr_mul` | multiplication | yes |
@@ -25,7 +25,7 @@ column says whether `rtl_ieee/` has a version with NaN, +/-Inf, overflow and und
 | `fpr_to_int` | conversion to a 64-bit integer | yes |
 | `int2fpr` | conversion of a 64-bit integer to a double | no |
 | `int64_mul`, `uint64_mul` | signed and unsigned 64x64 integer multiplication | no |
-| `fpr_top` | all units behind one interface, for testing | no |
+| `fpr_top` | all units behind one interface, for testing<br>(ideally, you won't use this) | no |
 | `uint_mul_core`, `karatsuba_mul`, `comba_mul`, `dsp_tiled_mul`, `leading_one_calc`, `fpr_mul_pow2`, `fpr_add_norm`, `fpr_mcp_ctrl` | building blocks used inside the units | some |
 
 Also included: optional multicycle-path constraints for most units and built-in multicycle options for the FMA, MAC and butterfly
