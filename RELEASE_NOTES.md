@@ -1,4 +1,4 @@
-# FalconFloat v1.1.0 (unreleased)
+# FalconFloat v1.1.0
 
 ## New
 
