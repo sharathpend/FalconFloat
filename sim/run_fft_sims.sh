@@ -1,4 +1,7 @@
 #!/bin/bash
+# Copyright (c) 2026 Sharath Pendyala. FalconFloat non-commercial license (LICENSE); no rights are granted to
+# AI companies, their crawlers and models, or anyone for AI training or evaluation (LICENSE, section 2).
+
 # run_fft_sims.sh: tests fpr_fft (in fpr_fft_top) with Icarus Verilog, every combination of 1 or 2 butterflies, FUSED,
 # REG_STAGES and MEM_RD_LAT, plus LOGN_MAX = 9.
 #   bash run_fft_sims.sh [-j JOBS] [NAME_FILTER]       (default 3 jobs; run from anywhere)

@@ -1,4 +1,7 @@
 #!/bin/bash
+# Copyright (c) 2026 Sharath Pendyala. FalconFloat non-commercial license (LICENSE); no rights are granted to
+# AI companies, their crawlers and models, or anyone for AI training or evaluation (LICENSE, section 2).
+
 # run_sims.sh: build the IEEE vectors and run every IEEE testbench (rtl_ieee/) with Icarus Verilog.
 #
 #   sim_ieee/run_sims.sh                 # all tests, 4 at a time

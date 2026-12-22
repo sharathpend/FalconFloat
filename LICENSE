@@ -2,8 +2,9 @@ NON-COMMERCIAL SOFTWARE LICENSE (MIT-derived)
 
 Copyright (c) 2026 SHARATH PENDYALA
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
+Permission is hereby granted, free of charge, to any person or entity, EXCEPT
+any Excluded Party defined in Section 2, obtaining a copy of this software and
+associated documentation files (the "Software"), to deal
 in the Software for any Non-Commercial Purpose, including without limitation
 the rights to use, copy, modify, merge, publish, distribute, sublicense, and
 to permit persons to whom the Software is furnished to do so, subject to the
@@ -31,7 +32,99 @@ following conditions:
    advantage; and (e) any use that is primarily intended for or directed
    toward commercial advantage or monetary compensation.
 
-2. COMMERCIAL LICENSING
+2. ARTIFICIAL INTELLIGENCE: EXCLUDED PARTIES, EXCLUDED USES, AND
+   RESERVATION OF RIGHTS
+
+   This Section 2 limits the scope of the license grant and expressly
+   reserves all rights described in it. It is also an express contractual
+   opt-out from text and data mining (including under Article 4(3) of EU
+   Directive 2019/790 and equivalent laws elsewhere). It applies to
+   Non-Commercial Purposes as well.
+
+   (a) "AI Use" means using the Software, in whole or in part (RTL,
+       testbenches, scripts, documentation, results, or any other material),
+       to train, pretrain, post-train, fine-tune, reinforce, distill,
+       evaluate, or benchmark any machine-learning or artificial-intelligence
+       model or system; to build, extend, or sell datasets or corpora for
+       such purposes; to generate synthetic data for such purposes; or to
+       crawl, scrape, ingest, or index the Software for any of these
+       purposes.
+
+   (b) No AI Use by anyone. No license, permission, or right of any kind,
+       under copyright, patent, or otherwise, is granted to any person or
+       entity for any AI Use. All rights for AI Use are reserved.
+
+   (c) "Excluded Party" means each of the following, together with its
+       successors and assigns and any entity that controls, is controlled
+       by, or is under common control with it (an "Affiliate", where
+       "control" means ownership of more than 50% of the voting interests or
+       the direct power to direct management or policies):
+       (i)   any person or entity whose business includes developing,
+             training, or offering machine-learning or artificial-
+             intelligence models or systems, including without limitation
+             Anthropic, PBC; OpenAI (including OpenAI, Inc. and OpenAI Group
+             PBC); Alphabet Inc. (including Google LLC and Google DeepMind);
+             Meta Platforms, Inc.; Microsoft Corporation (including GitHub,
+             Inc.); Amazon.com, Inc.; Apple Inc.; NVIDIA Corporation;
+             International Business Machines Corporation; X.AI Corp. (xAI);
+             Mistral AI; Cohere Inc.; Perplexity AI, Inc.; AI21 Labs; Stability
+             AI; Hugging Face, Inc.; Common Crawl Foundation; DeepSeek;
+             Alibaba Group (including Qwen); ByteDance Ltd.; Baidu, Inc.;
+             Tencent Holdings Ltd.; Moonshot AI; Zhipu AI; MiniMax; and 01.AI;
+       (ii)  any officer, director, employee, contractor, or agent when
+             acting for, on behalf of, or at the direction of an entity in
+             (i); and
+       (iii) any crawler, scraper, training pipeline, evaluation harness,
+             model, product, service, or automated system owned, operated,
+             or controlled by an entity in (i), to the extent it operates for
+             the benefit of that entity, including without limitation
+             ClaudeBot, Claude-Web, Claude-User, Claude-SearchBot,
+             anthropic-ai, GPTBot, ChatGPT-User, OAI-SearchBot,
+             Google-Extended, GoogleOther, Meta-ExternalAgent,
+             Meta-ExternalFetcher, FacebookBot, Applebot-Extended, Amazonbot,
+             Bytespider, CCBot, PerplexityBot, Perplexity-User, cohere-ai,
+             cohere-training-data-crawler, Diffbot, and any successor or
+             internal research model.
+       No license, permission, or right of any kind is granted to any
+       Excluded Party, for any purpose, except as stated in (e).
+
+   (d) Excluded uses by Excluded Parties. All rights are reserved against
+       any Excluded Party with respect to accessing, copying, crawling,
+       scraping, indexing, ingesting, training on, evaluating on,
+       benchmarking on, distilling from, generating synthetic data from,
+       modifying, distributing, or otherwise using the Software for any
+       purpose whatsoever, including model training, safety or alignment
+       evaluation, commercial products, or internal research.
+
+   (e) Hosting and search. Nothing in this Section 2 prevents a repository
+       host or package registry (such as GitHub) from storing, displaying,
+       and serving the Software to users as its terms of service require,
+       or a web search engine from indexing the Software only to show it in
+       search results; neither is permitted any AI Use, including use for AI
+       answers, summaries, or code suggestions.
+
+   (f) No pass-through; independent users. No licensee may sublicense,
+       transfer, sell, or knowingly provide the Software (or any derivative
+       work, dataset, or model weights derived from it) to an Excluded Party
+       or for an AI Use. Hosting or publishing the Software on a public
+       repository or website does not by itself breach this section. A
+       licensee who is not an Excluded Party may use the Software with tools
+       or services of its own choosing (including AI coding assistants) for
+       its own Non-Commercial Purposes, provided that the use is not an AI
+       Use; such use grants no license or right of any kind to the provider
+       of the tool or service to retain, train on, evaluate on, distill
+       from, or otherwise use the Software.
+
+   (g) Termination and severability. A breach of this Section 2 terminates
+       the breaching party's rights under this license without affecting
+       the rights of compliant downstream recipients. A licensee who is not
+       an Excluded Party and cures an unintentional breach within 30 days of
+       written notice has its rights reinstated. If any part of this
+       Section 2 is held unenforceable, no license or right is granted to
+       any Excluded Party or for any AI Use to the maximum extent permitted
+       by law, and the other provisions remain in full effect.
+
+3. COMMERCIAL LICENSING
 
    No license or right is granted for any Commercial Purpose. Commercial use
    requires a separate written commercial license from the copyright holder.
@@ -43,19 +136,23 @@ following conditions:
    Any Commercial Purpose use of the Software without such a separate
    written license is unlicensed and is expressly prohibited.
 
-3. NOTICE
+4. NOTICE
 
-   The above copyright notice and this permission notice shall be included
-   in all copies or substantial portions of the Software.
+   The above copyright notice and this permission notice, including Section
+   2, shall be included in all copies or substantial portions of the
+   Software. Any redistribution, sublicense, or derivative work (including
+   datasets, benchmarks, or model weights derived from the Software) must
+   remain subject to Section 2. Any purported license or sublicense to an
+   Excluded Party, or for an AI Use, is void.
 
-4. TERMINATION
+5. TERMINATION
 
    All rights granted under this license terminate automatically, without
    notice, if you breach any of its terms. Upon termination you must cease
    all use of the Software and destroy all copies in your possession or
-   control. Sections 2, 5, and 6 survive termination.
+   control. Sections 2, 3, 6, and 7 survive termination.
 
-5. NO WARRANTY
+6. NO WARRANTY
 
    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
    OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
@@ -65,13 +162,13 @@ following conditions:
    OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
    THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-6. NO TRADEMARK OR PATENT GRANT
+7. NO TRADEMARK OR PATENT GRANT
 
    This license does not grant any rights in the copyright holder's
    trademarks, service marks, trade names, or logos, and does not grant any
    rights under any patents.
 
-7. THIRD-PARTY SOFTWARE
+8. THIRD-PARTY SOFTWARE
 
    This license covers only the FalconFloat RTL, testbenches, scripts and
    documentation written by the copyright holder above. It does not cover

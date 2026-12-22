@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Sharath Pendyala. FalconFloat non-commercial license (LICENSE); no rights are granted to
+# AI companies, their crawlers and models, or anyone for AI training or evaluation (LICENSE, section 2).
+
 # examples.tcl: what build_nonproject.tcl and build_project.tcl need to know about each example. Sourced by both.
 #
 # For each example: its directory, top module, how its multicycle paths are constrained, and a default clock period.

@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Sharath Pendyala. FalconFloat non-commercial license (LICENSE); no rights are granted to
+# AI companies, their crawlers and models, or anyone for AI training or evaluation (LICENSE, section 2).
+
 # build.tcl: synthesize and implement one wrapped unit (impl_top.sv from impl/run_impl.py), out of context, and write
 # the reports impl/run_impl.py collects. Run from the build folder (impl/run_impl.py does this):
 #

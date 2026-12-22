@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Sharath Pendyala. FalconFloat non-commercial license (LICENSE); no rights are granted to
+// AI companies, their crawlers and models, or anyone for AI training or evaluation (LICENSE, section 2).
+
 
 // Op codes for fpr_top (in_op / out_op). Results: out_tdata, plus out_tdata2/3 where noted.
 `ifndef FPR_TOP_OPS_VH

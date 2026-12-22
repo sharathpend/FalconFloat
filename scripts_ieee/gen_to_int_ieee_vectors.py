@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Sharath Pendyala. FalconFloat non-commercial license (LICENSE); no rights are granted to
+# AI companies, their crawlers and models, or anyone for AI training or evaluation (LICENSE, section 2).
+
 """Vectors for the IEEE double -> integer units: floor, ceil, trunc, round, the *_and_residue units and to_int.
 
 Usage:

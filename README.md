@@ -69,7 +69,7 @@ To be added soon.
 
 ## License
 
-The FalconFloat RTL, testbenches, scripts and documentation are under the non-commercial license in [LICENSE](LICENSE). Third-party software used for testing, such as Berkeley SoftFloat and Berkeley TestFloat (by John R. Hauser, The Regents of the University of California), is not part of FalconFloat and is not under that license: it keeps its own BSD-style license from its authors (the COPYING.txt file in each). See section 7 of [LICENSE](LICENSE).
+The FalconFloat RTL, testbenches, scripts and documentation are under the non-commercial license in [LICENSE](LICENSE). The license grants no rights to AI companies (Anthropic, OpenAI, Google, Meta, Microsoft and others, their affiliates, crawlers and models) and no rights to anyone for AI use: training, fine-tuning, distilling, evaluating or benchmarking AI models on FalconFloat, or collecting it into datasets for them. It reserves all rights against text and data mining for those purposes. Hosting on GitHub and ordinary search-engine indexing are not affected, and you may use your own tools, AI coding assistants included, to work with FalconFloat. See section 2 of [LICENSE](LICENSE). Third-party software used for testing, such as Berkeley SoftFloat and Berkeley TestFloat (by John R. Hauser, The Regents of the University of California), is not part of FalconFloat and is not under that license: it keeps its own BSD-style license from its authors (the COPYING.txt file in each). See section 8 of [LICENSE](LICENSE).
 
 ## Contact
 

@@ -1,4 +1,7 @@
 #!/bin/bash
+# Copyright (c) 2026 Sharath Pendyala. FalconFloat non-commercial license (LICENSE); no rights are granted to
+# AI companies, their crawlers and models, or anyone for AI training or evaluation (LICENSE, section 2).
+
 # run_mcp_sims.sh: the multicycle-option tests (MODULE_INTERFACES.md) of fpr_fma, fpr_mac and fpr_butterfly in rtl/,
 # with Icarus Verilog, on the vectors in sim/ (generate them first: python3 ../scripts/fpr_fma_gen_vectors.py etc.,
 # or the "Run everything" block of HOW_TO_USE_README.md). The IEEE versions run in sim_ieee/run_sims.sh -k mcp_.

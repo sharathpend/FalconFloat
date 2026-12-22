@@ -1,4 +1,7 @@
 #!/bin/bash
+# Copyright (c) 2026 Sharath Pendyala. FalconFloat non-commercial license (LICENSE); no rights are granted to
+# AI companies, their crawlers and models, or anyone for AI training or evaluation (LICENSE, section 2).
+
 # build_testfloat.sh: build Berkeley SoftFloat and TestFloat (the git submodules in third_party/) and the sf_ref
 # harness (scripts_ieee/sf_ref.c), for the TestFloat checks of the IEEE units (sim_ieee/run_sims.sh --tf).
 #

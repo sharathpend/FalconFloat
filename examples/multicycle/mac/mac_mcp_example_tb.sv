@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Sharath Pendyala. FalconFloat non-commercial license (LICENSE); no rights are granted to
+// AI companies, their crawlers and models, or anyone for AI training or evaluation (LICENSE, section 2).
+
 `timescale 1ns/1ps
 
 // Testbench of mac_mcp_example (FUSED = 0): random dot products of 1 to 8 terms with random gaps, expected

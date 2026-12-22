@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Sharath Pendyala. FalconFloat non-commercial license (LICENSE); no rights are granted to
+# AI companies, their crawlers and models, or anyone for AI training or evaluation (LICENSE, section 2).
+
 # Multicycle constraints for basic_mcp_example (hand-written; see MODULE_INTERFACES.md, "Multicycle paths").
 #
 # Each unit gets N clock periods from its inputs to its output register:

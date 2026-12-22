@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Sharath Pendyala. FalconFloat non-commercial license (LICENSE); no rights are granted to
+# AI companies, their crawlers and models, or anyone for AI training or evaluation (LICENSE, section 2).
+
 # falconfloat_mcp.tcl: multicycle path constraints for FalconFloat units built with the multicycle options
 # (FMA_CYCLES, MUL_CYCLES, ADD_CYCLES of fpr_fma, fpr_fma_top and fpr_mac; STAGE1..4_CYCLES of fpr_butterfly; and
 # their _ieee versions). See MODULE_INTERFACES.md, "Multicycle options".

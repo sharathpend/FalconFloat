@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Sharath Pendyala. FalconFloat non-commercial license (LICENSE); no rights are granted to
+# AI companies, their crawlers and models, or anyone for AI training or evaluation (LICENSE, section 2).
+
 # setup.sh: set up the tools for FalconFloat in the current shell. Source it from the repository root, in bash or zsh:
 #
 #   source setup.sh                                          # Vivado 2026.1, python3 >= 3.9, Icarus Verilog 12

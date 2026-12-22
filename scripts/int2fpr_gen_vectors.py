@@ -2,6 +2,8 @@
 # Disclaimer: This project is provided "AS IS" without warranty for personal,
 # educational, and research use. See the LICENSE file for the full terms and
 # restrictions, including non-commercial use conditions.
+# Copyright (c) 2026 Sharath Pendyala. FalconFloat non-commercial license (LICENSE); no rights are granted to
+# AI companies, their crawlers and models, or anyone for AI training or evaluation (LICENSE, section 2).
 
 # Generates int2fpr_vectors.hex for int2fpr_tb.sv.
 # Each line: <64-bit input hex><64-bit expected double hex>

@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Sharath Pendyala. FalconFloat non-commercial license (LICENSE); no rights are granted to
+# AI companies, their crawlers and models, or anyone for AI training or evaluation (LICENSE, section 2).
+
 """IEEE vectors from Berkeley TestFloat operands with Berkeley SoftFloat results, and a SoftFloat check of our model.
 
 Usage (needs testfloat_gen and the sf_ref harness, see scripts_ieee/sf_ref.c):

@@ -1,4 +1,7 @@
 #!/bin/bash
+# Copyright (c) 2026 Sharath Pendyala. FalconFloat non-commercial license (LICENSE); no rights are granted to
+# AI companies, their crawlers and models, or anyone for AI training or evaluation (LICENSE, section 2).
+
 # run_sims.sh: simulate the multicycle examples with Icarus Verilog (version 11 or newer).
 #
 #   ./run_sims.sh                  # all four examples

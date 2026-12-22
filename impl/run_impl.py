@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Sharath Pendyala. FalconFloat non-commercial license (LICENSE); no rights are granted to
+# AI companies, their crawlers and models, or anyone for AI training or evaluation (LICENSE, section 2).
+
 """Vivado builds of the FalconFloat units, original (rtl/) and IEEE (rtl_ieee/), for an area and Fmax comparison.
 
 Usage (on a machine with Vivado; source setup.sh first):

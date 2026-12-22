@@ -1,6 +1,8 @@
 # Disclaimer: This project is provided "AS IS" without warranty for personal,
 # educational, and research use. See the LICENSE file for the full terms and
 # restrictions, including non-commercial use conditions.
+# Copyright (c) 2026 Sharath Pendyala. FalconFloat non-commercial license (LICENSE); no rights are granted to
+# AI companies, their crawlers and models, or anyone for AI training or evaluation (LICENSE, section 2).
 
 # Generates fpr_fft_vectors.hex for fpr_fft_tb.sv: FFT, iFFT, split and merge for every logn from 1 to 10.
 # Each case: a line "<op> <logn> <src> <dst>" (hex word addresses), then n/2 lines, one per complex word:

@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Sharath Pendyala. FalconFloat non-commercial license (LICENSE); no rights are granted to
+# AI companies, their crawlers and models, or anyone for AI training or evaluation (LICENSE, section 2).
+
 # reg_reg works for xilinx FPGAs. For other devices, you need to check the netlist once.
 # The registers have dont touch on them, so find them in your netlist and add them here.
 # -filter {IS_SEQUENTIAL} keeps only the registers: Vivado also names some carry/LUT cells that feed a register

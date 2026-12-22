@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Sharath Pendyala. FalconFloat non-commercial license (LICENSE); no rights are granted to
+# AI companies, their crawlers and models, or anyone for AI training or evaluation (LICENSE, section 2).
+
 """Exact reference model for the IEEE-754 FalconFloat units in rtl_ieee/.
 
 Usage: imported by the vector generators in scripts_ieee/ (python3 >= 3.9, standard library only).

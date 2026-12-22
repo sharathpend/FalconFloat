@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Sharath Pendyala. FalconFloat non-commercial license (LICENSE); no rights are granted to
+// AI companies, their crawlers and models, or anyone for AI training or evaluation (LICENSE, section 2).
+
 
 `define FPGA_DESIGN
 `define MASK_USING_BARREL_SHIFTER // if not defined, use priority encoder in int2fpr

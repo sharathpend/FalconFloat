@@ -2,6 +2,8 @@
 # Disclaimer: This project is provided "AS IS" without warranty for personal,
 # educational, and research use. See the LICENSE file for the full terms and
 # restrictions, including non-commercial use conditions.
+# Copyright (c) 2026 Sharath Pendyala. FalconFloat non-commercial license (LICENSE); no rights are granted to
+# AI companies, their crawlers and models, or anyone for AI training or evaluation (LICENSE, section 2).
 
 # Generates fpr_top_vectors.hex for fpr_top_tb.sv: a random mix of every fpr_top op.
 # Each line: <op 2 hex><check mask 1 hex><a><b><c><out_tdata><out_tdata2><out_tdata3><out_tdata if FUSED=0>

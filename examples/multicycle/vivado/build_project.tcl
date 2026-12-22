@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Sharath Pendyala. FalconFloat non-commercial license (LICENSE); no rights are granted to
+# AI companies, their crawlers and models, or anyone for AI training or evaluation (LICENSE, section 2).
+
 # build_project.tcl: build one multicycle example as a Vivado project, with its multicycle constraints.
 #
 #   vivado -mode batch -source build_project.tcl -tclargs <example> [part] [period_ns] [out_dir]
