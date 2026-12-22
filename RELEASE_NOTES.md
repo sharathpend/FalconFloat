@@ -1,3 +1,25 @@
+# FalconFloat v1.2.0
+
+## License (changed)
+
+- **No AI use, no rights for AI companies.** `LICENSE` has a new section 2. No one may use FalconFloat to train, fine-tune, distill, evaluate or benchmark machine-learning or AI models, to build datasets for them, or to crawl it for those purposes. AI companies (Anthropic, OpenAI, Google, Meta, Microsoft and the others named there, with their affiliates, staff acting for them, crawlers and models) get no rights at all. It is also an opt-out from text and data mining (EU Directive 2019/790, Article 4(3)). Hosting on GitHub and ordinary search-engine indexing are not affected, and you may still work with FalconFloat using your own tools, AI coding assistants included. The rest of the license is unchanged; its later sections are renumbered (3 to 8).
+- Every source file's header now carries the copyright and a two-line license note.
+- Releases up to v1.1.0 keep the license they were published under.
+
+## New
+
+- **Multicycle path examples (`examples/multicycle/`):** four small designs with self-checking testbenches (`run_sims.sh`) and Vivado scripts for the non-project and project flows. The basic units (`fpr_mul`, `fpr_add`, `fpr_floor`) use hand-written, instance-scoped `set_multicycle_path` lines; the FMA, MAC and butterfly use their multicycle options and `ff_apply_mcp`. The README explains both ways with cycle-by-cycle traces, why the constraints are applied after synthesis, and the flow step by step.
+- **Rough clock rates:** `examples/multicycle/README.md` has a table of rough clock rates on the xczu7ev -2 for common settings, and the top-level README has a Vivado results section linking every results table.
+- **Paper link** in the README.
+
+## Fixes
+
+- `impl/run_impl.py` now also reads ports declared `output reg` or `output logic` (they were skipped, so the wrapper left them unconnected) and stops if any port is missed. No unit in `rtl/` or `rtl_ieee/` is affected: all their ports are `wire`, and every wrapper is unchanged.
+
+## Compatibility
+
+- No RTL or port changes: designs built on v1.1.0 work unchanged.
+
 # FalconFloat v1.1.0
 
 ## New
